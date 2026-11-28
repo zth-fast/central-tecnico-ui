@@ -454,6 +454,9 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .mat-row.is-void b{text-decoration:line-through;color:var(--muted)}
 .mat-row.is-void .m-ico{background:var(--soft);color:var(--dim)}
 .mat-row.is-void .mat-badge{background:var(--soft);border-color:var(--line2);color:var(--dim)}
+.mat-badge.comodato{background:rgba(77,163,255,.1);border-color:rgba(77,163,255,.24);color:var(--blue)}
+.mat-badge.venda{background:rgba(243,184,74,.1);border-color:rgba(243,184,74,.26);color:var(--gold)}
+.mat-badge.baixa{background:rgba(56,211,159,.09);border-color:rgba(56,211,159,.2);color:var(--mint)}
 .mat-empty{padding:18px 10px;text-align:center;font-size:7px;line-height:1.6;color:var(--dim);border:1px dashed var(--line2);border-radius:11px}
 .mat-launch{width:100%;height:42px;font-size:9px;margin-top:11px}
 .pick-search{width:100%;margin-top:2px}
@@ -464,6 +467,17 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .pick-row b{display:block;font-size:7.4px;font-weight:650}
 .pick-row span{display:block;font-size:5.6px;color:var(--dim);margin-top:2px}
 .pick-row .step-control{margin-left:auto}
+.pick-info{flex:1;min-width:0}
+.pick-mode{display:inline-flex;align-items:center;gap:4px;margin-top:4px;height:16px;padding:0 5px;border-radius:5px;border:1px solid rgba(77,163,255,.28);background:rgba(77,163,255,.08);color:var(--blue);font:700 5.2px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+.pick-mode i{width:8px;height:8px;border-radius:2px;border:1px solid currentColor;display:grid;place-items:center;color:inherit}
+.pick-mode i svg{width:6px;height:6px}
+.pick-mode.is-venda{border-color:rgba(243,184,74,.32);background:rgba(243,184,74,.1);color:var(--gold)}
+.void-box{padding:10px;border-radius:11px;border:1px solid var(--line);background:var(--surface);margin:2px 0 8px}
+.void-box label{display:block;font:600 5.8px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.08em;color:var(--dim);text-transform:uppercase;margin-bottom:7px}
+.void-field{display:flex;align-items:center;gap:8px}
+.void-field input{width:74px;height:38px;border-radius:9px;border:1px solid var(--line2);background:var(--soft);color:var(--text);font:700 13px/1 "Cascadia Mono",Consolas,monospace;text-align:center;padding:0 6px;-moz-appearance:textfield}
+.void-field input::-webkit-outer-spin-button,.void-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.void-all{margin-left:auto;height:34px;padding:0 11px;border-radius:8px;border:1px solid var(--line2);background:var(--soft);color:var(--muted);font:700 6px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
 .pick-row.is-picked{background:rgba(56,211,159,.04)}
 .pick-foot{display:flex;align-items:center;gap:8px;margin-top:10px}
 .pick-foot .pick-sum{font:600 6.4px/1.4 "Cascadia Mono",Consolas,monospace;color:var(--muted);flex:1}
@@ -477,6 +491,7 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .equip span{display:block;font-size:5.8px;color:var(--dim);margin-top:2px}
 .equip .e-state{margin-left:auto;font:600 5.5px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.05em;color:var(--dim);text-transform:uppercase}
 .equip.is-on .e-state{color:var(--mint)}
+.equip-empty{padding:16px 10px;text-align:center;font-size:6.6px;line-height:1.6;color:var(--dim);border:1px dashed var(--line2);border-radius:10px}
 
 /* ---------- resumo do mês ---------- */
 .month-card{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s,background .2s}
@@ -699,6 +714,12 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .app[data-screen="detail"] .toast{bottom:142px}
 .app[data-theme="light"] .toast{background:rgba(24,37,50,.96);color:#fff}
 .toast.blue{border-color:rgba(77,163,255,.3)}
+.toast.has-action{display:flex;align-items:center;gap:10px;text-align:left;pointer-events:none;padding:7px 7px 7px 12px}
+.toast-action{pointer-events:auto;flex:0 0 auto;height:26px;padding:0 9px;border-radius:6px;border:1px solid rgba(255,91,53,.45);background:rgba(255,91,53,.16);color:#FF9A7C;font:700 6.2px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
+.toast-action:active{background:rgba(255,91,53,.3)}
+.undo-hint{display:flex;align-items:center;gap:5px;margin:2px 0 10px;font-size:6px;color:var(--dim)}
+.undo-hint svg{width:9px;height:9px;flex:0 0 auto}
+.undo-preview{font-weight:600!important;font-size:7px!important;line-height:1.5;white-space:pre-line;max-height:88px;overflow:hidden}
 
 @keyframes panelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
@@ -1062,11 +1083,7 @@ body.focus-mode .focus-exit{display:flex}
               </div>
               <div class="os-panel" data-panel="comodato">
                 <div class="mono">Equipamentos em comodato</div>
-                <div class="equip-list">
-                  <div class="equip is-on"><div class="grow"><b>ONU Huawei EG8145</b><span>Patrimônio 88421 · instalado em 12/11/2026</span></div><span class="e-state">Em comodato</span></div>
-                  <div class="equip is-on"><div class="grow"><b>Fonte 12V / 1A</b><span>Patrimônio 77102 · instalado em 12/11/2026</span></div><span class="e-state">Em comodato</span></div>
-                  <div class="equip is-on"><div class="grow"><b>Roteador Wi-Fi 6</b><span>Patrimônio 90015 · instalado em 12/11/2026</span></div><span class="e-state">Em comodato</span></div>
-                </div>
+                <div class="equip-list" id="comodatoList"></div>
               </div>
             <div class="checkin-bar" id="checkinBar"><button class="btn btn-ember" id="checkinBtn"><svg><use href="#i-pin"></use></svg><span id="checkinLabel">Fazer check-in no local</span></button></div>
           </section>
@@ -1157,16 +1174,16 @@ const OS = {
 
 /* materiais já lançados na OS (demo) */
 OS["4821"].materials = [
-  { name: "ONU Huawei EG8145", detail: "Equipamento · patrimônio 88421", qty: 1, icon: "i-box", at: "Hoje · 10:12", status: "lancado" },
-  { name: "Cabo drop 1FO", detail: "Metragem aplicada", qty: 42, unit: "m", icon: "i-route", at: "Hoje · 10:14", status: "lancado" },
-  { name: "Conector SC/APC", detail: "Unidade", qty: 2, icon: "i-check", at: "Hoje · 10:15", status: "lancado" }
+  { name: "ONU Huawei EG8145", detail: "Equipamento · patrimônio 88421", qty: 1, icon: "i-box", mode: "comodato", at: "Hoje · 10:12", status: "lancado" },
+  { name: "Cabo drop 1FO", detail: "Metragem aplicada", qty: 42, unit: "m", icon: "i-route", mode: "baixa", at: "Hoje · 10:14", status: "lancado" },
+  { name: "Conector SC/APC", detail: "Unidade", qty: 2, icon: "i-check", mode: "baixa", at: "Hoje · 10:15", status: "lancado" }
 ];
 OS["4822"].materials = [
-  { name: "Cabo drop 2FO", detail: "Metragem aplicada", qty: 18, unit: "m", icon: "i-route", at: "Hoje · 11:26", status: "lancado" }
+  { name: "Cabo drop 2FO", detail: "Metragem aplicada", qty: 18, unit: "m", icon: "i-route", mode: "baixa", at: "Hoje · 11:26", status: "lancado" }
 ];
 OS["4825"].materials = [
-  { name: "Conector SC/APC", detail: "Unidade", qty: 2, icon: "i-check", at: "Ontem · 16:40", status: "lancado" },
-  { name: "Fita isolante", detail: "Unidade", qty: 1, icon: "i-box", at: "Ontem · 16:42", status: "estornado" }
+  { name: "Conector SC/APC", detail: "Unidade", qty: 38, voided: 10, icon: "i-check", mode: "baixa", at: "Ontem · 16:40", status: "lancado" },
+  { name: "Fita isolante", detail: "Unidade", qty: 1, voided: 1, icon: "i-box", mode: "baixa", at: "Ontem · 16:42", status: "estornado" }
 ];
 
 const state = {
@@ -1179,6 +1196,9 @@ const state = {
 
 function store(key, value) { try { localStorage.setItem(key, String(value)); } catch (e) {} }
 function load(key, fallback) { try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; } }
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
 
 /* ---------- navegação ---------- */
 function showScreen(name) {
@@ -1675,12 +1695,27 @@ function runSpeed() {
 }
 
 /* ---------- avisos e folhas ---------- */
-function showToast(text, blue = false) {
+function showToast(text, blue = false, action = null) {
   clearTimeout(state.toastTimer);
   const toast = $("#toast");
-  toast.textContent = text;
-  toast.className = "toast is-on" + (blue ? " blue" : "");
-  state.toastTimer = setTimeout(() => { toast.classList.remove("is-on"); }, 2500);
+  toast.textContent = "";
+  toast.className = "toast is-on" + (blue ? " blue" : "") + (action ? " has-action" : "");
+  const msg = document.createElement("span");
+  msg.textContent = text;
+  toast.appendChild(msg);
+  if (action) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toast-action";
+    btn.textContent = action.label || "Desfazer";
+    btn.addEventListener("click", () => {
+      clearTimeout(state.toastTimer);
+      toast.classList.remove("is-on");
+      action.run();
+    });
+    toast.appendChild(btn);
+  }
+  state.toastTimer = setTimeout(() => { toast.classList.remove("is-on"); toast.innerHTML = ""; }, action ? 10000 : 2500);
 }
 function openSheet(html) {
   const layer = $("#sheetLayer");
@@ -1693,6 +1728,7 @@ function openSheet(html) {
 function closeSheet() {
   const layer = $("#sheetLayer");
   if (layer) layer.classList.remove("is-open");
+  state.modelPending = null;
 }
 function providerSheet() {
   openSheet(`<h2>Provedor de acesso</h2><p class="sheet-sub">Selecione o provedor vinculado ao seu acesso de técnico.</p>
@@ -1826,22 +1862,38 @@ function renderMaterials(os) {
   const log = $("#materialLog");
   if (!log || !os) return;
   const list = os.materials || (os.materials = []);
-  const active = list.filter(m => m.status !== "estornado").length;
-  const voided = list.length - active;
+  const active = list.filter(m => m.status !== "estornado" && m.qty > 0).length;
+  const voided = list.filter(m => m.status === "estornado" || m.qty <= 0).length;
   const count = $("#matCount");
-  if (count) count.textContent = active + (active === 1 ? " lançado" : " lançados") + (voided ? " · " + voided + " estornado" + (voided > 1 ? "s" : "") : "");
+  if (count) count.textContent = (active ? active + (active === 1 ? " lançado" : " lançados") : "Nenhum lançado") + (voided ? " · " + voided + " estornado" + (voided > 1 ? "s" : "") : "");
   const empty = $("#materialEmpty");
   if (empty) empty.hidden = list.length > 0;
   log.innerHTML = list.map((m, i) => {
-    const isVoid = m.status === "estornado";
-    const qty = m.qty + (m.unit ? " " + m.unit : "");
+    const isVoid = m.status === "estornado" || m.qty <= 0;
+    const mode = m.mode || "baixa";
+    const modeLabel = mode === "comodato" ? "COMODATO" : mode === "venda" ? "VENDA" : "BAIXA";
+    const unit = m.unit ? " " + m.unit : "";
+    const qty = m.qty + unit;
+    const note = m.voided ? " · " + m.voided + " estornado" + (m.voided > 1 ? "s" : "") : "";
+    const detail = isVoid
+      ? (m.voided || m.qty) + unit + " estornado" + ((m.voided || m.qty) > 1 ? "s" : "") + " · " + (m.at || "hoje")
+      : qty + " · " + (m.at || "hoje") + note;
     return `<div class="mat-row${isVoid ? " is-void" : ""}">
       <div class="m-ico">${svgUse(m.icon || "i-box")}</div>
-      <div class="grow"><b>${m.name}</b><span>${qty} · ${m.at || "hoje"}</span></div>
-      <span class="mat-badge">${isVoid ? "ESTORNADO" : "LANÇADO"}</span>
+      <div class="grow"><b>${m.name}</b><span>${detail}</span></div>
+      <span class="mat-badge ${isVoid ? "void" : mode}">${isVoid ? "ESTORNADO" : modeLabel}</span>
       ${isVoid ? "" : `<button class="mat-void-btn" data-void="${i}">Estornar</button>`}
     </div>`;
   }).join("");
+  renderComodato(os);
+}
+function renderComodato(os) {
+  const box = $("#comodatoList");
+  if (!box || !os) return;
+  const items = (os.materials || []).filter(m => m.mode === "comodato" && m.status !== "estornado" && m.qty > 0);
+  box.innerHTML = items.length
+    ? items.map(m => `<div class="equip is-on"><div class="grow"><b>${m.name}</b><span>${m.qty}${m.unit ? " " + m.unit : ""} · lançado ${m.at || "hoje"}</span></div><span class="e-state">Em comodato</span></div>`).join("")
+    : `<div class="equip-empty">Nenhum equipamento em comodato nesta OS.<br>Marque Comodato ao lançar o equipamento.</div>`;
 }
 function updatePickSum() {
   const rows = $$("#pickList .pick-row");
@@ -1862,9 +1914,12 @@ function launchMaterialsSheet() {
     if (item.detail === "Ferramenta" || item.qty <= 0) return "";
     const search = (item.name + " " + item.detail).toLowerCase();
     const avail = item.qty + (item.unit ? " " + item.unit : "");
-    return `<div class="pick-row" data-pick="${i}" data-name="${item.name}" data-detail="${item.detail}" data-icon="${item.icon}" data-unit="${item.unit || ""}" data-max="${item.qty}" data-search="${search}">
+    const equip = item.detail.indexOf("Equipamento") === 0;
+    return `<div class="pick-row" data-pick="${i}" data-name="${item.name}" data-detail="${item.detail}" data-icon="${item.icon}" data-unit="${item.unit || ""}" data-max="${item.qty}" data-mode="${equip ? "comodato" : "baixa"}" data-search="${search}">
       <span class="s-ico">${svgUse(item.icon === "i-split" ? "i-route" : item.icon)}</span>
-      <div><b>${item.name}</b><span>${item.detail} · ${avail} em estoque</span></div>
+      <div class="pick-info"><b>${item.name}</b><span>${item.detail} · ${avail} em estoque</span>
+        ${equip ? `<button class="pick-mode" type="button" data-pick-mode aria-pressed="true" title="Desmarque para registrar como venda (baixa OS)"><i>${svgUse("i-check")}</i>Comodato</button>` : ""}
+      </div>
       <div class="step-control"><button data-pick-step="-1" aria-label="Diminuir">${svgUse("i-minus")}</button><b class="pick-qty">0</b><button data-pick-step="1" aria-label="Aumentar">${svgUse("i-plus")}</button></div>
     </div>`;
   }).join("");
@@ -1890,16 +1945,17 @@ function confirmLaunch() {
   if (!os) return;
   const picked = $$("#pickList .pick-row").map(row => ({
     name: row.dataset.name, detail: row.dataset.detail, icon: row.dataset.icon,
-    unit: row.dataset.unit, qty: parseInt(row.querySelector(".pick-qty").textContent, 10) || 0
+    unit: row.dataset.unit, mode: row.dataset.mode || "baixa",
+    qty: parseInt(row.querySelector(".pick-qty").textContent, 10) || 0
   })).filter(item => item.qty > 0);
   if (!picked.length) return;
   os.materials = os.materials || [];
   picked.forEach(item => {
     const stock = STOCK.find(s => s.name === item.name);
     if (stock) stock.qty = Math.max(0, stock.qty - item.qty);
-    const open = os.materials.find(m => m.name === item.name && m.status !== "estornado");
+    const open = os.materials.find(m => m.name === item.name && (m.mode || "baixa") === item.mode && m.status !== "estornado");
     if (open) { open.qty += item.qty; open.at = "Agora"; }
-    else os.materials.push({ name: item.name, detail: item.detail, icon: item.icon, unit: item.unit, qty: item.qty, at: "Agora", status: "lancado" });
+    else os.materials.push({ name: item.name, detail: item.detail, icon: item.icon, unit: item.unit, mode: item.mode, qty: item.qty, at: "Agora", status: "lancado" });
   });
   closeSheet();
   activateTab("lancamentos");
@@ -1909,21 +1965,44 @@ function confirmLaunch() {
 function voidMaterialSheet(index) {
   const os = OS[state.currentOS];
   const m = os && os.materials && os.materials[index];
-  if (!m) return;
-  openSheet(`<h2>Estornar material</h2><p class="sheet-sub">O item volta ao estoque e fica marcado como estornado nesta OS.</p>
-    <div class="summary-service"><small>ITEM</small><b>${m.name}</b><span>${m.qty}${m.unit ? " " + m.unit : ""} · ${m.at || "hoje"}</span></div>
-    <div class="sheet-actions"><button class="btn btn-ghost" data-close-sheet>Cancelar</button><button class="btn btn-ember" data-void-confirm="${index}">Estornar</button></div>`);
+  if (!m || m.qty <= 0) return;
+  const total = m.qty + (m.unit ? " " + m.unit : "");
+  openSheet(`<h2>Estornar material</h2><p class="sheet-sub">Informe quantas unidades voltam ao estoque. O restante continua lançado na OS.</p>
+    <div class="summary-service"><small>ITEM</small><b>${m.name}</b><span>${total} lançados${m.voided ? " · " + m.voided + " já estornados" : ""}</span></div>
+    <div class="void-box"><label for="voidQty">Quantidade a estornar</label>
+      <div class="void-field"><input id="voidQty" type="number" inputmode="numeric" min="1" max="${m.qty}" value="1" aria-label="Quantidade a estornar"><button type="button" class="void-all" id="voidAll">Tudo (${m.qty})</button></div>
+    </div>
+    <div class="sheet-actions"><button class="btn btn-ghost" data-close-sheet>Cancelar</button><button class="btn btn-ember" data-void-confirm="${index}">Estornar 1</button></div>`);
+  const input = $("#voidQty");
+  if (input) {
+    const sync = () => {
+      const b = $("[data-void-confirm]");
+      const n = Math.max(1, Math.min(m.qty, parseInt(input.value, 10) || 1));
+      if (b) b.textContent = "Estornar " + n;
+    };
+    input.addEventListener("input", sync);
+    input.addEventListener("change", () => { input.value = Math.max(1, Math.min(m.qty, parseInt(input.value, 10) || 1)); sync(); });
+    const all = $("#voidAll");
+    if (all) all.addEventListener("click", () => { input.value = m.qty; sync(); });
+  }
 }
 function confirmVoid(index) {
   const os = OS[state.currentOS];
   const m = os && os.materials && os.materials[index];
-  if (!m || m.status === "estornado") { closeSheet(); return; }
-  m.status = "estornado";
+  if (!m || m.qty <= 0) { closeSheet(); return; }
+  const input = $("#voidQty");
+  let n = parseInt(input ? input.value : "1", 10) || 1;
+  n = Math.max(1, Math.min(m.qty, n));
+  m.qty -= n;
+  m.voided = (m.voided || 0) + n;
+  if (m.qty <= 0) m.status = "estornado";
   const stock = STOCK.find(s => s.name === m.name);
-  if (stock) stock.qty += m.qty;
+  if (stock) stock.qty += n;
   closeSheet();
   renderMaterials(os);
-  showToast("Material estornado e devolvido ao estoque.");
+  const plural = n > 1;
+  const feminine = !m.unit;
+  showToast(n + (m.unit ? " " + m.unit : (plural ? " unidades" : " unidade")) + (plural ? (feminine ? " estornadas" : " estornados") : " estornada") + (plural ? (feminine ? " e devolvidas" : " e devolvidos") : " e devolvida") + " ao estoque.");
 }
 function setupMapZoom() {
   $$(".map-screen, .map-panel").forEach(surface => {
@@ -2346,19 +2425,65 @@ function applyServiceFont() {
 }
 $("#svcMinus").addEventListener("click", () => { svcFont = Math.max(8, svcFont - 1); applyServiceFont(); });
 $("#svcPlus").addEventListener("click", () => { svcFont = Math.min(14, svcFont + 1); applyServiceFont(); });
+function applyModelChip(model, previous) {
+  const os = OS[state.currentOS];
+  const field = $("#serviceText");
+  if (!os || !field) return;
+  field.value = serviceTemplate(model, os);
+  os.draft = field.value;
+  fitServiceField(field);
+  field.focus();
+  closeSheet();
+  const kind = model === "instalacao" ? "instalação" : "rede";
+  if (previous === undefined) { showToast("Modelo de " + kind + " aplicado."); return; }
+  const osId = os.id;
+  showToast("Modelo de " + kind + " aplicado. Desfazer por 10 s.", false, {
+    label: "Desfazer",
+    run: () => {
+      const current = OS[state.currentOS];
+      const f = $("#serviceText");
+      if (!current || current.id !== osId || !f) return;
+      f.value = previous;
+      current.draft = previous;
+      fitServiceField(f);
+      f.focus();
+      showToast("Conteúdo anterior restaurado.");
+    }
+  });
+}
 $$(".model-chip").forEach(chip => chip.addEventListener("click", () => {
   const os = OS[state.currentOS];
   if (!os) return;
   if (os.status !== "execucao") { showToast("Faça o check-in para liberar o preenchimento."); return; }
   const field = $("#serviceText");
   if (!field) return;
-  field.value = serviceTemplate(chip.dataset.model, os);
-  os.draft = field.value;
-  fitServiceField(field);
-  field.focus();
-  showToast(chip.dataset.model === "instalacao" ? "Modelo de instalação aplicado." : "Modelo de rede aplicado.");
+  const previous = field.value;
+  if (!previous.trim()) { applyModelChip(chip.dataset.model); return; }
+  const kind = chip.dataset.model === "instalacao" ? "instalação" : "rede";
+  state.modelPending = { model: chip.dataset.model, previous };
+  openSheet(`<h2>Substituir serviço prestado?</h2><p class="sheet-sub">O campo já tem conteúdo. O modelo de ${kind} substitui o texto atual.</p>
+    <div class="summary-service"><small>CONTEÚDO ATUAL</small><b class="undo-preview">${escHtml(previous).slice(0, 260)}${previous.length > 260 ? "…" : ""}</b></div>
+    <p class="undo-hint">${svgUse("i-clock")} Depois de aplicar, dá para desfazer por 10 segundos.</p>
+    <div class="sheet-actions"><button class="btn btn-ghost" data-close-sheet>Cancelar</button><button class="btn btn-ember" data-apply-model>Aplicar modelo</button></div>`);
 }));
 document.addEventListener("click", e => {
+  const applyModel = e.target.closest("[data-apply-model]");
+  if (applyModel) {
+    const pending = state.modelPending;
+    if (pending) applyModelChip(pending.model, pending.previous);
+    return;
+  }
+  const pickMode = e.target.closest("[data-pick-mode]");
+  if (pickMode) {
+    const row = pickMode.closest(".pick-row");
+    const toVenda = row.dataset.mode === "comodato";
+    row.dataset.mode = toVenda ? "venda" : "comodato";
+    pickMode.classList.toggle("is-venda", toVenda);
+    pickMode.setAttribute("aria-pressed", toVenda ? "false" : "true");
+    pickMode.innerHTML = (toVenda ? "<i></i>" : "<i>" + svgUse("i-check") + "</i>") + (toVenda ? "Venda" : "Comodato");
+    pickMode.title = toVenda ? "Venda (baixa OS). Toque para voltar a comodato." : "Desmarque para registrar como venda (baixa OS)";
+    return;
+  }
   const pickStep = e.target.closest("[data-pick-step]");
   if (pickStep) {
     const row = pickStep.closest(".pick-row");
