@@ -249,6 +249,21 @@ body{margin:0;min-height:100vh;background:#07090c;color:#dfe7ef;font-family:Robo
 .metric b{display:block;font-family:"Cascadia Mono",Consolas,monospace;font-size:1.1em}
 .metric span{font-size:.7em;color:var(--muted)}
 .speed-res{padding:14px 18px 24px}
+.speed-actions{display:grid;gap:8px;margin-top:10px}
+.sheet-shot{width:100%;border-radius:10px;border:1px solid var(--border);margin:2px 0 10px;display:block}
+.pick-wrap{padding:12px 14px 26px}
+.pick-note{display:flex;gap:8px;align-items:flex-start;font-size:.78em;color:var(--muted);line-height:1.5;margin:2px 2px 12px}
+.pick-note svg{width:16px;height:16px;fill:none;stroke:var(--primary);stroke-width:2;flex:0 0 auto;margin-top:1px}
+.pick-item{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
+.pick-item:hover{border-color:color-mix(in srgb,var(--primary) 45%,transparent)}
+.pick-item .letter{width:40px;height:40px;border-radius:50%;background:var(--surfaceAlt);display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.pick-item .grow b{display:block;font-size:.92em}
+.pick-item .grow span{display:block;font-size:.76em;color:var(--muted);margin-top:2px}
+.pick-item .grow span.mono{font-family:"Cascadia Mono",Consolas,monospace}
+.pick-item>svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2}
+.attach .tag.speed{background:var(--primary);color:#08111c;font-weight:700}
+.temp{display:flex;gap:8px;align-items:flex-start;background:color-mix(in srgb,var(--amber) 12%,transparent);border:1px solid color-mix(in srgb,var(--amber) 38%,transparent);color:var(--amber);border-radius:10px;padding:10px 12px;font-size:.78em;margin-top:10px;line-height:1.45}
+.temp svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;flex:0 0 auto;margin-top:1px}
 .res-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}
 .res-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.85em;border-bottom:1px solid var(--border)}
 .res-row:last-child{border-bottom:0}
@@ -367,6 +382,7 @@ body{margin:0;min-height:100vh;background:#07090c;color:#dfe7ef;font-family:Robo
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></symbol>
 <symbol id="i-desc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M4 20h16"/></symbol>
 <symbol id="i-loc" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
 <symbol id="i-event" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
 <symbol id="i-build" viewBox="0 0 24 24"><path d="m14.5 6.5 3-3 3 3-3 3-3-3Z"/><path d="m4 20 8-8"/><path d="m4 20-1.5-4L9 9.5l2.5 2.5L5 19.5 4 20Z"/></symbol>
@@ -394,6 +410,7 @@ body{margin:0;min-height:100vh;background:#07090c;color:#dfe7ef;font-family:Robo
     <div class="note-item"><span class="num">01</span><div><b>Fluxo do original</b><span>Login com provedor, painel com datas e atrasos, fila de OS por período.</span></div></div>
     <div class="note-item"><span class="num">02</span><div><b>OS completa</b><span>Oito abas: OS, cliente, equipe, mapa, anexos, assinatura, lançamentos e comodato.</span></div></div>
     <div class="note-item"><span class="num">03</span><div><b>Material de apoio</b><span>Estoque, teste de velocidade, relatório do mês, notificações e temas.</span></div></div>
+<div class="note-item"><span class="num">04</span><div><b>Screenshot do speedtest</b><span>Salvar no celular ou anexar direto numa OS em execução do dia, sem passar pela galeria.</span></div></div>
   </div>
   <div class="intro-actions">
     <button class="ghost-btn" id="restartBtn"><svg><use href="#i-refresh"></use></svg>Reiniciar</button>
@@ -462,6 +479,10 @@ body{margin:0;min-height:100vh;background:#07090c;color:#dfe7ef;font-family:Robo
           <div class="tabs icons" id="osTabs"></div>
           <div class="scroll" id="osScroll"></div>
         </section>
+        <section class="screen picks" data-screen="picks">
+          <header class="appbar"><button class="icon-btn" data-back aria-label="Voltar"><svg><use href="#i-back"></use></svg></button><div class="grow"><h1>Salvar na OS</h1><span class="sub" id="pickSub">Ordens em execução hoje</span></div></header>
+          <div class="scroll"><div class="pick-wrap" id="pickBody"></div></div>
+        </section>
         <section class="screen stock" data-screen="stock">
           <header class="appbar"><button class="icon-btn" data-back aria-label="Voltar"><svg><use href="#i-back"></use></svg></button><h1 class="grow">Estoque</h1><button class="icon-btn" id="stockRefresh" aria-label="Atualizar"><svg><use href="#i-refresh"></use></svg></button></header>
           <div class="scroll" id="stockBody"></div>
@@ -500,7 +521,7 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var app = $("#app");
 var screens = $$(".screen");
-var S = { theme:"escuro", ts:1, cur:"boot", stack:[], osTab:0, otab:"abertas", search:"", searchAberto:false, month:0, os:null, mapSel:null, stab:"teste", speedTimer:null, drawer:false };
+var S = { theme:"escuro", ts:1, cur:"boot", stack:[], osTab:0, otab:"abertas", search:"", searchAberto:false, month:0, os:null, mapSel:null, stab:"teste", speedTimer:null, drawer:false, speedResult:null, pickAll:false };
 
 function pad(n){ return (n < 10 ? "0" : "") + n; }
 function isoDay(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -758,12 +779,13 @@ function paneMapa(o){
   return h + '<div class="grid2 mt12"><button class="btn btn-out" id="mapsBtn2">' + icon("external") + 'Google Maps</button><button class="btn btn-fill" id="rotaBtn">' + icon("pin") + 'Traçar rota</button></div></div>';
 }
 function paneAnexos(o){
-  var h = '<div class="panel"><div class="row"><div class="grow"><b style="font-size:.95em">Fotos e documentos</b><div class="muted" style="font-size:.78em">3 anexos · ' + fmtData(o.ag) + '</div></div><button class="btn btn-text" id="addAnexo">' + icon("plus") + 'Adicionar</button></div>';
+  var anexos = o.anexos || [{ tag:"Antes" }, { tag:"Depois" }, { tag:"Comprovante" }];
+  var h = '<div class="panel"><div class="row"><div class="grow"><b style="font-size:.95em">Fotos e documentos</b><div class="muted" style="font-size:.78em">' + anexos.length + ' anexo(s) · ' + fmtData(o.ag) + '</div></div><button class="btn btn-text" id="addAnexo">' + icon("plus") + 'Adicionar</button></div>';
   h += '<div class="attach-grid mt12">';
-  ["Antes","Depois","Comprovante"].forEach(function(t, i){
-    h += '<div class="attach"><div class="photo-mock"></div><span class="tag">' + t + '</span><div style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:4px;padding:2px 5px;font-size:.6em">' + (i + 1) + '/3</div></div>';
+  anexos.forEach(function(a, i){
+    h += '<div class="attach">' + (a.img ? '<img src="' + a.img + '" alt="' + a.tag + '">' : '<div class="photo-mock"></div>') + '<span class="tag' + (a.speed ? ' speed' : '') + '">' + a.tag + '</span><div style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:4px;padding:2px 5px;font-size:.6em">' + (i + 1) + '/' + anexos.length + '</div></div>';
   });
-  h += '</div><div class="muted mt12" style="font-size:.8em;line-height:1.5">As imagens são ilustrativas nesta demonstração. No aplicativo, a câmera anexa a foto com data, hora e coordenadas.</div></div>';
+  h += '</div><div class="muted mt12" style="font-size:.8em;line-height:1.5">' + (o.anexos ? 'O screenshot do teste de velocidade entra direto por aqui, sem passar pela galeria.' : 'As imagens são ilustrativas nesta demonstração. No aplicativo, a câmera anexa a foto com data, hora e coordenadas.') + '</div></div>';
   return h;
 }
 function paneAssinatura(o){
@@ -813,6 +835,116 @@ function renderStock(){
   $("#stockBody").innerHTML = h + '<div style="height:16px"></div>';
   $("#stockSearch").addEventListener("input", function(){ var q = this.value.toLowerCase(); $$("#stockBody .prod").forEach(function(p){ p.style.display = p.dataset.prod.indexOf(q) >= 0 ? "" : "none"; }); });
 }
+function speedSaveBtn(){
+  return '<button class="btn btn-fill btn-block" id="speedSave">' + icon("download") + 'Salvar resultado</button>';
+}
+function speedShot(r, o){
+  r = r || S.speedResult || { down:0, up:0, ping:0, jitter:0, quando:new Date(), servidor:"Ipatinga · SGP" };
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+  var g = c.getContext("2d");
+  function rr(x, y, w, h, rad, fill, stroke){
+    g.beginPath();
+    g.moveTo(x + rad, y); g.arcTo(x + w, y, x + w, y + h, rad); g.arcTo(x + w, y + h, x, y + h, rad);
+    g.arcTo(x, y + h, x, y, rad); g.arcTo(x, y, x + w, y, rad); g.closePath();
+    if (fill){ g.fillStyle = fill; g.fill(); }
+    if (stroke){ g.strokeStyle = stroke; g.lineWidth = 2; g.stroke(); }
+  }
+  var bg = g.createLinearGradient(0, 0, 1080, 1350);
+  bg.addColorStop(0, "#101a27"); bg.addColorStop(0.55, "#0b1220"); bg.addColorStop(1, "#070b11");
+  g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
+  g.strokeStyle = "rgba(249,115,22,.10)"; g.lineWidth = 2;
+  [230, 340, 460, 590].forEach(function(rad){ g.beginPath(); g.arc(540, 470, rad, 0, Math.PI * 2); g.stroke(); });
+  g.fillStyle = "#F97316"; g.fillRect(72, 72, 8, 46);
+  g.fillStyle = "#eef4fb"; g.font = "600 34px 'Segoe UI', Arial"; g.textAlign = "left"; g.fillText("APP FTTH TÉCNICO", 100, 106);
+  g.fillStyle = "#8494a7"; g.font = "400 24px 'Segoe UI', Arial"; g.fillText("TESTE DE VELOCIDADE · SGP", 100, 142);
+  g.strokeStyle = "#1c2a38"; g.lineWidth = 26; g.lineCap = "round";
+  g.beginPath(); g.arc(540, 470, 235, Math.PI * 0.8, Math.PI * 2.2); g.stroke();
+  var frac = Math.max(0.02, Math.min(r.down / 600, 1));
+  var grad = g.createLinearGradient(305, 0, 775, 0);
+  grad.addColorStop(0, "#F97316"); grad.addColorStop(1, "#22D3EE");
+  g.strokeStyle = grad; g.beginPath(); g.arc(540, 470, 235, Math.PI * 0.8, Math.PI * 0.8 + Math.PI * 1.4 * frac); g.stroke();
+  g.textAlign = "center";
+  g.fillStyle = "#f4f8fc"; g.font = "300 148px 'Segoe UI', Arial"; g.fillText(r.down.toFixed(0), 540, 500);
+  g.fillStyle = "#8494a7"; g.font = "400 26px 'Segoe UI', Arial"; g.fillText("Mbps de download", 540, 542);
+  g.fillStyle = "#22D3EE"; g.font = "600 22px 'Segoe UI', Arial"; g.fillText("CONCLUÍDO · " + r.ping + " ms", 540, 584);
+  var cards = [["DOWNLOAD", r.down.toFixed(1) + " Mbps"], ["UPLOAD", r.up.toFixed(1) + " Mbps"], ["LATÊNCIA", r.ping + " ms"]];
+  cards.forEach(function(kv, i){
+    var x = 72 + i * 318;
+    rr(x, 690, 300, 132, 18, "#111c29", "#1e2d3d");
+    g.textAlign = "left";
+    g.fillStyle = "#8494a7"; g.font = "600 20px 'Segoe UI', Arial"; g.fillText(kv[0], x + 24, 736);
+    g.fillStyle = ["#F97316", "#22D3EE", "#eef4fb"][i]; g.font = "600 42px 'Cascadia Mono', Consolas, monospace"; g.fillText(kv[1], x + 24, 790);
+  });
+  rr(72, 852, 936, 300, 20, "#0e1824", "#1e2d3d");
+  g.textAlign = "left"; g.fillStyle = "#8494a7"; g.font = "500 22px 'Segoe UI', Arial";
+  g.fillText("Servidor", 104, 900); g.fillText("Data e hora", 560, 900);
+  g.fillStyle = "#eef4fb"; g.font = "400 28px 'Segoe UI', Arial";
+  g.fillText(r.servidor || "Ipatinga · SGP", 104, 938);
+  g.fillText(fmtCurta(r.quando || new Date()), 560, 938);
+  g.fillStyle = "#8494a7"; g.font = "500 22px 'Segoe UI', Arial";
+  g.fillText("Jitter", 104, 1002); g.fillText("Perda de pacotes", 560, 1002);
+  g.fillStyle = "#eef4fb"; g.font = "400 28px 'Segoe UI', Arial";
+  g.fillText((r.jitter || 0) + " ms", 104, 1040); g.fillText("0%", 560, 1040);
+  g.fillStyle = "#8494a7"; g.font = "500 22px 'Segoe UI', Arial"; g.fillText("OS vinculada", 104, 1104);
+  g.fillStyle = o ? "#F97316" : "#5b6b7d"; g.font = "600 28px 'Segoe UI', Arial";
+  g.fillText(o ? ("OS " + o.id + " · " + o.cliente) : "Não vinculada", 104, 1142);
+  g.textAlign = "left"; g.fillStyle = "#5b6b7d"; g.font = "400 22px 'Segoe UI', Arial";
+  g.fillText("Screenshot gerado no app · dados simulados", 72, 1290);
+  g.textAlign = "right"; g.fillStyle = "#F97316"; g.fillText("SGP SUPORTE DE CAMPO", 1008, 1290);
+  g.textAlign = "left";
+  return c.toDataURL("image/png");
+}
+function baixarShot(r){
+  var d = new Date();
+  var a = document.createElement("a");
+  a.href = speedShot(r);
+  a.download = "speedtest-" + isoDay(d) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + ".png";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function sheetSalvar(){
+  var r = S.speedResult;
+  if (!r){ mostrar("Faça um teste primeiro."); return; }
+  var shot = speedShot(r);
+  openSheet('<h2>Salvar teste</h2><p class="sub">' + r.down.toFixed(1) + ' Mbps ↓ · ' + r.up.toFixed(1) + ' Mbps ↑ · ' + r.ping + ' ms</p>',
+    '<img class="sheet-shot" src="' + shot + '" alt="Prévia do screenshot">' +
+    '<div class="grid2"><button class="btn btn-out" id="savePhone">' + icon("download") + 'No celular</button><button class="btn btn-fill" id="saveOS">' + icon("assignment") + 'Na OS</button></div>' +
+    '<div class="pick-note">' + icon("info") + '<span>No celular, o PNG vai para Downloads/Galeria. Em <b>Na OS</b>, escolha uma ordem em execução hoje e o anexo entra direto na OS, sem passar pela galeria.</span></div>');
+  $("#savePhone").addEventListener("click", function(){ baixarShot(r); closeSheet(); mostrar("Screenshot salvo no celular."); });
+  $("#saveOS").addEventListener("click", function(){ closeSheet(); S.pickAll = false; renderPicks(); setScreen("picks"); });
+}
+function renderPicks(){
+  if (!S.speedResult){ mostrar("Faça um teste primeiro."); return; }
+  var now = new Date();
+  var hoje = function(o){ return o.ag.toDateString() === now.toDateString(); };
+  var exec = ABERTAS.filter(function(o){ return o.st === 2 && hoje(o); });
+  var todas = ABERTAS.filter(function(o){ return o.st !== 1 && hoje(o); });
+  var base = S.pickAll ? todas : exec;
+  var h = '<div class="pick-note">' + icon("info") + '<span>' + (S.pickAll ? 'Todas as OS de hoje ainda não finalizadas.' : 'Somente ordens <b>em execução hoje</b>. O screenshot é anexado sem passar pela galeria.') + '</span></div>';
+  if (!base.length){
+    h += '<div class="empty-state">' + icon("assignment") + '<b>Nenhuma OS em execução hoje</b><span>Salve no celular ou liste todas as OS do dia.</span></div>';
+  } else {
+    base.forEach(function(o){
+      h += '<div class="pick-item" data-picksave="' + o.id + '"><div class="letter">' + o.cliente.charAt(0) + '</div><div class="grow"><b>' + o.cliente + '</b><span class="mono">OS ' + o.id + ' · ' + fmtHora(o.ag) + ' · ' + STATUS[o.st] + ' · ' + o.motivo + '</span></div>' + icon("chev") + '</div>';
+    });
+  }
+  if (!S.pickAll) h += '<button class="btn btn-text btn-block mt8" id="pickAllBtn">' + icon("assignment") + 'Mostrar todas as OS de hoje</button>';
+  $("#pickBody").innerHTML = h;
+  $("#pickSub").textContent = S.pickAll ? "Todas as OS de hoje" : "Ordens em execução hoje";
+  var all = $("#pickAllBtn"); if (all) all.addEventListener("click", function(){ S.pickAll = true; renderPicks(); });
+}
+function anexarNaOS(id){
+  var o = byId(id); if (!o || !S.speedResult) return;
+  var shot = speedShot(S.speedResult, o);
+  if (!o.anexos) o.anexos = [];
+  o.anexos.push({ tag:"Speedtest", img:shot, speed:true, quando:fmtCurta(new Date()) });
+  S.speedResult.os = o.id;
+  openSheet('<h2>Screenshot enviado</h2><p class="sub">Anexado à OS ' + o.id + ' · ' + o.cliente + '</p>',
+    '<img class="sheet-shot" src="' + shot + '" alt="Screenshot anexado">' +
+    '<div class="temp">' + icon("info") + '<span>Arquivo salvo <b>temporariamente</b> no armazenamento do aparelho e enviado direto para os anexos da OS. Nenhuma cópia vai para a galeria.</span></div>',
+    '<div class="grid2"><button class="btn btn-out" data-close>Concluir</button><button class="btn btn-fill" id="verOSAnexos">' + icon("assignment") + 'Ver anexos</button></div>');
+  $("#verOSAnexos").addEventListener("click", function(){ closeSheet(); openOS(o.id); S.osTab = 4; renderOS(); });
+}
+
 function renderSpeed(){
   var h = "";
   if (S.stab === "hist"){
@@ -831,6 +963,7 @@ function renderSpeed(){
   h += '<div class="metrics"><div class="metric"><b id="mPing">--</b><span>Ping (ms)</span></div><div class="metric"><b id="mJit">--</b><span>Jitter (ms)</span></div><div class="metric"><b id="mSrv">AUTO</b><span>Servidor</span></div></div>';
   h += '<div class="speed-res"><div class="res-card"><div class="res-row"><span>Download</span><b id="rDown">-- Mbps</b></div><div class="res-row"><span>Upload</span><b id="rUp">-- Mbps</b></div><div class="res-row"><span>Latência</span><b id="rPing">-- ms</b></div><div class="res-row"><span>Perda de pacotes</span><b id="rLoss">0%</b></div></div>';
   h += '<button class="btn btn-fill btn-block mt12" id="speedStart">' + icon("play") + 'Iniciar teste</button>';
+  h += '<div id="speedActions" class="speed-actions">' + (S.speedResult ? speedSaveBtn() : '') + '</div>';
   h += '<button class="btn btn-text btn-block mt8" id="speedServer">' + icon("dns") + 'Usar servidor automático</button>';
   h += '<div class="muted" style="font-size:.72em;text-align:center;margin-top:8px;line-height:1.5">Simulação visual do teste. Nenhum dado de rede é enviado.</div></div>';
   $("#speedBody").innerHTML = h;
@@ -867,6 +1000,8 @@ function startSpeed(){
       $("#rUp").textContent = alvoUp.toFixed(1) + " Mbps";
       $("#rPing").textContent = ping + " ms";
       HISTORICO.unshift({ quando:fmtCurta(new Date()), down:alvoDown, up:alvoUp, ping:ping, jitter:jit, servidor:"Ipatinga · SGP" });
+      S.speedResult = { down:alvoDown, up:alvoUp, ping:ping, jitter:jit, quando:new Date(), servidor:"Ipatinga · SGP" };
+      var act = $("#speedActions"); if (act) act.innerHTML = speedSaveBtn();
       if (btn){ btn.disabled = false; btn.innerHTML = icon("refresh") + "Testar novamente"; }
       mostrar("Teste concluído · " + alvoDown.toFixed(0) + " Mbps de download");
       return;
@@ -1020,6 +1155,9 @@ document.addEventListener("click", function(e){
   if ((c = closest(e.target, "[data-ostab]"))){ S.osTab = parseInt(c.dataset.ostab); renderOS(); return; }
   if ((c = closest(e.target, "[data-otab]"))){ S.otab = c.dataset.otab; S.search = ""; renderOrders(); return; }
   if ((c = closest(e.target, "[data-os]"))){ closeSheet(); openOS(parseInt(c.dataset.os)); return; }
+  if (e.target.id === "speedSave"){ sheetSalvar(); return; }
+  if ((c = closest(e.target, "[data-picksave]"))){ anexarNaOS(parseInt(c.dataset.picksave)); return; }
+  if (e.target.id === "addAnexoSpeed"){ closeSheet(); S.pickAll = false; renderPicks(); setScreen("picks"); return; }
   if ((c = closest(e.target, "[data-pin]"))){ S.mapSel = byId(parseInt(c.dataset.pin)); renderMap(); return; }
   if ((c = closest(e.target, "[data-notif]"))){ var nid = parseInt(c.dataset.notif); NOTIFS.forEach(function(n){ if (n.id === nid) n.lida = true; }); renderNotifs(); if (nid === 2) openOS(2604); else mostrar("Notificação marcada como lida."); return; }
   if ((c = closest(e.target, "[data-theme-set]"))){ setTheme(c.dataset.themeSet); sheetTema(); return; }
@@ -1044,7 +1182,7 @@ document.addEventListener("click", function(e){
   if (e.target.id === "ordersHoje"){ mostrar("Período: hoje · " + fmtData(new Date())); return; }
   if (e.target.id === "checkinBtn"){ confirmar("Confirmar check-in?", "Você está no endereço do cliente?\n\n" + S.os.endereco + ", " + S.os.bairro, "Confirmar", function(){ S.os.checked = true; renderOS(); mostrar("Check-in confirmado às " + fmtHora(new Date()) + "."); }); return; }
   if (e.target.id === "salvarOS"){ mostrar("OS " + S.os.id + " salva (demonstração)."); return; }
-  if (e.target.id === "addAnexo"){ mostrar("Câmera indisponível nesta demonstração."); return; }
+  if (e.target.id === "addAnexo"){ openSheet("<h2>Adicionar anexo</h2><p class=\"sub\">Escolha a origem do arquivo.</p>", "<div class=\"grid2\"><button class=\"btn btn-out\" data-close>Tirar foto</button><button class=\"btn btn-fill\" id=\"addAnexoSpeed\">Salvar teste</button></div><div class=\"pick-note\"><svg><use href=\"#i-info\"></use></svg><span>A câmera e a galeria são simuladas. O <b>teste de velocidade</b> gera o screenshot e anexa na OS.</span></div>"); return; }
   if (e.target.id === "addMaterial"){ sheetMaterial(); return; }
   if (e.target.id === "estornarBtn"){ confirmar("Estornar material?", "Os itens voltam para o estoque de origem.", "Estornar", function(){ mostrar("Materiais estornados ao estoque."); }); return; }
   if (e.target.id === "baixaBtn"){ mostrar("Baixa confirmada na OS " + S.os.id + "."); return; }
