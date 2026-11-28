@@ -502,10 +502,11 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .section-more{display:inline-flex;align-items:center;gap:2px;font-size:8px;font-weight:700;color:var(--ember2);letter-spacing:.04em}
 .section-more svg{width:12px;height:12px}
 .screen.report{padding:44px 18px 30px}
-.report-head{display:flex;align-items:center;gap:10px}
+.report-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.report-head .grow{flex:1 1 148px}
 .report-head .icon-btn svg{transform:rotate(180deg)}
 .report-head .eyebrow{font:600 6.5px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.14em;color:var(--ember2);text-transform:uppercase}
-.report-head h1{font-size:21px;letter-spacing:-.04em;margin:4px 0 0}
+.report-head h1{font-size:21px;letter-spacing:-.04em;margin:4px 0 0;white-space:nowrap}
 .month-picker{position:relative;flex:0 0 auto;margin-left:auto;max-width:118px}
 .month-picker select{width:100%;appearance:none;-webkit-appearance:none;padding:9px 21px 9px 9px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);color:var(--text);font:650 6.6px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.02em;cursor:pointer}
 .month-picker select:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
@@ -548,8 +549,8 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .type-os .os-id small{display:block;margin-top:3px;font:500 5.5px/1.2 "Cascadia Mono",Consolas,monospace;color:var(--dim);letter-spacing:.03em}
 .type-os .os-info{flex:1;min-width:0}
 .type-os .os-info b{display:block;font-size:7.4px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.type-os .os-info span{display:flex;align-items:center;gap:3px;margin-top:3px;font-size:6px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.type-os .os-info svg{flex:0 0 auto;width:8px;height:8px}
+.type-os .os-info span{position:relative;display:block;margin-top:2px;padding-left:11px;font-size:6.2px;line-height:1.4;color:var(--dim);white-space:normal}
+.type-os .os-info span svg{position:absolute;left:0;top:1px;width:8px;height:8px}
 .type-os .os-chev{flex:0 0 auto;width:11px;height:11px;color:var(--dim)}
 .report-note{margin-top:12px;text-align:center;font:500 5.8px/1.4 "Cascadia Mono",Consolas,monospace;color:var(--dim);letter-spacing:.04em}
 
@@ -1017,7 +1018,7 @@ body.focus-mode .focus-exit{display:flex}
 
           <section class="screen report" data-screen="report">
             <div class="report-head"><button class="icon-btn" id="reportBack" aria-label="Voltar"><svg><use href="#i-chevron"></use></svg></button><div class="grow"><div class="eyebrow" id="reportMonthLabel">Novembro 2026</div><h1>Resumo do mês</h1></div><label class="month-picker"><select id="reportMonth" aria-label="Selecionar mês do resumo"><option value="2026-11">Novembro 2026</option></select><svg><use href="#i-chevron-down"></use></svg></label></div>
-            <div class="report-hero"><div><small>Finalizadas</small><b id="reportTotal">24</b><span class="period" id="reportRange">01 a 30 de novembro</span></div><div class="report-hero-side"><b id="reportAvg">1,0</b><span>por dia útil<br>seg–sáb</span></div></div>
+            <div class="report-hero"><div><small>Finalizadas</small><b id="reportTotal">24</b><span class="period" id="reportRange">01 a 30 de novembro</span></div><div class="report-hero-side"><b id="reportAvg">1,0</b><span>por dia útil</span></div></div>
             <div class="report-card"><div class="report-card-head"><h2>Finalizadas por semana</h2><span class="mono" id="reportWeekTotal">24 no mês</span></div><div class="report-bars" id="reportWeeks"></div></div>
             <div class="report-card report-types-card"><div class="report-card-head"><h2>Por tipo de serviço</h2><span class="mono" id="reportTypeTotal">4 tipos</span></div><div id="reportTypes"></div></div>
             <div class="report-note" id="reportNote">Mês completo · 01 a 30 de novembro · 25 dias úteis (seg–sáb)</div>
@@ -1273,7 +1274,7 @@ const REPORT_MONTHS = [
     queue.forEach((ti, idx) => {
       const type = REPORT_TYPES[ti];
       const person = REPORT_PEOPLE[(idx + mi * 6) % REPORT_PEOPLE.length];
-      const day = slots[Math.floor(idx * slots.length / queue.length)];
+      const day = slots[Math.round(idx * (slots.length - 1) / (queue.length - 1))];
       const id = String(m.base + idx);
       const win = REPORT_WINDOWS[idx % REPORT_WINDOWS.length];
       const parts = person[0].split(" ");
@@ -1311,6 +1312,7 @@ const REPORT_MONTHS = [
 const state = {
   current: "boot", detailFrom: "orders", currentOS: "4821", filter: "todos", search: "",
   theme: "escuro", textScale: 100, loggingIn: false, notifCount: 2,
+  reportMonth: "2026-11", reportType: "instalacao",
   bootTimer: null, bootInterval: null, toastTimer: null,
   signatureInit: false, sigInk: false,
   speed: { running: false, done: false, raf: null }
@@ -1337,6 +1339,7 @@ function showScreen(name) {
   if (name === "orders") applyFilters();
   if (name === "profile") { syncThemeUI(); syncTextUI(); }
   if (name === "speed") { /* mantém o estado do medidor */ }
+  if (name === "report") renderMonthReport(state.reportMonth);
   const detailBody = $(".detail-body");
   if (name === "detail" && detailBody) detailBody.scrollTop = 0;
   closeSheet();
@@ -1388,7 +1391,7 @@ function syncThemeUI() {
   $$("#themeSeg [data-theme-opt]").forEach(b => b.classList.toggle("is-active", b.dataset.themeOpt === state.theme));
 }
 
-const TEXT_TAGS = "h1,h2,h3,h4,p,span,small,b,strong,label,button,input,textarea,li,a,em,div.eyebrow,div.mono,div.sub,div.tiny,div.boot-word,div.boot-line,div.kicker,div.login-brand,div.login-foot,div.name,div.addr,div.contact,div.settings-title,div.distance,div.empty-state,div.toast,div.signature-hint";
+const TEXT_TAGS = "h1,h2,h3,h4,p,span,small,b,strong,label,button,input,textarea,select,li,a,em,div.eyebrow,div.mono,div.sub,div.tiny,div.boot-word,div.boot-line,div.kicker,div.login-brand,div.login-foot,div.name,div.addr,div.contact,div.settings-title,div.distance,div.empty-state,div.toast,div.signature-hint";
 function applyTextScale() {
   const scale = state.textScale / 100;
   const els = $$(TEXT_TAGS, app);
@@ -1491,6 +1494,109 @@ function applyFilters() {
       : `<b id="ordersCount">${total}</b> no período · ${abertas} abertas`;
     applyTextScale();
   }
+}
+/* ---------- resumo do mês ---------- */
+const reportPad = n => String(n).padStart(2, "0");
+
+function getReportMonth(key) {
+  return REPORT_MONTHS.find(m => m.key === key) || REPORT_MONTHS[0];
+}
+
+function renderHomeMonth() {
+  const m = REPORT_MONTHS[0];
+  const total = $("#homeMonthTotal");
+  const period = $("#homeMonthPeriod");
+  const bars = $("#homeMonthBars");
+  if (!total || !period || !bars) return;
+  total.textContent = m.total;
+  period.textContent = "01–" + m.end + " " + m.abbr;
+  const max = Math.max(...m.weeks, 1);
+  bars.innerHTML = m.weeks.map((n, i) => {
+    const h = n ? Math.max(8, Math.round(n / max * 100)) : 0;
+    return '<div class="bar"><i style="--h:' + h + '%"></i><em>S' + (i + 1) + '</em></div>';
+  }).join("");
+  const card = $("#monthBtn");
+  if (card) card.setAttribute("aria-label", "Ver resumo do mês de " + m.label);
+  applyTextScale();
+}
+
+function renderReportWeeks(m) {
+  const box = $("#reportWeeks");
+  if (!box) return;
+  const max = Math.max(...m.weeks, 1);
+  box.innerHTML = m.weeks.map((n, i) => {
+    const h = n ? Math.max(8, Math.round(n / max * 100)) : 0;
+    return '<div class="rb"><i style="--h:' + h + '%"></i><b>' + reportPad(n) + '</b><em>S' + (i + 1) + '</em></div>';
+  }).join("");
+}
+
+function renderReportTypes(m) {
+  const box = $("#reportTypes");
+  if (!box) return;
+  box.innerHTML = REPORT_TYPES.map(t => {
+    const records = m.records.filter(r => r.type === t.key);
+    const isOpen = state.reportType === t.key;
+    const pct = m.total ? Math.round(records.length / m.total * 100) : 0;
+    const rows = records.map(r =>
+      '<button class="type-os" data-report-os="' + r.id + '" aria-label="Abrir OS ' + r.id + ', de ' + escHtml(r.name) + '">' +
+        '<span class="os-id">OS #' + r.id + '<small>' + r.date + '</small></span>' +
+        '<span class="os-info"><b>' + escHtml(r.name) + '</b><span>' + svgUse("i-pin") + escHtml(r.address) + '</span></span>' +
+        svgUse("i-chevron", "os-chev") +
+      '</button>'
+    ).join("");
+    return '<div class="type-accordion' + (isOpen ? ' is-open' : '') + '">' +
+      '<button class="type-head" data-report-type="' + t.key + '" aria-expanded="' + isOpen + '">' +
+        '<span class="t-ico" style="--tint:' + t.tint + ';--tcolor:' + t.color + '">' + svgUse(t.icon) + '</span>' +
+        '<span class="t-name">' + t.name + '<small>' + records.length + ' OS · ' + pct + '% do mês</small></span>' +
+        '<span class="t-count">' + reportPad(records.length) + '</span>' +
+        svgUse("i-chevron-down", "t-chev") +
+      '</button>' +
+      '<div class="type-body">' + rows + '</div>' +
+    '</div>';
+  }).join("");
+}
+
+function renderMonthReport(key) {
+  const m = getReportMonth(key);
+  state.reportMonth = m.key;
+  const label = $("#reportMonthLabel");
+  const total = $("#reportTotal");
+  const range = $("#reportRange");
+  const avg = $("#reportAvg");
+  const weekTotal = $("#reportWeekTotal");
+  const typeTotal = $("#reportTypeTotal");
+  const note = $("#reportNote");
+  const select = $("#reportMonth");
+  if (label) label.textContent = m.label;
+  if (total) total.textContent = m.total;
+  if (range) range.textContent = "01 a " + m.end + " de " + m.short;
+  if (avg) avg.textContent = (m.total / m.workdays).toFixed(1).replace(".", ",");
+  if (weekTotal) weekTotal.textContent = m.total + " no mês";
+  if (typeTotal) typeTotal.textContent = REPORT_TYPES.length + " tipos";
+  if (note) note.textContent = "Mês completo · 01 a " + m.end + " de " + m.short + " · " + m.workdays + " dias úteis (seg–sáb)";
+  if (select && select.value !== m.key) select.value = m.key;
+  renderReportWeeks(m);
+  renderReportTypes(m);
+  applyTextScale();
+}
+
+function initReport() {
+  const select = $("#reportMonth");
+  if (select) {
+    select.innerHTML = REPORT_MONTHS.map(m => '<option value="' + m.key + '">' + m.label + '</option>').join("");
+    select.value = state.reportMonth;
+    select.addEventListener("change", () => renderMonthReport(select.value));
+  }
+  renderHomeMonth();
+  renderMonthReport(state.reportMonth);
+}
+
+function reportOpenSheet(id) {
+  const os = OS[id];
+  if (!os) return;
+  openSheet('<h2>Abrir OS #' + id + '?</h2><p class="sheet-sub">Esta ordem faz parte do histórico de ' + escHtml(os.reportMonth || "meses anteriores") + '. Ao confirmar, você sai do resumo do mês.</p>' +
+    '<div class="confirm-address"><small>OS #' + id + ' · ' + escHtml(os.service) + '</small><b>' + escHtml(os.name) + '</b><span>' + escHtml(os.address) + '</span><span>' + escHtml(os.reportDate || "") + '</span></div>' +
+    '<div class="row" style="margin-top:5px"><button class="btn btn-soft" data-close-sheet style="flex:1">Cancelar</button><button class="btn btn-ember" id="confirmReportOpen" data-report-open="' + id + '" style="flex:1">Abrir OS</button></div>');
 }
 
 /* ---------- detalhe da OS ---------- */
@@ -2220,6 +2326,17 @@ document.addEventListener("click", e => {
   if (filter) { state.filter = filter.dataset.filter; applyFilters(); return; }
   const copy = e.target.closest("[data-copy]");
   if (copy) { copyText(copy.dataset.copy || ""); return; }
+  const reportType = e.target.closest("[data-report-type]");
+  if (reportType) {
+    state.reportType = state.reportType === reportType.dataset.reportType ? null : reportType.dataset.reportType;
+    renderReportTypes(getReportMonth(state.reportMonth));
+    applyTextScale();
+    return;
+  }
+  const reportRow = e.target.closest("[data-report-os]");
+  if (reportRow) { reportOpenSheet(reportRow.dataset.reportOs); return; }
+  const confirmReport = e.target.closest("#confirmReportOpen");
+  if (confirmReport) { closeSheet(); openOS(confirmReport.dataset.reportOpen, "report"); return; }
   const summaryOpen = e.target.closest("[data-summary-open]");
   if (summaryOpen) { closeSheet(); openOS(summaryOpen.dataset.summaryOpen, "orders"); return; }
   const summaryRoute = e.target.closest("[data-summary-route]");
@@ -2361,7 +2478,7 @@ const FUNCTIONS = [
   { label: "Mapa", hint: "OS próximas por prioridade", icon: "i-map", run: () => showScreen("map") },
   { label: "Estoque", hint: "30 itens, entradas e baixa", icon: "i-box", run: () => stockSheet() },
   { label: "Teste de velocidade", hint: "medidor, resultado e histórico", icon: "i-gauge", run: () => { showScreen("speed"); resetSpeed(); } },
-  { label: "Resumo do mês", hint: "finalizadas, SLA e tempo médio", icon: "i-calendar", run: () => showScreen("report") },
+  { label: "Resumo do mês", hint: "OS finalizadas por mês e tipo", icon: "i-calendar", run: () => showScreen("report") },
   { label: "Perfil e aparência", hint: "tema, tamanho do texto e preferências", icon: "i-user", run: () => showScreen("profile") }
 ];
 function renderSearchResults(query) {
@@ -2667,6 +2784,7 @@ function init() {
   resetSpeed();
   syncOrdersStatuses();
   setTextScale(load("ftth-text", "100"), false);
+  initReport();
   const liveScreen = sessionStorage.getItem("ftth-live-screen");
   sessionStorage.removeItem("ftth-live-screen");
   if (liveScreen && liveScreen !== "boot" && liveScreen !== "login") {
