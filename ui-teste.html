@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang='pt-BR'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Revisão da interface · CENTRAL TÉCNICO</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-columns:344px minmax(0,1fr);background:#05080D;color:#E9EFF7;font-family:'Segoe UI Variable Display','Segoe UI',Roboto,Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.panel{overflow-y:auto;padding:18px 16px 28px;background:#070B12;border-right:1px solid rgba(166,196,226,.12);scrollbar-width:thin}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.orb{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#FF5B35,#B62E12);box-shadow:0 8px 18px rgba(255,91,53,.25)}
+.orb svg{width:18px;height:18px;color:#fff}
+.brand b{display:block;font-size:11px;letter-spacing:.16em}
+.brand span{display:block;font-size:8.5px;color:#5F748A;letter-spacing:.08em;margin-top:3px}
+.block{border-top:1px solid rgba(166,196,226,.12);padding:14px 0 6px;margin-top:8px}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.block-head h3{margin:0;font:700 9px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#7C90A6}
+.block-head span{font:600 8px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.08em;color:#FF8A61;text-transform:uppercase}
+.note{margin:0 0 10px;font-size:11.5px;line-height:1.5;color:#91A4B8;min-height:34px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.btn{height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(166,196,226,.16);background:rgba(255,255,255,.03);font-size:11px;font-weight:650;color:#CFDBE8;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:rgba(255,91,53,.38);color:#fff}
+.btn.primary{background:#FF5B35;border-color:transparent;color:#fff}
+.btn.primary:hover{background:#FF6E4C;color:#fff}
+.btn.ghost{background:transparent}
+.btn.mini{padding:0 8px;font-size:12px}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.steps li{font-size:10.5px;padding:6px 9px;border-left:2px solid transparent;color:#6E8298;cursor:pointer;border-radius:0 6px 6px 0;display:flex;justify-content:space-between;gap:8px}
+.steps li:hover{color:#C7D4E2;background:rgba(255,255,255,.03)}
+.steps li.on{color:#F2F6FB;border-left-color:#FF5B35;background:rgba(255,91,53,.08)}
+.steps li em{font:600 8px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.08em;color:#5F748A;font-style:normal;padding-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{height:28px;padding:0 11px;border-radius:999px;border:1px solid rgba(166,196,226,.16);background:rgba(255,255,255,.03);font-size:10.5px;font-weight:600;color:#9FB2C6}
+.chips button:hover{color:#fff;border-color:rgba(166,196,226,.3)}
+.chips button.on{background:rgba(255,91,53,.14);border-color:rgba(255,91,53,.42);color:#FF8A61}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:rgba(255,255,255,.04);border:1px solid rgba(166,196,226,.12);border-radius:9px;padding:3px}
+.seg button{height:26px;border-radius:6px;font-size:10.5px;font-weight:600;color:#9FB2C6}
+.seg button.on{background:#1B2A3B;color:#F2F6FB;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.slider{display:block;margin-top:12px;font-size:10.5px;color:#91A4B8}
+.slider b{color:#F2F6FB;font-weight:650}
+.slider input{width:100%;margin-top:6px;accent-color:#FF5B35}
+.sw{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:11px;color:#C7D4E2;cursor:pointer}
+.sw input{width:14px;height:14px;accent-color:#FF5B35;margin:0}
+.status{margin:10px 0 0;font:500 9px/1.6 'Cascadia Mono',Consolas,monospace;letter-spacing:.06em;color:#5F748A}
+.stage{position:relative;display:grid;place-items:center;min-width:0}
+.stage-badge{position:absolute;left:14px;bottom:12px;z-index:5;font:600 8px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#6E8298;background:rgba(5,8,13,.72);border:1px solid rgba(166,196,226,.14);border-radius:999px;padding:6px 10px;pointer-events:none}
+.stage-badge b{color:#C7D4E2;font-weight:600}
+@media (max-width:900px){.stage-badge{bottom:64px;left:12px}}
+.stage:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,rgba(255,91,53,.10),transparent 55%),radial-gradient(ellipse at 30% 80%,rgba(77,163,255,.07),transparent 60%);pointer-events:none}
+#frame{position:relative;width:100%;height:100%;border:0;display:block;background:transparent}
+.error{position:absolute;inset:0;margin:auto;width:min(420px,80%);height:fit-content;padding:20px;border-radius:14px;background:#101C29;border:1px solid rgba(255,104,104,.42);font-size:12px;line-height:1.65;color:#C7D4E2;text-align:center}
+.error code{display:block;margin:10px 0;padding:9px 10px;border-radius:8px;background:#0A121B;font:500 10px/1.5 'Cascadia Mono',Consolas,monospace;color:#9CC8FF;word-break:break-all}
+.panel-toggle{display:none}
+@media (max-width:900px){
+  body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+  .stage{height:100dvh}
+  .panel{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:76vh;border:0;border-top:1px solid rgba(166,196,226,.16);border-radius:16px 16px 0 0;transform:translateY(103%);transition:transform .28s ease;box-shadow:0 -20px 44px rgba(0,0,0,.55);padding-bottom:18px}
+  body.panel-open .panel{transform:none}
+  .panel-toggle{display:inline-flex;position:fixed;right:12px;bottom:12px;z-index:40;height:38px;padding:0 15px;border-radius:999px;background:#FF5B35;color:#fff;font-size:12px;font-weight:700;align-items:center;gap:7px;box-shadow:0 10px 24px rgba(255,91,53,.35)}
+  body.panel-open .panel-toggle{bottom:auto;top:12px;background:#1B2A3B;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+}
+</style>
+<style id='overlay-css'>
+#rev-overlay{position:fixed;inset:0;z-index:9998;pointer-events:none;font:600 8px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+#rev-overlay .rev-grid{position:absolute;background-image:linear-gradient(to right,rgba(77,163,255,.20) 1px,transparent 1px),linear-gradient(to bottom,rgba(77,163,255,.20) 1px,transparent 1px)}
+#rev-overlay .rev-band{position:absolute;background:rgba(77,163,255,.14);border:1px dashed rgba(77,163,255,.55);display:flex;align-items:center;justify-content:center;color:#9CC8FF}
+#rev-overlay .rev-hit{position:absolute;border:1.5px solid rgba(255,104,104,.95);background:rgba(255,104,104,.12);border-radius:4px}
+</style>
+</head>
+<body>
+<aside class='panel'>
+  <div class='brand'>
+    <div class='orb'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M4 15a8 8 0 0 1 8-8'/><path d='M8 19a12 12 0 0 1 12-12'/></svg></div>
+    <div><b>CENTRAL TÉCNICO</b><span>revisão da interface · Galaxy S25+ · 480 × 1040 dp</span></div>
+  </div>
+
+  <section class='block'>
+    <div class='block-head'><h3>Roteiro</h3><span id='tourState'>parado</span></div>
+    <p id='tourNote' class='note'>Inicie o roteiro para percorrer o app do boot ao perfil, com uma pausa em cada tela.</p>
+    <div class='row'>
+      <button id='tourPrev' class='btn ghost mini' title='Etapa anterior'>◀</button>
+      <button id='tourPlay' class='btn primary'>▶ Iniciar roteiro</button>
+      <button id='tourNext' class='btn ghost mini' title='Próxima etapa'>▶</button>
+    </div>
+    <ol id='tourList' class='steps'></ol>
+  </section>
+
+  <section class='block'>
+    <div class='block-head'><h3>Telas</h3></div>
+    <div id='chips' class='chips'></div>
+  </section>
+
+  <section class='block'>
+    <div class='block-head'><h3>Aparência</h3></div>
+    <div id='themeSeg' class='seg'>
+      <button data-theme='claro'>Claro</button>
+      <button data-theme='escuro' class='on'>Escuro</button>
+      <button data-theme='auto'>Auto</button>
+    </div>
+    <label class='slider'><span>Texto <b id='textVal'>100%</b></span><input id='textRange' type='range' min='85' max='135' step='5' value='100'></label>
+  </section>
+
+  <section class='block'>
+    <div class='block-head'><h3>Inspeção</h3><span id='targetCount'></span></div>
+    <label class='sw'><input type='checkbox' id='grid'> <span>Grade de 8dp</span></label>
+    <label class='sw'><input type='checkbox' id='safe'> <span>Área segura de 24dp</span></label>
+    <label class='sw'><input type='checkbox' id='targets'> <span>Alvos menores que 48dp</span></label>
+    <label class='sw'><input type='checkbox' id='slow'> <span>Câmera lenta nas transições</span></label>
+  </section>
+
+  <section class='block'>
+    <div class='block-head'><h3>Sessão</h3></div>
+    <div class='row'>
+      <button id='reboot' class='btn'>Reiniciar boot</button>
+      <button id='reload' class='btn ghost'>Recarregar app</button>
+    </div>
+    <p id='status' class='status'>aguardando o app…</p>
+  </section>
+</aside>
+<button id='panelToggle' class='panel-toggle' aria-expanded='false'>Controles</button>
+
+<main class='stage'>
+  <div class='stage-badge' id='deviceBadge'>Galaxy S25+ · <b>480 × 1040 dp</b> · 19,5:9 · 3x</div>
+  <iframe id='frame' src='index.html?embed=1' title='Prévia da nova interface'></iframe>
+  <div id='error' class='error' hidden>
+    <b>Prévia bloqueada pelo navegador</b>
+    <p>O arquivo foi aberto direto do disco. Abra pelo servidor local para liberar o acesso entre as páginas:</p>
+    <code>powershell -NoProfile -ExecutionPolicy Bypass -File .\serve.ps1</code>
+    <p>Depois acesse <b>http://127.0.0.1:8123/ui-teste.html</b>.</p>
+  </div>
+</main>
+
+<script>
+const frame = document.getElementById('frame');
+const chipsEl = document.getElementById('chips');
+const tourList = document.getElementById('tourList');
+const tourNote = document.getElementById('tourNote');
+const tourState = document.getElementById('tourState');
+const playBtn = document.getElementById('tourPlay');
+const statusEl = document.getElementById('status');
+const targetCount = document.getElementById('targetCount');
+const errorBox = document.getElementById('error');
+const panelToggle = document.getElementById('panelToggle');
+panelToggle.addEventListener('click', ()=>{
+  const open = document.body.classList.toggle('panel-open');
+  panelToggle.setAttribute('aria-expanded', String(open));
+  panelToggle.textContent = open ? 'Fechar' : 'Controles';
+});
+
+const SCREENS = [['boot','Boot'],['login','Login'],['home','Início'],['orders','Ordens'],['detail','OS'],['map','Mapa'],['speed','Teste'],['profile','Perfil'],['report','Resumo']];
+const TOUR = [
+  {label:'Boot', note:'Abertura: órbitas, marca e barra de progresso. Repare no ritmo de ~2,6s e no toque para pular.', run:w=>{ w.showScreen('boot'); w.startBoot(); }},
+  {label:'Login', note:'Entrada do técnico: provedor, lembrar acesso e o botão com estado de carregamento ao entrar.', run:w=>{ w.showScreen('login'); }},
+  {label:'Início', note:'Busca de funções no topo, operação do dia e atalhos. A fila saiu daqui: o técnico abre Ordens para ver a lista. O resumo do mês abre em tela própria.', run:w=>{ w.showScreen('home'); }},
+  {label:'Ordens', note:'Busca, filtros e estado vazio. Toque em uma OS para abrir o resumo antes do detalhe.', run:w=>{ w.showScreen('orders'); }},
+  {label:'OS', note:'Oito abas, status e serviço bloqueado até o check-in. A ação principal fica fixa na base.', run:w=>{ w.openOS('4821','orders'); }},
+  {label:'Check-in', note:'Confirmação em sheet: o endereço aparece de novo antes de qualquer gravação.', run:w=>{ w.openOS('4821','orders'); w.checkinSheet(); }},
+  {label:'Resumo', note:'Tela dedicada do mês: total, semanas, tempo médio, SLA e mix por tipo. Sem barra de navegação, só o voltar.', run:w=>{ w.showScreen('report'); }},
+  {label:'Mapa', note:'Alfinete colorido por prioridade. Toque em um para ver OS, cliente e endereço, com resumo em popup e abertura direta da OS.', run:w=>{ w.showScreen('map'); w.document.querySelector('.map-pin[data-os="4821"]').click(); }},
+  {label:'Speed test', note:'Medidor animado de 3,1s; resultado e histórico ficam em painéis separados.', run:w=>{ w.showScreen('speed'); w.resetSpeed(); w.runSpeed(); }},
+  {label:'Perfil', note:'Aparência, tamanho do texto e preferências — o que a especificação Flutter chama de ajustes do sistema.', run:w=>{ w.showScreen('profile'); }}
+];
+
+let tourIndex = 0;
+let tourTimer = null;
+let playing = false;
+let restartingForTour = false;
+let readout = null;
+
+const opts = {grid:false, safe:false, targets:false, slow:false};
+
+function W(){ return frame.contentWindow; }
+function D(){ return frame.contentDocument; }
+function ready(){ try { return !!(W() && W().showScreen && D()); } catch (e) { return false; } }
+function call(fn, ...args){ if(!ready()) return; try { W()[fn](...args); } catch (e) { console.warn('falha ao chamar', fn, e); } }
+
+function buildChips(){
+  SCREENS.forEach(([id,label])=>{
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.dataset.screen = id;
+    b.addEventListener('click', ()=>{
+      pauseTour();
+      if(id === 'detail'){ call('showScreen','orders'); call('openOS','4821','orders'); }
+      else call('showScreen', id);
+      paintOverlay();
+    });
+    chipsEl.appendChild(b);
+  });
+}
+
+function buildTour(){
+  TOUR.forEach((step, i)=>{
+    const li = document.createElement('li');
+    li.innerHTML = '<span>' + String(i + 1).padStart(2, '0') + ' · ' + step.label + '</span><em>' + (i + 1 < TOUR.length ? 'próximo' : 'fim') + '</em>';
+    li.addEventListener('click', ()=>{ pauseTour(); go(i); });
+    tourList.appendChild(li);
+  });
+}
+
+function go(i){
+  if(!ready()) return;
+  tourIndex = (i + TOUR.length) % TOUR.length;
+  const step = TOUR[tourIndex];
+  try { step.run(W()); } catch (e) { console.warn(e); }
+  tourNote.textContent = step.note;
+  Array.from(tourList.children).forEach((li, n)=>li.classList.toggle('on', n === tourIndex));
+  setTimeout(paintOverlay, 320);
+}
+
+function playTour(){
+  if(!ready()) return;
+  playing = true;
+  playBtn.textContent = '❚❚ Pausar';
+  tourState.textContent = 'em andamento';
+  clearInterval(tourTimer);
+  tourTimer = setInterval(()=>{
+    if(tourIndex >= TOUR.length - 1){ endTour(); return; }
+    go(tourIndex + 1);
+  }, 7000);
+}
+
+function endTour(){
+  playing = false;
+  clearInterval(tourTimer);
+  tourTimer = null;
+  playBtn.textContent = '↻ Repetir roteiro';
+  tourState.textContent = 'concluído';
+}
+
+function pauseTour(){
+  playing = false;
+  playBtn.textContent = '▶ Continuar';
+  tourState.textContent = 'pausado';
+  clearInterval(tourTimer);
+}
+
+function toggleTour(){
+  if(playing){ pauseTour(); return; }
+  if(tourTimer === null){ startTour(); return; }
+  playTour();
+}
+
+function startTour(){
+  pauseTour();
+  tourIndex = 0;
+  restartingForTour = true;
+  playBtn.textContent = '▶ Iniciar roteiro';
+  frame.contentWindow.location.reload();
+}
+
+playBtn.addEventListener('click', toggleTour);
+document.getElementById('tourNext').addEventListener('click', ()=>{ pauseTour(); go(tourIndex + 1); });
+document.getElementById('tourPrev').addEventListener('click', ()=>{ pauseTour(); go(tourIndex - 1); });
+
+document.querySelectorAll('#themeSeg button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#themeSeg button').forEach(x=>x.classList.toggle('on', x === b));
+    call('applyTheme', b.dataset.theme, false);
+  });
+});
+
+const textRange = document.getElementById('textRange');
+const textVal = document.getElementById('textVal');
+textRange.addEventListener('input', ()=>{
+  textVal.textContent = textRange.value + '%';
+  call('setTextScale', Number(textRange.value), false);
+  paintOverlay();
+});
+
+['grid','safe','targets','slow'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', e=>{
+    opts[id] = e.target.checked;
+    if(id === 'targets' && !opts.targets) targetCount.textContent = '';
+    paintOverlay();
+  });
+});
+
+document.getElementById('reboot').addEventListener('click', ()=>{
+  pauseTour();
+  tourIndex = 0;
+  playBtn.textContent = '▶ Iniciar roteiro';
+  frame.contentWindow.location.reload();
+});
+document.getElementById('reload').addEventListener('click', ()=>{
+  pauseTour();
+  tourIndex = 0;
+  frame.contentWindow.location.reload();
+});
+
+function clearOverlay(){
+  if(!ready()) return;
+  const el = D().getElementById('rev-overlay');
+  if(el) el.remove();
+}
+
+function ensureOverlayCss(){
+  const d = D();
+  if(d.getElementById('rev-css')) return;
+  const s = d.createElement('style');
+  s.id = 'rev-css';
+  s.textContent = document.getElementById('overlay-css').textContent;
+  d.head.appendChild(s);
+}
+
+function paintOverlay(){
+  if(!ready()) return;
+  clearOverlay();
+  ensureOverlayCss();
+  const d = D();
+  const appEl = d.getElementById('app');
+  if(!appEl) return;
+  if(!opts.grid && !opts.safe && !opts.targets) return;
+  const a = appEl.getBoundingClientRect();
+  const u = a.width / 480;
+  const layer = d.createElement('div');
+  layer.id = 'rev-overlay';
+
+  if(opts.grid){
+    const g = d.createElement('div');
+    g.className = 'rev-grid';
+    Object.assign(g.style, {left:a.left + 'px', top:a.top + 'px', width:a.width + 'px', height:a.height + 'px', backgroundSize:(8 * u) + 'px ' + (8 * u) + 'px'});
+    layer.appendChild(g);
+  }
+
+  if(opts.safe){
+    const top = d.createElement('div');
+    top.className = 'rev-band';
+    Object.assign(top.style, {left:a.left + 'px', top:a.top + 'px', width:a.width + 'px', height:(24 * u) + 'px'});
+    top.textContent = '24dp status';
+    layer.appendChild(top);
+    const bottom = d.createElement('div');
+    bottom.className = 'rev-band';
+    Object.assign(bottom.style, {left:a.left + 'px', top:(a.bottom - 24 * u) + 'px', width:a.width + 'px', height:(24 * u) + 'px'});
+    bottom.textContent = '24dp gesto';
+    layer.appendChild(bottom);
+  }
+
+  if(opts.targets){
+    let count = 0;
+    Array.from(appEl.querySelectorAll('button, a, [role=button]')).forEach(el=>{
+      const r = el.getBoundingClientRect();
+      if(r.width === 0 || r.height === 0) return;
+      if(r.width < 48 * u || r.height < 48 * u){
+        count++;
+        const box = d.createElement('div');
+        box.className = 'rev-hit';
+        Object.assign(box.style, {left:r.left + 'px', top:r.top + 'px', width:r.width + 'px', height:r.height + 'px'});
+        layer.appendChild(box);
+      }
+    });
+    targetCount.textContent = count ? count + ' abaixo de 48dp' : 'todos ≥ 48dp';
+  }
+
+  d.body.appendChild(layer);
+
+  const slow = d.getElementById('rev-slow');
+  if(opts.slow && !slow){
+    const s = d.createElement('style');
+    s.id = 'rev-slow';
+    s.textContent = '*{transition-duration:.55s!important;animation-duration:1.6s!important}';
+    d.head.appendChild(s);
+  } else if(!opts.slow && slow){
+    slow.remove();
+  }
+}
+
+function onReady(){
+  try {
+    if(!ready()) throw new Error('sem acesso');
+    errorBox.hidden = true;
+    if(!readout){
+      readout = setInterval(()=>{
+        try {
+          const a = D().getElementById('app');
+          const screen = a.dataset.screen;
+          const label = (SCREENS.find(s=>s[0] === screen) || [screen, screen])[1];
+          statusEl.textContent = 'tela: ' + label + ' · tema: ' + a.dataset.theme + ' · texto: ' + textRange.value + '%';
+          Array.from(chipsEl.children).forEach(b=>b.classList.toggle('on', b.dataset.screen === screen));
+          if(opts.grid || opts.safe || opts.targets) paintOverlay();
+        } catch (e) {}
+      }, 600);
+    }
+    if(restartingForTour){
+      restartingForTour = false;
+      go(0);
+      setTimeout(playTour, 400);
+    }
+    if(!tourList.children.length){ buildTour(); }
+  } catch (e) {
+    errorBox.hidden = false;
+    statusEl.textContent = 'sem acesso à prévia';
+  }
+}
+
+frame.addEventListener('load', ()=>{ setTimeout(onReady, 120); });
+buildChips();
+setTimeout(onReady, 600);
+
+frame.contentWindow && frame.contentWindow.addEventListener && frame.contentWindow.addEventListener('scroll', paintOverlay, true);
+
+function paintDeviceBadge() {
+  const badge = document.getElementById('deviceBadge');
+  if (!badge) return;
+  let scale = 0;
+  try {
+    const dev = frame.contentDocument.querySelector('.device');
+    if (dev) scale = Math.round(dev.getBoundingClientRect().height / 1040 * 100);
+  } catch (e) {}
+  badge.innerHTML = 'Galaxy S25+ · <b>480 × 1040 dp</b> · 19,5:9 · 3x' + (scale ? ' · escala ' + scale + '%' : '');
+}
+frame.addEventListener('load', () => setTimeout(paintDeviceBadge, 150));
+window.addEventListener('resize', paintDeviceBadge);
+setTimeout(paintDeviceBadge, 900);
+
+(function liveReload() {
+  const frame = document.getElementById('frame');
+  let stamps = null;
+  function check() {
+    fetch('/__live', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!data) return;
+        if (!stamps) { stamps = data; return; }
+        if (data.bench !== stamps.bench) { location.reload(); return; }
+        if (data.index !== stamps.index) {
+          stamps = data;
+          try {
+            const w = frame.contentWindow;
+            const scr = w.document.getElementById('app').dataset.screen || 'home';
+            sessionStorage.setItem('ftth-live-screen', scr);
+          } catch (e) {}
+          frame.src = 'index.html?embed=1&t=' + Date.now();
+        }
+      })
+      .catch(() => {});
+  }
+  check();
+  setInterval(check, 1200);
+})();
+</script>
+</body>
+</html>
