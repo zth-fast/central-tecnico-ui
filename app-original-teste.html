@@ -412,9 +412,20 @@ function setCompare(on, persist){
   if (compare && !/index\.html/.test(frameB.getAttribute('src') || '')){
     frameB.src = 'index.html?embed=1';
     frameB.onload = () => {
-      setTimeout(() => {
-        try { const w = frameB.contentWindow; if (w && w.showScreen) w.showScreen('login'); } catch(e){}
-      }, 900);
+      const fix = () => {
+        try {
+          const w = frameB.contentWindow, d = w && w.document;
+          if (!d || !d.body) return;
+          if (!d.getElementById('benchCompareCss')){
+            const s = d.createElement('style');
+            s.id = 'benchCompareCss';
+            s.textContent = 'html,body{overflow:hidden!important}.stage{padding:0!important;min-height:100dvh!important}.screen.boot,.boot{display:none!important}';
+            d.head.appendChild(s);
+          }
+          if (w.showScreen) w.showScreen('login');
+        } catch(e){}
+      };
+      setTimeout(fix, 500); setTimeout(fix, 1600); setTimeout(fix, 3200);
     };
   }
   if (persist !== false) localStorage.setItem('bench.compare', compare ? '1' : '0');
