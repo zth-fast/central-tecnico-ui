@@ -239,7 +239,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   </div>
   <div class='stage-badge' id='deviceBadge'>Galaxy S25+ · <b>480 × 1040 dp</b> · 19,5:9 · 3x</div>
   <iframe id='frame' src='index.html?embed=1' title='Prévia da nova interface'></iframe>
-  <div id='commentLayer' aria-hidden='true'><div id='commentSelect' class='comment-select'></div></div>
+  <div id='commentLayer'><div id='commentSelect' class='comment-select'></div></div>
   <div id='commentComposer' class='comment-composer' role='dialog' aria-modal='false' aria-labelledby='ccTitle'>
     <div class='cc-head'><b id='ccTitle'>Novo comentário</b><button type='button' class='cc-close' id='ccClose' aria-label='Fechar comentário'>×</button></div>
     <div class='cc-target' id='ccTarget'></div>
@@ -735,7 +735,7 @@ function benchSelector(el){
 
 function benchElementText(el){
   if (!el) return '';
-  return benchCleanText(el.getAttribute('aria-label') || el.textContent || '');
+  return benchCleanText(el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || '');
 }
 
 function benchTargetFor(el){
@@ -1002,6 +1002,11 @@ function positionCommentComposer(){
     if (c) el = benchResolveTarget(c);
   }
   const sr = benchStage.getBoundingClientRect();
+  if (window.innerWidth <= 900) {
+    commentComposer.style.left = '';
+    commentComposer.style.top = '';
+    return;
+  }
   const cw = commentComposer.offsetWidth || 320;
   const ch = commentComposer.offsetHeight || 250;
   if (!el) {
@@ -1355,7 +1360,6 @@ function setCommentMode(on){
     showBenchToast('Clique no componente que deseja comentar.');
   } else {
     if (commentNote) commentNote.textContent = benchDefaultNote;
-    closeCommentComposer();
   }
 }
 
@@ -1412,7 +1416,7 @@ renderCommentMarkers();
 renderCommentList();
 setBenchSync('Salvo neste navegador · use Copiar para o chat', false);
 probeBenchCommentsServer();
-setInterval(function(){ if (benchComments.length || draftTarget || editingId) scheduleCommentPaint(); }, 500);
+setInterval(function(){ if (benchComments.length || draftTarget || editingId) scheduleCommentPaint(); }, 300);
 
 function initBenchCommentsInFrame(){
   bindCommentDoc();
