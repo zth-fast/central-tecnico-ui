@@ -1021,6 +1021,7 @@ function positionCommentComposer(){
 }
 
 function showCommentComposer(){
+  if (window.innerWidth <= 900 && document.body.classList.contains('panel-open') && panelToggle) panelToggle.click();
   commentComposer.classList.add('is-open');
   ccTitle.textContent = editingId ? 'Editar comentário' : 'Novo comentário';
   ccDelete.hidden = !editingId;
@@ -1199,6 +1200,7 @@ function renderCommentList(){
 
 function setCommentsDrawer(open){
   if (!commentsDrawer) return;
+  if (open && window.innerWidth <= 900 && document.body.classList.contains('panel-open') && panelToggle) panelToggle.click();
   commentsDrawer.classList.toggle('is-open', open);
   commentsDrawer.setAttribute('aria-hidden', String(!open));
   if (open) renderCommentList();
@@ -1347,6 +1349,7 @@ function setCommentMode(on){
   document.body.classList.toggle('commenting', commentMode);
   setCommentCursor(commentMode);
   if (commentMode) {
+    if (window.innerWidth <= 900 && document.body.classList.contains('panel-open') && panelToggle) panelToggle.click();
     pauseTour();
     if (commentNote) commentNote.textContent = 'Modo comentário ativo: toque no componente que quer marcar. Alt + clique pega o bloco pai.';
     showBenchToast('Clique no componente que deseja comentar.');

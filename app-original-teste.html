@@ -37,6 +37,11 @@ body.panel-open .stage{margin-right:420px}
 .seg{display:flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden}
 .seg button{flex:1;height:27px;border:0;background:none;color:var(--mut);font:600 10.5px var(--sans);cursor:pointer}
 .seg button.on{background:var(--accSoft);color:#FFC79E}
+.size-presets{display:flex;gap:4px;margin-top:8px}
+.size-presets button{flex:1;height:24px;border-radius:6px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mut);font:600 9.5px var(--sans);cursor:pointer}
+.size-presets button:hover{color:var(--txt);border-color:#33414f}
+.size-presets button.on{background:var(--accSoft);border-color:rgba(249,115,22,.55);color:#FFC79E}
+.note{font:500 9.5px var(--sans);color:var(--mut2);line-height:1.5;margin:0 0 8px}
 .field{margin-top:9px}
 .field label{display:flex;justify-content:space-between;font:600 10px var(--sans);color:var(--mut);margin-bottom:6px}
 .field input[type=range]{width:100%;accent-color:var(--acc);height:16px}
@@ -149,6 +154,19 @@ body.panel-open .stage{margin-right:420px}
         <div class="chips" id="chips"></div>
       </div>
       <div class="sec">
+        <div class="sec-h">Aparelho <span class="hint" id="sizeVal">100%</span></div>
+        <p class="note">Quanto da altura disponível o smartphone ocupa. O conteúdo acompanha a escala.</p>
+        <div class="field" style="margin-top:0">
+          <label>Tamanho na tela</label>
+          <input type="range" id="sizeRange" min="60" max="100" step="5" value="100">
+        </div>
+        <div class="size-presets" id="sizePresets">
+          <button data-size="75">75%</button>
+          <button data-size="90">90%</button>
+          <button data-size="100" class="on">Tela cheia</button>
+        </div>
+      </div>
+      <div class="sec">
         <div class="sec-h">Aparência</div>
         <div class="seg" id="themeSeg">
           <button data-th="escuro" class="on">Escuro</button>
@@ -243,6 +261,25 @@ const STEPS = [
 const CHIPS = [["Boot","boot"],["Login","login"],["Início","home"],["Ordens","orders"],["OS","os"],["Mapa","mapa"],["Estoque","stock"],["Teste","speed"],["Relatório","report"],["Perfil","profile"]];
 
 let W = null; let ready = false; let currentStep = 1; let filter = 'todas';
+const SIZE_KEY = 'bench.device.size';
+function clampSize(v){
+  if (v === null || v === undefined || v === '') return 100;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.max(60, Math.min(100, Math.round(n / 5) * 5)) : 100;
+}
+let deviceSize = clampSize(localStorage.getItem(SIZE_KEY));
+function syncSizeUI(){
+  const r = document.getElementById('sizeRange');
+  r.value = String(deviceSize);
+  document.getElementById('sizeVal').textContent = deviceSize + '%';
+  document.querySelectorAll('#sizePresets [data-size]').forEach(x => x.classList.toggle('on', Number(x.dataset.size) === deviceSize));
+}
+function setSize(v, persist){
+  deviceSize = clampSize(v);
+  syncSizeUI();
+  fit();
+  if (persist !== false) localStorage.setItem(SIZE_KEY, String(deviceSize));
+}
 
 function post(html){ /* noop, keeps template simple */ }
 function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -284,8 +321,8 @@ frame.addEventListener('load', () => setTimeout(inject, 60));
 setTimeout(inject, 800);
 
 function fit(){
-  const s = Math.min((stage.clientWidth - 96) / 420, (stage.clientHeight - 120) / 880, 1);
-  const k = Math.max(0.55, s);
+  const s = Math.min((stage.clientWidth - 96) / 420, (stage.clientHeight - 110) / 880, 1.45) * (deviceSize / 100);
+  const k = Math.max(0.45, s);
   device.style.transform = 'scale(' + k + ')';
   hud.innerHTML = 'GALAXY · 420 × 880 · <b>' + Math.round(k * 100) + '%</b>';
   document.getElementById('sideFoot').textContent = (currentScreen() || 'login') + ' · 420×880 · escala ' + Math.round(k * 100) + '%';
@@ -500,8 +537,13 @@ document.getElementById('loginDemo').addEventListener('click', () => {
 });
 document.getElementById('sideToggle').addEventListener('click', () => side.classList.toggle('open'));
 
+document.getElementById('sizeRange').addEventListener('input', (e) => setSize(e.target.value));
+document.getElementById('sizePresets').addEventListener('click', (e) => {
+  const b2 = e.target.closest('[data-size]');
+  if (b2) setSize(b2.dataset.size);
+});
 window.addEventListener('resize', fit);
-renderSteps(); renderChips(); fit();
+renderSteps(); renderChips(); syncSizeUI(); fit();
 setInterval(syncScreen, 700);
 </script>
 </body>
