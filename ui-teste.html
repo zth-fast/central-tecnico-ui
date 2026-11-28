@@ -98,16 +98,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <div id='chips' class='chips'></div>
   </section>
 
-  <section class='block'>
-    <div class='block-head'><h3>Aparência</h3></div>
-    <div id='themeSeg' class='seg'>
-      <button data-theme='claro'>Claro</button>
-      <button data-theme='escuro' class='on'>Escuro</button>
-      <button data-theme='auto'>Auto</button>
-    </div>
-    <label class='slider'><span>Texto <b id='textVal'>100%</b></span><input id='textRange' type='range' min='85' max='135' step='5' value='100'></label>
-  </section>
-
   <section class='block size-block'>
     <div class='block-head'><h3>Aparelho</h3><span id='sizeVal'>100%</span></div>
     <p class='size-note'>Quanto da altura disponível o smartphone ocupa. O conteúdo acompanha a escala.</p>
@@ -117,6 +107,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
       <button data-size='90'>90%</button>
       <button data-size='100' class='on'>Tela cheia</button>
     </div>
+  </section>
+
+  <section class='block'>
+    <div class='block-head'><h3>Aparência</h3></div>
+    <div id='themeSeg' class='seg'>
+      <button data-theme='claro'>Claro</button>
+      <button data-theme='escuro' class='on'>Escuro</button>
+      <button data-theme='auto'>Auto</button>
+    </div>
+    <label class='slider'><span>Texto <b id='textVal'>100%</b></span><input id='textRange' type='range' min='85' max='135' step='5' value='100'></label>
   </section>
 
   <section class='block'>
@@ -320,7 +320,7 @@ function applyDeviceSize(){
   const pad = 24;
   const targetH = Math.max(260, (sh - pad) * deviceSize / 100);
   const targetW = Math.max(220, sw - pad);
-  const k = Math.min(targetH / dev.offsetHeight, targetW / dev.offsetWidth, 2.2);
+  const k = Math.min(targetH / dev.offsetHeight, targetW / dev.offsetWidth, 3);
   dev.style.transformOrigin = 'center center';
   dev.style.transform = 'scale(' + k.toFixed(4) + ')';
   if(opts.grid || opts.safe || opts.targets) paintOverlay();

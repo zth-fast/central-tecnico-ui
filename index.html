@@ -1778,7 +1778,7 @@ function setNotificationCount(value) {
   }
   const bell = $("#bellBtn");
   if (bell) {
-    bell.setAttribute("aria-label", n > 99 ? "Notificações, mais de 99" : "Notificações (" + n + ")");
+    bell.setAttribute("aria-label", n === 0 ? "Notificações" : n > 99 ? "Notificações, mais de 99" : "Notificações (" + n + ")");
   }
 }
 
