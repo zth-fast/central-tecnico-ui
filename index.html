@@ -713,12 +713,13 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .stock-row > div b{display:block;font-size:7.5px;font-weight:650}
 .stock-row > div span{display:block;font-size:5.8px;color:var(--dim);margin-top:2px}
 .stock-row .qty{margin-left:auto;font:700 8px/1 "Cascadia Mono",Consolas,monospace;color:var(--mint)}
-.toast{position:absolute;z-index:95;left:50%;bottom:78px;transform:translate(-50%,16px);min-width:180px;max-width:calc(100% - 40px);padding:9px 12px;border-radius:9px;background:rgba(16,28,41,.95);border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 35px rgba(0,0,0,.4);color:#F4F8FC;font-size:8px;line-height:1.4;text-align:center;opacity:0;pointer-events:none;transition:.28s;backdrop-filter:blur(10px)}
+.toast{position:absolute;z-index:95;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);width:max-content;min-width:0;max-width:calc(100% - 32px);box-sizing:border-box;padding:9px 14px;border-radius:12px;background:rgba(16,28,41,.96);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 20px rgba(0,0,0,.26);color:#F4F8FC;font-size:8px;line-height:1.35;text-align:center;overflow-wrap:anywhere;opacity:0;pointer-events:none;transition:opacity .24s ease,transform .24s ease;backdrop-filter:blur(8px)}
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
-.app[data-screen="detail"] .toast{bottom:142px}
+.app[data-screen="detail"] .toast{bottom:calc(142px + env(safe-area-inset-bottom,0px))}
 .app[data-theme="light"] .toast{background:rgba(24,37,50,.96);color:#fff}
 .toast.blue{border-color:rgba(77,163,255,.3)}
 .toast.has-action{display:flex;align-items:center;gap:10px;text-align:left;pointer-events:none;padding:7px 7px 7px 12px}
+.toast.has-action > span{flex:0 1 auto;text-align:left}
 .toast-action{pointer-events:auto;flex:0 0 auto;height:26px;padding:0 9px;border-radius:6px;border:1px solid rgba(255,91,53,.45);background:rgba(255,91,53,.16);color:#FF9A7C;font:700 6.2px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
 .toast-action:active{background:rgba(255,91,53,.3)}
 .undo-hint{display:flex;align-items:center;gap:5px;margin:2px 0 10px;font-size:6px;color:var(--dim)}
@@ -1158,7 +1159,7 @@ body.focus-mode .focus-exit{display:flex}
           <div class="sheet-backdrop" data-close-sheet></div>
           <div class="sheet" role="dialog" aria-modal="true" aria-label="Painel"><div class="sheet-grip"></div><div id="sheetBody"></div></div>
         </div>
-        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
         <div class="home-indicator"></div>
       </div>
     </div>
