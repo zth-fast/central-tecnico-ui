@@ -413,7 +413,8 @@ body{margin:0;min-height:100vh;background:#07090c;color:#dfe7ef;font-family:Robo
 <div class="note-item"><span class="num">04</span><div><b>Screenshot do speedtest</b><span>Salvar no celular ou anexar direto numa OS em execução do dia, sem passar pela galeria.</span></div></div>
   </div>
   <div class="intro-actions">
-    <button class="ghost-btn" id="restartBtn"><svg><use href="#i-refresh"></use></svg>Reiniciar</button>
+    <a class="ghost-btn" href="app-original-teste.html"><svg><use href="#i-info"></use></svg>Anotar esta tela</a>
+<button class="ghost-btn" id="restartBtn"><svg><use href="#i-refresh"></use></svg>Reiniciar</button>
     <a class="ghost-btn" href="index.html?embed=1"><svg><use href="#i-external"></use></svg>Ver a nova versão</a>
   </div>
   <div class="meta">APP FTTH TÉCNICO · v1.0.16<br>reprodução da interface · dados simulados</div>
@@ -521,7 +522,7 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var app = $("#app");
 var screens = $$(".screen");
-var S = { theme:"escuro", ts:1, cur:"boot", stack:[], osTab:0, otab:"abertas", search:"", searchAberto:false, month:0, os:null, mapSel:null, stab:"teste", speedTimer:null, drawer:false, speedResult:null, pickAll:false };
+var S = { theme:"escuro", ts:1, cur:"boot", stack:[], osTab:0, otab:"abertas", search:"", searchAberto:false, month:0, os:null, mapSel:null, stab:"teste", speedTimer:null, drawer:false, speedResult:null };
 
 function pad(n){ return (n < 10 ? "0" : "") + n; }
 function isoDay(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -910,27 +911,24 @@ function sheetSalvar(){
     '<div class="grid2"><button class="btn btn-out" id="savePhone">' + icon("download") + 'No celular</button><button class="btn btn-fill" id="saveOS">' + icon("assignment") + 'Na OS</button></div>' +
     '<div class="pick-note">' + icon("info") + '<span>No celular, o PNG vai para Downloads/Galeria. Em <b>Na OS</b>, escolha uma ordem em execução hoje e o anexo entra direto na OS, sem passar pela galeria.</span></div>');
   $("#savePhone").addEventListener("click", function(){ baixarShot(r); closeSheet(); mostrar("Screenshot salvo no celular."); });
-  $("#saveOS").addEventListener("click", function(){ closeSheet(); S.pickAll = false; renderPicks(); setScreen("picks"); });
+  $("#saveOS").addEventListener("click", function(){ closeSheet(); renderPicks(); setScreen("picks"); });
 }
 function renderPicks(){
   if (!S.speedResult){ mostrar("Faça um teste primeiro."); return; }
   var now = new Date();
   var hoje = function(o){ return o.ag.toDateString() === now.toDateString(); };
-  var exec = ABERTAS.filter(function(o){ return o.st === 2 && hoje(o); });
-  var todas = ABERTAS.filter(function(o){ return o.st !== 1 && hoje(o); });
-  var base = S.pickAll ? todas : exec;
-  var h = '<div class="pick-note">' + icon("info") + '<span>' + (S.pickAll ? 'Todas as OS de hoje ainda não finalizadas.' : 'Somente ordens <b>em execução hoje</b>. O screenshot é anexado sem passar pela galeria.') + '</span></div>';
+  var base = ABERTAS.filter(function(o){ return o.st === 2 && hoje(o); });
+  var h = '<div class="pick-note">' + icon("info") + '<span>Somente ordens <b>em execução hoje</b>. O screenshot é anexado sem passar pela galeria.</span></div>';
   if (!base.length){
-    h += '<div class="empty-state">' + icon("assignment") + '<b>Nenhuma OS em execução hoje</b><span>Salve no celular ou liste todas as OS do dia.</span></div>';
+    h += '<div class="empty-state">' + icon("assignment") + '<b>Nenhuma OS em execução hoje</b><span>Use <b>No celular</b> para guardar o screenshot ou volte quando houver uma ordem em execução.</span></div>';
   } else {
     base.forEach(function(o){
       h += '<div class="pick-item" data-picksave="' + o.id + '"><div class="letter">' + o.cliente.charAt(0) + '</div><div class="grow"><b>' + o.cliente + '</b><span class="mono">OS ' + o.id + ' · ' + fmtHora(o.ag) + ' · ' + STATUS[o.st] + ' · ' + o.motivo + '</span></div>' + icon("chev") + '</div>';
     });
   }
-  if (!S.pickAll) h += '<button class="btn btn-text btn-block mt8" id="pickAllBtn">' + icon("assignment") + 'Mostrar todas as OS de hoje</button>';
+  h += '<div class="muted mt12" style="font-size:.76em;line-height:1.5">' + base.length + ' ordem(ns) em execução hoje.</div>';
   $("#pickBody").innerHTML = h;
-  $("#pickSub").textContent = S.pickAll ? "Todas as OS de hoje" : "Ordens em execução hoje";
-  var all = $("#pickAllBtn"); if (all) all.addEventListener("click", function(){ S.pickAll = true; renderPicks(); });
+  $("#pickSub").textContent = "Ordens em execução hoje";
 }
 function anexarNaOS(id){
   var o = byId(id); if (!o || !S.speedResult) return;
@@ -1157,7 +1155,7 @@ document.addEventListener("click", function(e){
   if ((c = closest(e.target, "[data-os]"))){ closeSheet(); openOS(parseInt(c.dataset.os)); return; }
   if (e.target.id === "speedSave"){ sheetSalvar(); return; }
   if ((c = closest(e.target, "[data-picksave]"))){ anexarNaOS(parseInt(c.dataset.picksave)); return; }
-  if (e.target.id === "addAnexoSpeed"){ closeSheet(); S.pickAll = false; renderPicks(); setScreen("picks"); return; }
+  if (e.target.id === "addAnexoSpeed"){ closeSheet(); renderPicks(); setScreen("picks"); return; }
   if ((c = closest(e.target, "[data-pin]"))){ S.mapSel = byId(parseInt(c.dataset.pin)); renderMap(); return; }
   if ((c = closest(e.target, "[data-notif]"))){ var nid = parseInt(c.dataset.notif); NOTIFS.forEach(function(n){ if (n.id === nid) n.lida = true; }); renderNotifs(); if (nid === 2) openOS(2604); else mostrar("Notificação marcada como lida."); return; }
   if ((c = closest(e.target, "[data-theme-set]"))){ setTheme(c.dataset.themeSet); sheetTema(); return; }

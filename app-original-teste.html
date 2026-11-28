@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>APP FTTH TÉCNICO · bancada de testes</title>
+<style>
+:root{--bg:#070A0F;--panel:#0B1017;--panel2:#0E141D;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--txt:#DDE5EE;--mut:#7C8A9B;--mut2:#5A6878;--acc:#F97316;--accSoft:rgba(249,115,22,.14);--ok:#22C55E;--warn:#F59E0B;--bad:#EF4444;--info:#22D3EE;--mono:"Cascadia Mono",Consolas,monospace;--sans:Roboto,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:var(--sans);overflow:hidden}
+body.panel-open .stage{margin-right:420px}
+.bench{display:grid;grid-template-columns:252px 1fr;height:100%}
+
+/* sidebar */
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 14px;border-bottom:1px solid var(--line)}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#F97316,#FB923C);color:#0b0f14;font:800 13px var(--sans)}
+.brand b{display:block;font-size:11px;letter-spacing:.14em}
+.brand span{display:block;font-size:9.5px;color:var(--mut2);margin-top:2px}
+.brand .dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px rgba(245,158,11,.6)}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#223041 transparent;padding-bottom:14px}
+.sec{padding:14px 16px 4px;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec-h{display:flex;align-items:center;gap:6px;font:700 9px var(--sans);letter-spacing:.14em;color:var(--mut2);margin-bottom:9px;text-transform:uppercase}
+.sec-h .hint{margin-left:auto;font-weight:600;letter-spacing:.06em;color:#3f4b59}
+.step{display:flex;align-items:center;gap:9px;width:100%;padding:6px 7px;margin:0 -7px;border:0;background:none;border-radius:7px;color:var(--mut);font:500 11.5px var(--sans);cursor:pointer;text-align:left}
+.step:hover{background:rgba(255,255,255,.04);color:var(--txt)}
+.step.on{background:var(--accSoft);color:#FFD0B0}
+.step .n{width:18px;font:600 9px var(--mono);color:var(--mut2)}
+.step.on .n{color:var(--acc)}
+.step .st{margin-left:auto;width:6px;height:6px;border-radius:50%;background:#2a3644}
+.step.on .st{background:var(--acc);box-shadow:0 0 8px rgba(249,115,22,.7)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{padding:5px 9px;border-radius:6px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mut);font:600 10px var(--sans);cursor:pointer}
+.chip:hover{color:var(--txt);border-color:#33414f}
+.chip.on{background:var(--accSoft);border-color:rgba(249,115,22,.55);color:#FFC79E}
+.seg{display:flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden}
+.seg button{flex:1;height:27px;border:0;background:none;color:var(--mut);font:600 10.5px var(--sans);cursor:pointer}
+.seg button.on{background:var(--accSoft);color:#FFC79E}
+.field{margin-top:9px}
+.field label{display:flex;justify-content:space-between;font:600 10px var(--sans);color:var(--mut);margin-bottom:6px}
+.field input[type=range]{width:100%;accent-color:var(--acc);height:16px}
+.check{display:flex;align-items:center;gap:8px;font:500 11px var(--sans);color:var(--mut);padding:4px 0;cursor:pointer}
+.check input{accent-color:var(--acc);width:13px;height:13px}
+.prog{margin-top:10px;height:5px;border-radius:4px;background:#1a2330;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#F97316,#FBBF24);width:0%;transition:width .3s}
+.prog-txt{display:flex;justify-content:space-between;font:600 9.5px var(--mono);color:var(--mut2);margin-top:6px}
+.side-foot{padding:10px 16px;border-top:1px solid var(--line);font:500 9px var(--mono);color:var(--mut2);line-height:1.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* stage */
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;background:radial-gradient(720px 520px at 50% 0%,rgba(249,115,22,.06),transparent 65%),#070A0F}
+.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.device{position:relative;width:420px;height:880px;flex:0 0 auto;padding:8px;border-radius:38px;background:#080b0f;border:1px solid #2b323b;box-shadow:0 0 0 5px #0b0e12,0 30px 80px rgba(0,0,0,.72);transform-origin:center center;z-index:2}
+.device iframe{width:100%;height:100%;border:0;border-radius:30px;background:#000;display:block}
+.grid-ov,.safe-ov{position:absolute;inset:0;pointer-events:none;border-radius:30px;display:none;z-index:5}
+.grid-ov{background-image:linear-gradient(rgba(34,211,238,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.16) 1px,transparent 1px);background-size:8px 8px}
+.safe-ov{border:1px dashed rgba(249,115,22,.7);inset:12px;border-radius:20px}
+.stage-hint{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);padding:7px 12px;border-radius:8px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.45);color:#FFD0B0;font:600 10.5px var(--sans);display:none;z-index:6;pointer-events:none;white-space:nowrap}
+.stage-hint.on{display:block}
+.stage-hud{position:absolute;left:18px;bottom:14px;font:500 9.5px var(--mono);color:var(--mut2);letter-spacing:.04em;pointer-events:none}
+.stage-hud b{color:var(--mut)}
+.stage-top{position:absolute;left:18px;top:14px;display:flex;align-items:center;gap:8px;pointer-events:none}
+.tag-bench{font:700 9px var(--sans);letter-spacing:.12em;color:#FFC79E;background:rgba(249,115,22,.11);border:1px solid rgba(249,115,22,.3);padding:4px 8px;border-radius:5px}
+.tag-bench.sub{color:var(--mut);background:rgba(255,255,255,.03);border-color:var(--line2)}
+
+/* toolbar */
+.tools{position:fixed;right:14px;top:14px;bottom:14px;width:46px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 0;background:rgba(11,16,23,.96);border:1px solid var(--line2);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5);z-index:40;backdrop-filter:blur(10px)}
+.tool{position:relative;width:32px;height:32px;border-radius:8px;border:1px solid transparent;background:none;color:#93A1B1;display:grid;place-items:center;cursor:pointer}
+.tool:hover{background:rgba(255,255,255,.06);color:#fff}
+.tool.on{background:var(--accSoft);border-color:rgba(249,115,22,.55);color:#FFC79E}
+.tool svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tool .badge{position:absolute;top:-3px;right:-3px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--acc);color:#08111c;font:700 8.5px var(--sans);display:none;place-items:center;line-height:15px;text-align:center}
+.tool .badge.vis{display:block}
+.tool .tip{position:absolute;right:40px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#101a25;border:1px solid var(--line2);color:var(--txt);font:600 10px var(--sans);padding:5px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .12s}
+.tool:hover .tip{opacity:1}
+.sep{width:22px;height:1px;background:var(--line2);margin:5px 0}
+
+/* tasks */
+.tasks{position:fixed;right:70px;top:14px;bottom:14px;width:340px;background:rgba(9,14,21,.985);border:1px solid var(--line2);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.55);display:flex;flex-direction:column;z-index:39;transform:translateX(24px);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;backdrop-filter:blur(10px)}
+.tasks.open{opacity:1;transform:none;pointer-events:auto}
+.tasks header{display:flex;align-items:center;gap:8px;padding:12px 12px 8px}
+.tasks header b{font-size:12.5px}
+.tasks header .sub{font:600 9.5px var(--mono);color:var(--mut2)}
+.tasks header .close{margin-left:auto;width:26px;height:26px;border-radius:7px;border:0;background:rgba(255,255,255,.06);color:var(--mut);font-size:14px;cursor:pointer}
+.filters{display:flex;gap:4px;padding:0 12px 8px;flex-wrap:wrap}
+.filters button{height:23px;padding:0 8px;border-radius:5px;border:1px solid var(--line2);background:none;color:var(--mut);font:600 9.5px var(--sans);cursor:pointer}
+.filters button.on{background:rgba(255,255,255,.08);color:var(--txt)}
+.tasklist{flex:1;overflow-y:auto;padding:0 10px 8px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
+.task{background:#0C131C;border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+.task.done{opacity:.55}
+.task-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.task .num{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;color:#08111c;font:700 9px var(--sans)}
+.task .kind{font:700 8.5px var(--mono);letter-spacing:.08em;color:var(--mut)}
+.task .status{margin-left:auto;font:700 8px var(--sans);letter-spacing:.06em;padding:2px 5px;border-radius:4px;border:1px solid currentColor}
+.task .del{border:0;background:none;color:#4b5a6b;font-size:11px;cursor:pointer;padding:0 2px}
+.task p{margin:0;font-size:10.5px;line-height:1.5;color:#C4D0DD;white-space:pre-wrap;word-break:break-word}
+.task small{display:block;margin-top:4px;font:500 8.5px var(--mono);color:#586778;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task .acts{display:flex;gap:4px;margin-top:7px}
+.task .acts button{flex:1;height:23px;border-radius:5px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mut);font:600 9px var(--sans);cursor:pointer}
+.task .acts button:hover{color:var(--txt);border-color:#3a4756}
+.task .acts button[data-st=aprovado]{color:#8ce6ac;border-color:rgba(34,197,94,.3)}
+.task .acts button[data-st=refazer]{color:#FDBA74;border-color:rgba(249,115,22,.3)}
+.empty{margin:auto;padding:28px 22px;text-align:center;color:var(--mut2);font-size:10.5px;line-height:1.7}
+.empty b{color:var(--mut);display:block;margin-bottom:5px;font-size:11.5px}
+.tasks footer{padding:9px 10px 11px;border-top:1px solid var(--line);display:grid;gap:5px}
+.tasks footer .row{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.tasks footer button{height:30px;border-radius:7px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#C2CFDC;font:700 10px var(--sans);cursor:pointer}
+.tasks footer button.primary{background:var(--acc);border-color:transparent;color:#08111c}
+.tasks footer button:hover{border-color:#3a4756}
+
+/* mobile */
+.mobile-toggle{display:none;position:fixed;left:12px;top:12px;z-index:50;width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);background:rgba(11,16,23,.95);color:var(--txt);font-size:16px;cursor:pointer}
+@media (max-width:1080px){body.panel-open .stage{margin-right:0}}
+@media (max-width:1080px){
+  .bench{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:262px;z-index:60;transform:translateX(-100%);transition:transform .2s}
+  .side.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.7)}
+  .mobile-toggle{display:grid;place-items:center}
+  .stage-top{display:none}
+  .tools{right:8px;top:auto;bottom:8px;left:8px;width:auto;height:44px;flex-direction:row;justify-content:center;padding:0 5px}
+  .tool .tip{display:none}
+  .sep{width:1px;height:22px;margin:0 4px}
+  .tasks{right:8px;left:8px;top:8px;bottom:60px;width:auto}
+}
+@media (max-width:520px){
+  .device{width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none;border:0}
+  .device iframe{border-radius:0}
+  .stage-hud{display:none}
+}
+</style>
+</head>
+<body>
+<button class="mobile-toggle" id="sideToggle" aria-label="Abrir controles">☰</button>
+<div class="bench">
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="logo">CT</div>
+      <div><b>CENTRAL TÉCNICO</b><span>bancada de revisão · APP 1.0.16</span></div>
+      <div class="dot"></div>
+    </div>
+    <div class="scroll">
+      <div class="sec">
+        <div class="sec-h">Roteiro <span class="hint" id="stepHint">1/8</span></div>
+        <div id="steps"></div>
+        <button class="step" id="loginDemo" style="margin-top:6px"><span class="n">→</span>Entrar no app (demo)<span class="st"></span></button>
+      </div>
+      <div class="sec">
+        <div class="sec-h">Telas</div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="sec">
+        <div class="sec-h">Aparência</div>
+        <div class="seg" id="themeSeg">
+          <button data-th="escuro" class="on">Escuro</button>
+          <button data-th="claro">Claro</button>
+          <button data-th="oled">OLED</button>
+        </div>
+        <div class="field">
+          <label>Texto <span id="tsVal">100%</span></label>
+          <input type="range" id="tsRange" min="85" max="135" step="5" value="100">
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h">Inspeção</div>
+        <label class="check"><input type="checkbox" id="ovGrid">Grade de 8dp</label>
+        <label class="check"><input type="checkbox" id="ovSafe">Área segura</label>
+        <label class="check"><input type="checkbox" id="ovHit">Alvos de toque</label>
+      </div>
+      <div class="sec">
+        <div class="sec-h">Progresso</div>
+        <div class="prog"><i id="progBar"></i></div>
+        <div class="prog-txt"><span id="progTxt">0 de 0 aprovadas</span><span id="progPct">0%</span></div>
+      </div>
+    </div>
+    <div class="side-foot" id="sideFoot">login · 420×880 · escala 100%</div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="stage-top"><span class="tag-bench">VERSÃO DE TESTES</span><span class="tag-bench sub" id="stageScreen">login</span></div>
+    <div class="device" id="device">
+      <iframe id="frame" src="app-original.html?embed=1" title="APP FTTH TÉCNICO"></iframe>
+      <div class="grid-ov" id="gridOv"></div>
+      <div class="safe-ov" id="safeOv"></div>
+    </div>
+    <div class="stage-hint" id="stageHint"></div>
+    <div class="stage-hud" id="hud">GALAXY · 420 × 880 · <b>100%</b></div>
+  </main>
+</div>
+
+<div class="tools" id="tools">
+  <button class="tool on" data-tool="select" title="Selecionar / navegar"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg><span class="tip">Selecionar</span></button>
+  <button class="tool" data-tool="elemento" title="Marcar elemento"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="tip">Marcar ponto</span></button>
+  <button class="tool" data-tool="area" title="Marcar área"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" stroke-dasharray="3 3"/></svg><span class="tip">Área</span></button>
+  <button class="tool" data-tool="circulo" title="Circular"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6.5" stroke-dasharray="3 3"/></svg><span class="tip">Circular</span></button>
+  <button class="tool" data-tool="caneta" title="Desenhar à mão"><svg viewBox="0 0 24 24"><path d="M4 20c3-1 4-4 6-7s5-6 8-4-1 6-3 7-5 2-5 0 2-3 3-2"/></svg><span class="tip">Caneta</span></button>
+  <div class="sep"></div>
+  <button class="tool" data-tool="tarefas" title="Tarefas"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="badge" id="taskBadge">0</span><span class="tip">Tarefas</span></button>
+  <button class="tool" data-tool="limpar" title="Limpar marcações"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg><span class="tip">Limpar tudo</span></button>
+</div>
+
+<aside class="tasks" id="tasksPanel">
+  <header><b>Tarefas</b><span class="sub" id="taskCount">0</span><button class="close" id="tasksClose">×</button></header>
+  <div class="filters" id="filters">
+    <button data-f="todas" class="on">Todas</button>
+    <button data-f="aberto">Abertas</button>
+    <button data-f="corrigido">Corrigidas</button>
+    <button data-f="aprovado">Aprovadas</button>
+    <button data-f="refazer">Refazer</button>
+  </div>
+  <div class="tasklist" id="taskList"></div>
+  <footer>
+    <button class="primary" data-export="copiar">Copiar relatório</button>
+    <div class="row"><button data-export="agente">Enviar p/ agente</button><button data-export="md">Baixar .md</button></div>
+    <div class="row"><button data-export="gh">Enviar no GitHub</button></div>
+  </footer>
+</aside>
+
+<script>
+const frame = document.getElementById('frame');
+const stage = document.getElementById('stage');
+const device = document.getElementById('device');
+const hud = document.getElementById('hud');
+const side = document.getElementById('side');
+const tasksPanel = document.getElementById('tasksPanel');
+const taskList = document.getElementById('taskList');
+const taskCount = document.getElementById('taskCount');
+const taskBadge = document.getElementById('taskBadge');
+const filters = document.getElementById('filters');
+
+const EMBED_CSS = [
+  "html,body{height:100%!important;min-height:0!important;overflow:hidden!important;display:block!important;padding:0!important;margin:0!important;background:#05080d!important;background-image:none!important}",
+  ".device-wrap{position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important}",
+  ".intro,.device-glow{display:none!important}",
+  ".device{width:100%!important;height:100%!important;min-height:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:transparent!important}",
+  ".app{border-radius:0!important}",
+  ".notch{display:none!important}"
+].join("\n");
+
+const STEPS = [
+  ["Boot", "boot"], ["Login", "login"], ["Início", "home"], ["Ordens", "orders"],
+  ["OS 2602", "os"], ["Teste de velocidade", "speed"], ["Salvar resultado", "speed"], ["Anexar na OS", "speed"]
+];
+const CHIPS = [["Boot","boot"],["Login","login"],["Início","home"],["Ordens","orders"],["OS","os"],["Mapa","mapa"],["Estoque","stock"],["Teste","speed"],["Relatório","report"],["Perfil","profile"]];
+
+let W = null; let ready = false; let currentStep = 1; let filter = 'todas';
+
+function post(html){ /* noop, keeps template simple */ }
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function inject(){
+  if (ready) return;
+  try {
+    const d = frame.contentDocument;
+    if (!d || !d.body || !d.querySelector('.app')) return;
+    const st = d.createElement('style'); st.id = 'benchEmbed'; st.textContent = EMBED_CSS; d.head.appendChild(st);
+    if (!d.getElementById('benchHit')){
+      const hit = d.createElement('style'); hit.id = 'benchHit'; hit.textContent = '';
+      d.head.appendChild(hit);
+    }
+    if (!d.querySelector('.ann-layer')){
+      const s = d.createElement('script'); s.src = 'assets/teste/anotar.js?t=' + Date.now();
+      s.onload = () => { W = d.defaultView; setTimeout(boot, 60); };
+      d.body.appendChild(s);
+    } else { W = d.defaultView; setTimeout(boot, 40); }
+  } catch(e){ /* cross-origin under file:// */ }
+}
+let lastCount = 0;
+function boot(){
+  if (!W || !W.__anotar) { setTimeout(boot, 120); return; }
+  ready = true;
+  lastCount = W.__anotar.notas().length;
+  W.__anotar.onChange(() => {
+    renderTasks();
+    const m = W.__anotar.modo();
+    if (m === 'select' && tool !== 'select'){
+      document.getElementById('stageHint').classList.remove('on');
+      tool = 'select';
+      document.querySelectorAll('.tool[data-tool]').forEach(x => x.classList.toggle('on', x.dataset.tool === 'select'));
+    }
+  });
+  renderTasks(); fit(); syncScreen();
+}
+frame.addEventListener('load', () => setTimeout(inject, 60));
+setTimeout(inject, 800);
+
+function fit(){
+  const s = Math.min((stage.clientWidth - 96) / 420, (stage.clientHeight - 120) / 880, 1);
+  const k = Math.max(0.55, s);
+  device.style.transform = 'scale(' + k + ')';
+  hud.innerHTML = 'GALAXY · 420 × 880 · <b>' + Math.round(k * 100) + '%</b>';
+  document.getElementById('sideFoot').textContent = (currentScreen() || 'login') + ' · 420×880 · escala ' + Math.round(k * 100) + '%';
+}
+function currentScreen(){ try { return W.__anotar.tela(); } catch(e){ return null; } }
+
+/* navegação */
+function nav(kind){
+  if (!ready) return;
+  try {
+    if (kind === 'boot'){ W.location.reload(); ready = false; W = null; setTimeout(inject, 900); return; }
+    if (kind === 'login'){ W.__demo.screen('login', false); }
+    else if (kind === 'home'){ W.__demo.screen('home', false); }
+    else if (kind === 'orders'){ W.__demo.go('orders'); }
+    else if (kind === 'os'){ W.__demo.openOS(2602); }
+    else if (kind === 'speed'){ W.__demo.go('speed'); }
+    else if (kind === 'mapa'){ W.__demo.go('map'); }
+    else if (kind === 'stock'){ W.__demo.go('stock'); }
+    else if (kind === 'report'){ W.__demo.go('report'); }
+    else if (kind === 'profile'){ W.__demo.go('profile'); }
+    setTimeout(() => { syncScreen(); renderTasks(); }, 220);
+  } catch(e){}
+}
+function syncScreen(){
+  const sc = currentScreen() || '—';
+  document.getElementById('stageScreen').textContent = sc;
+  const idx = STEPS.findIndex(s => s[1] === (sc === 'home' ? 'home' : sc));
+  if (idx >= 0) setStep(idx);
+  const chips = document.querySelectorAll('#chips .chip');
+  chips.forEach(c => c.classList.toggle('on', c.dataset.chip === sc));
+  fit();
+}
+function setStep(i){
+  currentStep = i;
+  document.querySelectorAll('#steps .step').forEach((b, n) => b.classList.toggle('on', n === i));
+  document.getElementById('stepHint').textContent = (i + 1) + '/' + STEPS.length;
+  document.getElementById('sideFoot').textContent = STEPS[i][0].toLowerCase() + ' · 420×880 · escala ' + (document.getElementById('hud').innerText.split('·').pop().trim());
+}
+
+function renderSteps(){
+  const wrap = document.getElementById('steps');
+  STEPS.forEach((s, i) => {
+    const b = el('button', 'step' + (i === 1 ? ' on' : ''));
+    b.innerHTML = '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' + s[0] + '<span class="st"></span>';
+    b.addEventListener('click', () => { setStep(i); nav(s[1]); });
+    wrap.appendChild(b);
+  });
+}
+function renderChips(){
+  const wrap = document.getElementById('chips');
+  CHIPS.forEach(c => {
+    const b = el('button', 'chip', c[0]); b.dataset.chip = c[1];
+    b.addEventListener('click', () => nav(c[1]));
+    wrap.appendChild(b);
+  });
+}
+
+/* ferramentas */
+let tool = 'select';
+document.getElementById('tools').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tool]'); if (!b) return;
+  const t = b.dataset.tool;
+  if (t === 'tarefas'){ if (tasksPanel.classList.contains('open')) closePanel(); else openPanel(); return; }
+  if (t === 'limpar'){
+    if (!ready) return;
+    if (W.__anotar.notas().length && confirm('Remover todas as tarefas desta página?')){ W.__anotar.limpar(); renderTasks(); }
+    return;
+  }
+  tool = t === tool && t !== 'select' ? 'select' : t;
+  document.querySelectorAll('.tool[data-tool]').forEach(x => x.classList.toggle('on', x.dataset.tool === tool));
+  if (ready) W.__anotar.ferramenta(tool === 'select' ? 'select' : tool);
+  const hint = document.getElementById('stageHint');
+  const HINTS = { elemento:'Toque no componente para marcar', area:'Arraste para demarcar a área', circulo:'Arraste para circular', caneta:'Desenhe com o dedo ou o mouse' };
+  hint.textContent = HINTS[tool] || '';
+  hint.classList.toggle('on', !!HINTS[tool]);
+});
+
+/* lista de tarefas */
+function renderTasks(){
+  if (!ready) return;
+  const all = W.__anotar.notas();
+  const total = all.length;
+  const ap = all.filter(n => n.status === 'aprovado').length;
+  taskBadge.textContent = total; taskBadge.classList.toggle('vis', total > 0);
+  taskCount.textContent = total + ' · ' + ap + ' aprovada(s)';
+  document.getElementById('progBar').style.width = total ? Math.round(ap / total * 100) + '%' : '0%';
+  document.getElementById('progTxt').textContent = ap + ' de ' + total + ' aprovadas';
+  document.getElementById('progPct').textContent = total ? Math.round(ap / total * 100) + '%' : '0%';
+  if (all.length > lastCount){ openPanel(); }
+  lastCount = all.length;
+  scheduleSync();
+  const list = all.filter(n => filter === 'todas' || n.status === filter).reverse();
+  taskList.innerHTML = '';
+  if (!list.length){
+    const e = el('div', 'empty');
+    e.innerHTML = 'Nenhuma tarefa aqui.<br><b>Use a barra à direita</b> para marcar um ponto, uma área, circular ou desenhar.';
+    taskList.appendChild(e);
+    return;
+  }
+  list.forEach(n => {
+    const t = { corrigir:['CORRIGIR','#EF4444'], melhorar:['MELHORAR','#F59E0B'], elogio:['ELOGIAR','#22C55E'] }[n.tipo] || ['CORRIGIR','#EF4444'];
+    const st = { aberto:['ABERTA','#EF4444'], corrigido:['CORRIGIDA','#F59E0B'], aprovado:['APROVADA','#22C55E'], refazer:['REFAZER','#FB923C'] }[n.status] || ['ABERTA','#EF4444'];
+    const card = el('div', 'task' + (n.status === 'aprovado' ? ' done' : ''));
+    card.innerHTML = '<div class="task-top"><span class="num" style="background:' + st[1] + '">' + n.num + '</span>' +
+      '<span class="kind" style="color:' + t[1] + '">' + t[0] + '</span>' +
+      '<span class="status" style="color:' + st[1] + '">' + st[0] + '</span>' +
+      '<button class="del" title="Excluir">×</button></div>' +
+      '<p></p><small></small>' +
+      '<div class="acts"><button data-st="corrigido">Corrigida</button><button data-st="aprovado">Aprovar</button><button data-st="refazer">Refazer</button></div>';
+    card.querySelector('p').textContent = n.texto;
+    card.querySelector('small').textContent = n.tela + ' · ' + n.alvo;
+    card.querySelector('.del').addEventListener('click', () => { W.__anotar.remover(n.id); });
+    card.querySelectorAll('.acts button').forEach(b => b.addEventListener('click', () => { W.__anotar.status(n.id, b.dataset.st); }));
+    taskList.appendChild(card);
+  });
+}
+filters.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  filter = b.dataset.f;
+  filters.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  renderTasks();
+});
+function openPanel(){ tasksPanel.classList.add('open'); document.body.classList.add('panel-open'); setTimeout(fit, 220); }
+function closePanel(){ tasksPanel.classList.remove('open'); document.body.classList.remove('panel-open'); setTimeout(fit, 220); }
+document.getElementById('tasksClose').addEventListener('click', closePanel);
+
+/* export */
+function b64(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function isLocal(){ return /^(127\.0\.0\.1|localhost)$/.test(location.hostname); }
+let syncTimer = null;
+function scheduleSync(){
+  if (!isLocal() || !ready) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => postAgent(false), 900);
+}
+function postAgent(manual){
+  if (!ready) return;
+  const payload = {
+    version: 1, app: 'APP FTTH 1.0.16', page: location.href,
+    savedAt: new Date().toISOString(), screen: currentScreen(),
+    tasks: W.__anotar.notas(), report: report()
+  };
+  const body = b64(JSON.stringify(payload));
+  fetch('/__comments/app-original-teste', { method: 'POST', body, cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('sem rota'); return r.json(); })
+    .catch(() => fetch('/__comments', { method: 'POST', body, cache: 'no-store' }).then(r => r.json()))
+    .then(j => { if (manual) alert(j && j.ok ? 'Tarefas enviadas para o agente.' : 'Não foi possível enviar.'); })
+    .catch(() => { if (manual) alert('Envio direto disponível apenas no servidor local. Use Copiar relatório ou o GitHub.'); });
+}
+function report(){
+  const all = W.__anotar.notas();
+  const lines = ['### Revisão · APP FTTH 1.0.16', '', 'Página: ' + location.href, ''];
+  all.forEach(n => {
+    const st = { aberto:'Aberta', corrigido:'Corrigida', aprovado:'Aprovada', refazer:'Refazer' }[n.status] || n.status;
+    lines.push('- [' + (n.status === 'aprovado' ? 'x' : ' ') + '] **#' + n.num + ' · ' + st + '** — ' + n.alvo + ' (' + n.tela + ')');
+    lines.push('  ' + n.texto.trim());
+  });
+  return lines.join('\n');
+}
+document.querySelector('.tasks footer').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-export]'); if (!b) return;
+  const kind = b.dataset.export;
+  if (kind === 'copiar'){
+    const txt = report();
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => b.textContent = 'Copiado!', () => {});
+    else { const ta = el('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    setTimeout(() => b.textContent = 'Copiar relatório', 1600);
+  }
+  if (kind === 'md'){
+    const blob = new Blob([report()], { type:'text/markdown' });
+    const a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'revisao-app-ftth.md'; a.click();
+  }
+  if (kind === 'agente'){ postAgent(true); return; }
+  if (kind === 'gh'){
+    const body = report().slice(0, 7500);
+    window.open('https://github.com/zth-fast/APK-Tecnico-UI/issues/new?title=' + encodeURIComponent('Revisão APP FTTH — ' + new Date().toLocaleDateString('pt-BR')) + '&body=' + encodeURIComponent(body), '_blank');
+  }
+});
+
+/* aparência e inspeção */
+document.getElementById('themeSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-th]'); if (!b) return;
+  document.querySelectorAll('#themeSeg button').forEach(x => x.classList.toggle('on', x === b));
+  if (ready) W.__demo.theme(b.dataset.th);
+});
+document.getElementById('tsRange').addEventListener('input', (e) => {
+  const v = +e.target.value;
+  document.getElementById('tsVal').textContent = v + '%';
+  if (ready) W.__demo.ts(v / 100);
+});
+document.getElementById('ovGrid').addEventListener('change', (e) => { document.getElementById('gridOv').style.display = e.target.checked ? 'block' : 'none'; });
+document.getElementById('ovSafe').addEventListener('change', (e) => { document.getElementById('safeOv').style.display = e.target.checked ? 'block' : 'none'; });
+document.getElementById('ovHit').addEventListener('change', (e) => {
+  const d = frame.contentDocument; const hit = d.getElementById('benchHit');
+  hit.textContent = e.target.checked ? 'button,a,[data-go],[data-act]{outline:1px solid rgba(34,211,238,.55)!important;outline-offset:-1px}' : '';
+});
+
+document.getElementById('loginDemo').addEventListener('click', () => {
+  if (!ready) return;
+  try {
+    const d = frame.contentDocument;
+    d.querySelector('#userInput').value = 'tecnico.demo';
+    d.querySelector('#passInput').value = '1234';
+    d.querySelector('#loginForm').dispatchEvent(new d.defaultView.Event('submit', { bubbles:true, cancelable:true }));
+    setTimeout(syncScreen, 900);
+  } catch(e){}
+});
+document.getElementById('sideToggle').addEventListener('click', () => side.classList.toggle('open'));
+
+window.addEventListener('resize', fit);
+renderSteps(); renderChips(); fit();
+setInterval(syncScreen, 700);
+</script>
+</body>
+</html>

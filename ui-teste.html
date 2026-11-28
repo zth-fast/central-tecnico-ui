@@ -67,6 +67,89 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   .panel-toggle{display:inline-flex;position:fixed;right:12px;bottom:12px;z-index:40;height:38px;padding:0 15px;border-radius:999px;background:#FF5B35;color:#fff;font-size:12px;font-weight:700;align-items:center;gap:7px;box-shadow:0 10px 24px rgba(255,91,53,.35)}
   body.panel-open .panel-toggle{bottom:auto;top:12px;background:#1B2A3B;box-shadow:0 10px 24px rgba(0,0,0,.4)}
 }
+/* comentários integrados da bancada */
+.btn.on{background:rgba(255,91,53,.14);border-color:rgba(255,91,53,.42);color:#FF8A61}
+.review-fab{position:absolute;top:14px;right:14px;z-index:12;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;max-width:calc(100% - 28px)}
+.review-fab .btn{height:30px;padding:0 10px;border-radius:8px;background:rgba(7,11,18,.84);border-color:rgba(166,196,226,.18);backdrop-filter:blur(8px);font-size:10.5px}
+.review-fab .btn:hover{border-color:rgba(255,91,53,.46)}
+.review-fab .btn.on{background:#FF5B35;border-color:transparent;color:#fff}
+.rv-count{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:rgba(255,91,53,.2);color:#FFB29C;font:700 8.5px/1 'Cascadia Mono',Consolas,monospace}
+.review-fab .btn.on .rv-count{background:rgba(0,0,0,.26);color:#fff}
+#commentLayer{position:absolute;inset:0;z-index:9;overflow:hidden;pointer-events:none}
+.comment-select{position:absolute;display:none;border:1.5px dashed #FF8A61;border-radius:6px;background:rgba(255,91,53,.08);box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.comment-select.is-on{display:block}
+.comment-select:after{content:'';position:absolute;left:-4px;top:-4px;width:7px;height:7px;border-radius:50%;background:#FF8A61;box-shadow:0 0 0 2px #080E16}
+.comment-pin{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;min-width:25px;height:24px;padding:0 6px;border:1px solid rgba(255,255,255,.7);border-radius:9px 9px 9px 2px;background:#FF8A61;color:#081018;font:800 9.5px/1 'Cascadia Mono',Consolas,monospace;box-shadow:0 6px 14px rgba(0,0,0,.5);transform:translate(-50%,-50%);pointer-events:auto;transition:transform .12s ease,box-shadow .12s ease}
+.comment-pin:hover,.comment-pin:focus-visible{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 8px 20px rgba(0,0,0,.58);outline:none}
+.comment-pin:focus-visible{box-shadow:0 0 0 2px #fff,0 8px 20px rgba(0,0,0,.58)}
+.comment-pin[data-cat='correcao']{background:#FF6B7A}
+.comment-pin[data-cat='mudanca']{background:#78B8FF}
+.comment-pin[data-cat='duvida']{background:#55DDB4}
+.comment-composer{position:absolute;z-index:14;display:none;width:280px;max-width:calc(100% - 24px);padding:12px;border:1px solid rgba(255,138,97,.32);border-radius:14px;background:linear-gradient(180deg,#0D1723,#081019);box-shadow:0 22px 60px rgba(0,0,0,.62)}
+.comment-composer.is-open{display:block}
+.cc-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cc-head b{font-size:12px;font-weight:750;letter-spacing:.01em}
+.cc-close{margin-left:auto;width:24px;height:24px;border-radius:7px;color:#91A4B8;font:400 17px/1 'Segoe UI',sans-serif}
+.cc-close:hover{background:rgba(255,255,255,.06);color:#F2F6FB}
+.cc-target{display:block;margin-bottom:8px;padding:7px 8px;border:1px solid rgba(166,196,226,.12);border-radius:8px;background:rgba(255,255,255,.035);word-break:break-word}
+.cc-target b{display:block;margin-bottom:2px;overflow:hidden;color:#F2F6FB;font-size:9.5px;font-weight:650;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.cc-target span{display:block;color:#9FB2C6;font:500 8px/1.45 'Cascadia Mono',Consolas,monospace;letter-spacing:.02em}
+.cc-cats{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}
+.cc-cats button{height:23px;padding:0 8px;border:1px solid rgba(166,196,226,.16);border-radius:6px;background:rgba(255,255,255,.03);color:#9FB2C6;font:600 9px/1 'Segoe UI',sans-serif}
+.cc-cats button:hover{color:#F2F6FB;border-color:rgba(166,196,226,.3)}
+.cc-cats button.on[data-cat='ajuste']{border-color:rgba(255,138,97,.5);background:rgba(255,138,97,.14);color:#FFB29C}
+.cc-cats button.on[data-cat='correcao']{border-color:rgba(255,107,122,.5);background:rgba(255,107,122,.14);color:#FF9CA6}
+.cc-cats button.on[data-cat='mudanca']{border-color:rgba(120,184,255,.5);background:rgba(120,184,255,.14);color:#A9D2FF}
+.cc-cats button.on[data-cat='duvida']{border-color:rgba(85,221,180,.5);background:rgba(85,221,180,.14);color:#8DEBCB}
+.cc-input{display:block;width:100%;min-height:72px;max-height:180px;padding:8px 9px;border:1px solid rgba(166,196,226,.18);border-radius:9px;outline:none;background:#050B12;color:#F2F6FB;font:12px/1.45 'Segoe UI',sans-serif;resize:vertical}
+.cc-input:focus{border-color:rgba(255,91,53,.65);box-shadow:0 0 0 3px rgba(255,91,53,.12)}
+.cc-input::placeholder{color:#5F748A}
+.cc-actions{display:flex;align-items:center;gap:6px;margin-top:8px}
+.cc-actions .btn{height:28px;padding:0 9px;font-size:10px}
+.cc-actions .danger{margin-right:auto;border-color:rgba(255,107,122,.24);color:#FF9CA6}
+.cc-actions .danger[hidden],.comment-pin[hidden]{display:none!important}
+.cc-hint{margin-top:6px;color:#5F748A;font:500 8px/1.4 'Cascadia Mono',Consolas,monospace;letter-spacing:.02em}
+.comments-drawer{position:fixed;top:18px;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;width:348px;max-width:calc(100vw - 36px);border:1px solid rgba(166,196,226,.17);border-radius:16px;background:#080E16;box-shadow:0 24px 70px rgba(0,0,0,.66);opacity:0;pointer-events:none;transform:translateX(calc(100% + 40px));transition:transform .22s ease,opacity .22s ease}
+.comments-drawer.is-open{opacity:1;pointer-events:auto;transform:none}
+.cd-head{display:flex;align-items:flex-start;gap:10px;padding:15px 15px 11px;border-bottom:1px solid rgba(166,196,226,.12)}
+.cd-head b{display:block;font-size:12.5px;font-weight:750}
+.cd-head span{display:block;margin-top:3px;color:#6E8298;font:500 8.5px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.05em}
+.cd-close{margin-left:auto;width:26px;height:26px;border-radius:8px;color:#91A4B8;font:400 18px/1 'Segoe UI',sans-serif}
+.cd-close:hover{background:rgba(255,255,255,.06);color:#F2F6FB}
+.cd-list{flex:1;overflow-y:auto;padding:10px 12px;scrollbar-width:thin}
+.cd-empty{padding:28px 12px;color:#6E8298;font-size:11px;line-height:1.55;text-align:center}
+.cd-empty b{display:block;margin-bottom:5px;color:#C7D4E2;font-size:11.5px}
+.comment-card{position:relative;margin-bottom:7px;padding:9px 10px;border:1px solid rgba(166,196,226,.12);border-radius:10px;background:rgba(255,255,255,.025);cursor:pointer}
+.comment-card:hover{border-color:rgba(255,138,97,.3);background:rgba(255,255,255,.04)}
+.cc-meta{display:flex;align-items:center;gap:6px;min-width:0}
+.cc-meta .num{display:inline-grid;place-items:center;flex:0 0 auto;min-width:20px;height:20px;padding:0 5px;border-radius:6px;background:#FF8A61;color:#081018;font:800 9px/1 'Cascadia Mono',Consolas,monospace}
+.cc-meta .num[data-cat='correcao']{background:#FF6B7A}
+.cc-meta .num[data-cat='mudanca']{background:#78B8FF}
+.cc-meta .num[data-cat='duvida']{background:#55DDB4}
+.cc-tag{font-size:9px;font-weight:700;color:#FFB29C}
+.cc-screen{margin-left:auto;overflow:hidden;color:#6E8298;font:500 8px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.03em;text-overflow:ellipsis;white-space:nowrap}
+.cc-target-label{margin-top:7px;overflow:hidden;color:#E9EFF7;font-size:10.5px;font-weight:650;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.cc-text{margin-top:4px;color:#A8B8C9;font-size:10.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.cc-warn{display:block;margin-top:4px;color:#FF9CA6;font:500 8px/1.35 'Cascadia Mono',Consolas,monospace}
+.cc-card-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.cc-card-actions button{height:22px;padding:0 7px;border:1px solid rgba(166,196,226,.14);border-radius:6px;color:#9FB2C6;font-size:9px}
+.cc-card-actions button:hover{border-color:rgba(255,91,53,.4);color:#F2F6FB}
+.cc-card-actions button[data-comment-action='delete']:hover{border-color:rgba(255,107,122,.4);color:#FF9CA6}
+.cd-foot{padding:10px 12px 12px;border-top:1px solid rgba(166,196,226,.12)}
+.cd-sync{display:flex;align-items:flex-start;gap:6px;margin-bottom:8px;color:#6E8298;font:500 8.5px/1.4 'Cascadia Mono',Consolas,monospace;letter-spacing:.02em}
+.cd-dot{flex:0 0 auto;width:6px;height:6px;margin-top:3px;border-radius:50%;background:#7C90A6}
+.cd-dot.ok{background:#55DDB4;box-shadow:0 0 0 3px rgba(85,221,180,.12)}
+.cd-foot .row{gap:5px}
+.cd-foot .btn{height:30px;padding:0 9px;font-size:10px}
+.bench-toast{position:fixed;left:50%;bottom:22px;z-index:70;max-width:calc(100vw - 32px);padding:9px 13px;border-radius:9px;background:#F2F6FB;color:#081018;box-shadow:0 12px 34px rgba(0,0,0,.45);font-size:11px;font-weight:650;line-height:1.35;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .18s ease,transform .18s ease}
+.bench-toast.is-on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){
+  .review-fab{top:10px;right:10px}
+  .review-fab .btn{height:29px;font-size:10px}
+  .comments-drawer{top:10px;right:10px;bottom:10px;left:10px;width:auto;max-width:none}
+  .comment-composer{position:fixed;left:12px;right:12px;bottom:66px;width:auto;max-width:none;max-height:52vh;overflow-y:auto}
+  .bench-toast{bottom:72px}
+}
 </style>
 <style id='overlay-css'>
 #rev-overlay{position:fixed;inset:0;z-index:9998;pointer-events:none;font:600 8px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
@@ -98,6 +181,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <div id='chips' class='chips'></div>
   </section>
 
+  <section class='block'>
+    <div class='block-head'><h3>Comentários</h3><span id='commentCount'>0 balões</span></div>
+    <p class='note' id='commentNote'>Ative e toque em qualquer componente da tela para marcar o que quer ajustar. A prévia recarrega sozinha quando o app muda; os balões ficam salvos.</p>
+    <div class='row'>
+      <button id='commentModeBtn' class='btn primary'>＋ Comentar</button>
+      <button id='commentsListBtn' class='btn'>Ver balões</button>
+    </div>
+    <p class='status' id='commentSync'>salvo neste navegador</p>
+  </section>
+
   <section class='block size-block'>
     <div class='block-head'><h3>Aparelho</h3><span id='sizeVal'>100%</span></div>
     <p class='size-note'>Quanto da altura disponível o smartphone ocupa. O conteúdo acompanha a escala.</p>
@@ -127,6 +220,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <label class='sw'><input type='checkbox' id='slow'> <span>Câmera lenta nas transições</span></label>
   </section>
 
+
   <section class='block'>
     <div class='block-head'><h3>Sessão</h3></div>
     <div class='row'>
@@ -139,8 +233,30 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <button id='panelToggle' class='panel-toggle' aria-expanded='false'>Controles</button>
 
 <main class='stage'>
+  <div class='review-fab'>
+    <button id='stageCommentMode' class='btn' aria-pressed='false'>＋ Comentar</button>
+    <button id='stageCommentsList' class='btn'>Balões <b id='stageCommentCount' class='rv-count'>0</b></button>
+  </div>
   <div class='stage-badge' id='deviceBadge'>Galaxy S25+ · <b>480 × 1040 dp</b> · 19,5:9 · 3x</div>
   <iframe id='frame' src='index.html?embed=1' title='Prévia da nova interface'></iframe>
+  <div id='commentLayer' aria-hidden='true'><div id='commentSelect' class='comment-select'></div></div>
+  <div id='commentComposer' class='comment-composer' role='dialog' aria-modal='false' aria-labelledby='ccTitle'>
+    <div class='cc-head'><b id='ccTitle'>Novo comentário</b><button type='button' class='cc-close' id='ccClose' aria-label='Fechar comentário'>×</button></div>
+    <div class='cc-target' id='ccTarget'></div>
+    <div class='cc-cats' id='ccCats' role='group' aria-label='Tipo do comentário'>
+      <button type='button' data-cat='ajuste' class='on'>Ajuste</button>
+      <button type='button' data-cat='correcao'>Correção</button>
+      <button type='button' data-cat='mudanca'>Mudança</button>
+      <button type='button' data-cat='duvida'>Dúvida</button>
+    </div>
+    <textarea id='ccText' class='cc-input' maxlength='600' placeholder='Ex.: alinhar este bloco à esquerda e aumentar o respiro...'></textarea>
+    <div class='cc-actions'>
+      <button type='button' id='ccDelete' class='btn ghost danger' hidden>Excluir</button>
+      <button type='button' id='ccCancel' class='btn ghost'>Cancelar</button>
+      <button type='button' id='ccSave' class='btn primary'>Salvar balão</button>
+    </div>
+    <div class='cc-hint'>Ctrl + Enter salva · Esc fecha</div>
+  </div>
   <div id='error' class='error' hidden>
     <b>Prévia bloqueada pelo navegador</b>
     <p>O arquivo foi aberto direto do disco. Abra pelo servidor local para liberar o acesso entre as páginas:</p>
@@ -148,6 +264,22 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <p>Depois acesse <b>http://127.0.0.1:8123/ui-teste.html</b>.</p>
   </div>
 </main>
+<aside id='commentsDrawer' class='comments-drawer' aria-hidden='true' aria-labelledby='cdTitle'>
+  <div class='cd-head'>
+    <div><b id='cdTitle'>Comentários da bancada</b><span id='cdSub'>0 balões</span></div>
+    <button type='button' class='cd-close' id='commentsClose' aria-label='Fechar comentários'>×</button>
+  </div>
+  <div id='commentsList' class='cd-list'></div>
+  <div class='cd-foot'>
+    <div class='cd-sync'><i class='cd-dot' id='cdDot'></i><span id='cdSync'>Salvo automaticamente neste navegador.</span></div>
+    <div class='row'>
+      <button id='commentsCopy' class='btn primary'>Copiar para o chat</button>
+      <button id='commentsDownload' class='btn'>Baixar JSON</button>
+      <button id='commentsClear' class='btn ghost'>Limpar</button>
+    </div>
+  </div>
+</aside>
+<div id='benchToast' class='bench-toast' role='status' aria-live='polite'></div>
 
 <script>
 const frame = document.getElementById('frame');
@@ -174,7 +306,7 @@ const TOUR = [
   {label:'Ordens', note:'Busca, filtros e estado vazio. Toque em uma OS para abrir o resumo antes do detalhe.', run:w=>{ w.showScreen('orders'); }},
   {label:'OS', note:'Oito abas, status e serviço bloqueado até o check-in. A ação principal fica fixa na base.', run:w=>{ w.openOS('4821','orders'); }},
   {label:'Check-in', note:'Confirmação em sheet: o endereço aparece de novo antes de qualquer gravação.', run:w=>{ w.openOS('4821','orders'); w.checkinSheet(); }},
-  {label:'Resumo', note:'Tela dedicada do mês: total, semanas, tempo médio, SLA e mix por tipo. Sem barra de navegação, só o voltar.', run:w=>{ w.showScreen('report'); }},
+  {label:'Resumo', note:'Tela dedicada do mês: seletor atual/anterior, total do mês inteiro, média seg–sáb, semanas e tipos expansíveis. Sem barra de navegação, só o voltar.', run:w=>{ w.showScreen('report'); }},
   {label:'Mapa', note:'Alfinete colorido por prioridade. Toque em um para ver OS, cliente e endereço, com resumo em popup e abertura direta da OS.', run:w=>{ w.showScreen('map'); w.document.querySelector('.map-pin[data-os="4821"]').click(); }},
   {label:'Speed test', note:'Medidor animado de 3,1s; resultado e histórico ficam em painéis separados.', run:w=>{ w.showScreen('speed'); w.resetSpeed(); w.runSpeed(); }},
   {label:'Perfil', note:'Aparência, tamanho do texto e preferências — o que a especificação Flutter chama de ajustes do sistema.', run:w=>{ w.showScreen('profile'); }}
@@ -325,6 +457,7 @@ function applyDeviceSize(){
   dev.style.transform = 'scale(' + k.toFixed(4) + ')';
   if(opts.grid || opts.safe || opts.targets) paintOverlay();
   paintDeviceBadge();
+  scheduleCommentPaint();
 }
 
 function setDeviceSize(value, persist = true){
@@ -461,6 +594,7 @@ function onReady(){
       setTimeout(playTour, 400);
     }
     if(!tourList.children.length){ buildTour(); }
+    initBenchCommentsInFrame();
   } catch (e) {
     errorBox.hidden = false;
     statusEl.textContent = 'sem acesso à prévia';
@@ -484,8 +618,804 @@ function paintDeviceBadge() {
   badge.innerHTML = 'Galaxy S25+ · <b>480 × 1040 dp</b> · 19,5:9 · 3x' + (scale ? ' · escala ' + scale + '%' : '');
 }
 frame.addEventListener('load', () => setTimeout(()=>{ applyDeviceSize(); paintDeviceBadge(); }, 150));
-window.addEventListener('resize', ()=>{ applyDeviceSize(); paintDeviceBadge(); });
+window.addEventListener('resize', ()=>{ applyDeviceSize(); paintDeviceBadge(); scheduleCommentPaint(); });
 setTimeout(()=>{ applyDeviceSize(); paintDeviceBadge(); }, 900);
+
+/* ---------- comentários integrados da bancada ---------- */
+const COMMENT_KEY = 'central-bench-comments-v1';
+const COMMENT_CATS = {
+  ajuste: { label: 'Ajuste' },
+  correcao: { label: 'Correção' },
+  mudanca: { label: 'Mudança' },
+  duvida: { label: 'Dúvida' }
+};
+const commentLayer = document.getElementById('commentLayer');
+const commentSelect = document.getElementById('commentSelect');
+const commentComposer = document.getElementById('commentComposer');
+const ccTarget = document.getElementById('ccTarget');
+const ccText = document.getElementById('ccText');
+const ccSave = document.getElementById('ccSave');
+const ccDelete = document.getElementById('ccDelete');
+const ccTitle = document.getElementById('ccTitle');
+const ccCats = document.getElementById('ccCats');
+const commentsDrawer = document.getElementById('commentsDrawer');
+const commentsListEl = document.getElementById('commentsList');
+const commentModeBtn = document.getElementById('commentModeBtn');
+const stageCommentMode = document.getElementById('stageCommentMode');
+const stageCommentsList = document.getElementById('stageCommentsList');
+const stageCommentCount = document.getElementById('stageCommentCount');
+const commentCountEl = document.getElementById('commentCount');
+const commentSync = document.getElementById('commentSync');
+const cdSync = document.getElementById('cdSync');
+const cdDot = document.getElementById('cdDot');
+const commentNote = document.getElementById('commentNote');
+const benchStage = document.querySelector('.stage');
+const benchToast = document.getElementById('benchToast');
+const benchDefaultNote = commentNote ? commentNote.textContent : '';
+let benchComments = [];
+let commentMode = false;
+let editingId = null;
+let draftTarget = null;
+let commentCategory = 'ajuste';
+let commentsBoundDoc = null;
+let commentPaintFrame = 0;
+let commentSyncTimer = null;
+let benchToastTimer = null;
+
+function loadBenchComments(){
+  try {
+    const stored = JSON.parse(localStorage.getItem(COMMENT_KEY) || '[]');
+    if (!Array.isArray(stored)) return [];
+    return stored.filter(function(c){ return c && c.id && c.selector && c.comment; }).map(function(c){
+      return {
+        id: String(c.id),
+        selector: String(c.selector),
+        tag: c.tag || 'elemento',
+        label: c.label || '',
+        text: c.text || '',
+        screen: c.screen || 'home',
+        rect: c.rect || null,
+        category: COMMENT_CATS[c.category] ? c.category : 'ajuste',
+        comment: String(c.comment),
+        createdAt: c.createdAt || new Date().toISOString(),
+        updatedAt: c.updatedAt || c.createdAt || new Date().toISOString()
+      };
+    });
+  } catch (e) { return []; }
+}
+
+function benchCleanText(value){
+  return String(value || '').replace(/\s+/g, ' ').trim();
+}
+
+function benchAppScreen(){
+  try { return D().getElementById('app').dataset.screen || 'home'; } catch (e) { return 'home'; }
+}
+
+function benchAppTheme(){
+  try { return D().getElementById('app').dataset.theme || '—'; } catch (e) { return '—'; }
+}
+
+function benchScreenLabel(id){
+  const pair = SCREENS.find(function(s){ return s[0] === id; });
+  return pair ? pair[1] : (id || '—');
+}
+
+function benchCssEscape(value){
+  if (window.CSS && CSS.escape) return CSS.escape(value);
+  return String(value).replace(/[^a-zA-Z0-9_-]/g, function(ch){ return '\\' + ch; });
+}
+
+function benchSelector(el){
+  const d = D();
+  if (!el || !d) return '';
+  if (el.id && d.querySelectorAll('#' + benchCssEscape(el.id)).length === 1) return '#' + benchCssEscape(el.id);
+  const parts = [];
+  let node = el;
+  while (node && node.nodeType === 1 && node !== d.documentElement) {
+    if (node.id === 'app' || node.tagName === 'BODY') break;
+    let part = node.tagName.toLowerCase();
+    if (node.id) {
+      part = '#' + benchCssEscape(node.id);
+      parts.unshift(part);
+      break;
+    }
+    const classes = Array.from(node.classList || []).filter(function(c){ return c && !/^(is-|has-)/.test(c); }).slice(0, 2);
+    if (classes.length) part += '.' + classes.map(benchCssEscape).join('.');
+    const parent = node.parentElement;
+    if (parent) {
+      const siblings = Array.from(parent.children).filter(function(x){ return x.tagName === node.tagName; });
+      if (siblings.length > 1) part += ':nth-of-type(' + (siblings.indexOf(node) + 1) + ')';
+    }
+    parts.unshift(part);
+    node = node.parentElement;
+  }
+  return parts.join(' > ');
+}
+
+function benchElementText(el){
+  if (!el) return '';
+  return benchCleanText(el.getAttribute('aria-label') || el.textContent || '');
+}
+
+function benchTargetFor(el){
+  if (!el || !ready()) return null;
+  const r = el.getBoundingClientRect();
+  const app = D().getElementById('app');
+  const ar = app ? app.getBoundingClientRect() : { left: 0, top: 0, width: 480, height: 800 };
+  const unit = ar.width / 480 || 1;
+  const full = benchElementText(el).slice(0, 220);
+  const label = full.length > 82 ? full.slice(0, 79) + '…' : (full || el.tagName.toLowerCase());
+  return {
+    selector: benchSelector(el),
+    tag: el.tagName.toLowerCase(),
+    label: label,
+    text: full,
+    screen: benchAppScreen(),
+    rect: {
+      x: Math.round((r.left - ar.left) / unit),
+      y: Math.round((r.top - ar.top) / unit),
+      w: Math.round(r.width / unit),
+      h: Math.round(r.height / unit)
+    }
+  };
+}
+
+function benchTargetVisible(el){
+  if (!el || !el.isConnected) return false;
+  const screen = el.closest('.screen');
+  if (screen && !screen.classList.contains('is-active')) return false;
+  if (typeof el.checkVisibility === 'function') {
+    try {
+      if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+    } catch (e) {}
+  }
+  return true;
+}
+
+function benchResolveTarget(c){
+  try {
+    const d = D();
+    if (!d) return null;
+    let el = null;
+    try { el = d.querySelector(c.selector); } catch (e) {}
+    if (el && el.id === 'app') el = null;
+    if (!el && c.text) {
+      const scope = d.querySelector('.screen.is-active') || d.getElementById('app');
+      if (scope) {
+        el = Array.from(scope.querySelectorAll(c.tag || '*')).find(function(n){
+          return benchCleanText(n.getAttribute('aria-label') || n.textContent).slice(0, 220) === c.text;
+        }) || null;
+      }
+    }
+    return el;
+  } catch (e) { return null; }
+}
+
+function showBenchToast(message){
+  if (!benchToast) return;
+  benchToast.textContent = message;
+  benchToast.classList.add('is-on');
+  clearTimeout(benchToastTimer);
+  benchToastTimer = setTimeout(function(){ benchToast.classList.remove('is-on'); }, 2800);
+}
+
+function benchPlural(n){
+  return n === 1 ? '1 balão' : n + ' balões';
+}
+
+function updateCommentCounts(){
+  const text = benchPlural(benchComments.length);
+  if (commentCountEl) commentCountEl.textContent = text;
+  if (stageCommentCount) stageCommentCount.textContent = String(benchComments.length);
+  const sub = document.getElementById('cdSub');
+  if (sub) sub.textContent = text;
+}
+
+function setBenchSync(text, ok){
+  if (commentSync) commentSync.textContent = text;
+  if (cdSync) cdSync.textContent = text;
+  if (cdDot) cdDot.classList.toggle('ok', !!ok);
+}
+
+function buildCommentPayload(){
+  return {
+    version: 1,
+    app: 'central-tecnico-ui',
+    savedAt: new Date().toISOString(),
+    page: location.href,
+    screen: benchAppScreen(),
+    theme: benchAppTheme(),
+    deviceSize: deviceSize,
+    textScale: Number(textRange.value),
+    comments: benchComments.map(function(c, i){
+      return {
+        number: i + 1,
+        id: c.id,
+        category: c.category,
+        selector: c.selector,
+        tag: c.tag,
+        label: c.label,
+        screen: c.screen,
+        rect: c.rect,
+        comment: c.comment,
+        createdAt: c.createdAt,
+        updatedAt: c.updatedAt
+      };
+    })
+  };
+}
+
+function benchB64(value){
+  const bytes = new TextEncoder().encode(value);
+  let out = '';
+  for (let i = 0; i < bytes.length; i += 8192) {
+    out += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+  }
+  return btoa(out);
+}
+
+function syncBenchComments(){
+  clearTimeout(commentSyncTimer);
+  if (location.protocol === 'file:') {
+    setBenchSync('Salvo neste navegador · use Copiar para o chat', false);
+    return;
+  }
+  commentSyncTimer = setTimeout(function(){
+    let body = '';
+    try { body = benchB64(JSON.stringify(buildCommentPayload())); } catch (e) { return; }
+    fetch('/__comments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: body,
+      keepalive: true
+    }).then(function(r){
+      if (!r.ok) throw new Error('sem servidor');
+      return r.json();
+    }).then(function(){
+      setBenchSync('Salvo para análise local · bench-comments.json', true);
+    }).catch(function(){
+      setBenchSync('Salvo neste navegador · use Copiar para o chat', false);
+    });
+  }, 260);
+}
+
+function probeBenchCommentsServer(){
+  if (location.protocol === 'file:') return;
+  fetch('/__comments', { cache: 'no-store' }).then(function(r){
+    if (!r.ok) throw new Error('sem servidor');
+    return r.json();
+  }).then(function(){
+    setBenchSync('Salvo para análise local · bench-comments.json', true);
+  }).catch(function(){
+    setBenchSync('Salvo neste navegador · use Copiar para o chat', false);
+  });
+}
+
+function paintCommentSelection(){
+  if (!commentSelect) return;
+  let el = null;
+  if (draftTarget) {
+    el = draftTarget.el && draftTarget.el.isConnected ? draftTarget.el : benchResolveTarget(draftTarget);
+  } else if (editingId) {
+    const c = benchComments.find(function(x){ return x.id === editingId; });
+    if (c) el = benchResolveTarget(c);
+  }
+  if (!el || !ready() || !benchTargetVisible(el)) { commentSelect.classList.remove('is-on'); return; }
+  const r = el.getBoundingClientRect();
+  const fr = frame.getBoundingClientRect();
+  const sr = benchStage.getBoundingClientRect();
+  if (r.width < 1 || r.height < 1 || r.right < 0 || r.left > fr.width || r.bottom < 0 || r.top > fr.height) { commentSelect.classList.remove('is-on'); return; }
+  commentSelect.style.left = (fr.left - sr.left + r.left) + 'px';
+  commentSelect.style.top = (fr.top - sr.top + r.top) + 'px';
+  commentSelect.style.width = r.width + 'px';
+  commentSelect.style.height = r.height + 'px';
+  commentSelect.classList.add('is-on');
+}
+
+function paintCommentPositions(){
+  if (!commentLayer) return;
+  if (!ready()) {
+    commentLayer.querySelectorAll('.comment-pin').forEach(function(pin){ pin.style.display = 'none'; });
+    if (commentSelect) commentSelect.classList.remove('is-on');
+    return;
+  }
+  const fr = frame.getBoundingClientRect();
+  const sr = benchStage.getBoundingClientRect();
+  const minX = fr.left - sr.left + 16;
+  const maxX = fr.left - sr.left + fr.width - 16;
+  const minY = fr.top - sr.top + 18;
+  const maxY = fr.top - sr.top + fr.height - 12;
+  commentLayer.querySelectorAll('.comment-pin').forEach(function(pin){
+    const c = benchComments.find(function(x){ return x.id === pin.dataset.id; });
+    if (!c) { pin.style.display = 'none'; return; }
+    const el = benchResolveTarget(c);
+    const r = el && benchTargetVisible(el) ? el.getBoundingClientRect() : null;
+    if (!r || r.width < 1 || r.height < 1 || r.right < 0 || r.left > fr.width || r.bottom < 0 || r.top > fr.height) {
+      pin.style.display = 'none';
+      return;
+    }
+    pin.style.display = '';
+    pin.style.left = Math.max(minX, Math.min(maxX, fr.left - sr.left + r.right)) + 'px';
+    pin.style.top = Math.max(minY, Math.min(maxY, fr.top - sr.top + r.top + 10)) + 'px';
+  });
+  paintCommentSelection();
+  if (draftTarget || editingId) positionCommentComposer();
+}
+
+function scheduleCommentPaint(){
+  if (commentPaintFrame) return;
+  commentPaintFrame = requestAnimationFrame(function(){
+    commentPaintFrame = 0;
+    paintCommentPositions();
+  });
+}
+
+function renderCommentMarkers(){
+  if (!commentLayer) return;
+  commentLayer.querySelectorAll('.comment-pin').forEach(function(pin){ pin.remove(); });
+  benchComments.forEach(function(c, i){
+    const pin = document.createElement('button');
+    pin.type = 'button';
+    pin.className = 'comment-pin';
+    pin.dataset.id = c.id;
+    pin.dataset.cat = c.category;
+    pin.textContent = String(i + 1);
+    const cat = COMMENT_CATS[c.category] || COMMENT_CATS.ajuste;
+    pin.title = cat.label + ' · ' + c.comment;
+    pin.setAttribute('aria-label', 'Abrir comentário ' + (i + 1) + ': ' + c.comment);
+    commentLayer.appendChild(pin);
+  });
+  updateCommentCounts();
+  paintCommentPositions();
+}
+
+function setComposerCategory(category){
+  commentCategory = COMMENT_CATS[category] ? category : 'ajuste';
+  ccCats.querySelectorAll('[data-cat]').forEach(function(b){ b.classList.toggle('on', b.dataset.cat === commentCategory); });
+}
+
+function renderComposerTarget(target){
+  ccTarget.textContent = '';
+  const title = document.createElement('b');
+  title.textContent = target.label || target.tag || 'Elemento';
+  const meta = document.createElement('span');
+  const bits = [target.tag || 'elemento', benchScreenLabel(target.screen)];
+  if (target.rect) bits.push(target.rect.w + '×' + target.rect.h + ' dp');
+  meta.textContent = bits.join(' · ');
+  ccTarget.appendChild(title);
+  ccTarget.appendChild(meta);
+}
+
+function positionCommentComposer(){
+  if (!commentComposer.classList.contains('is-open')) return;
+  if (window.innerWidth <= 900) {
+    commentComposer.style.left = '';
+    commentComposer.style.top = '';
+    return;
+  }
+  let el = null;
+  if (draftTarget) {
+    el = draftTarget.el && draftTarget.el.isConnected ? draftTarget.el : benchResolveTarget(draftTarget);
+  } else if (editingId) {
+    const c = benchComments.find(function(x){ return x.id === editingId; });
+    if (c) el = benchResolveTarget(c);
+  }
+  const sr = benchStage.getBoundingClientRect();
+  const cw = commentComposer.offsetWidth || 320;
+  const ch = commentComposer.offsetHeight || 250;
+  if (!el) {
+    commentComposer.style.left = Math.max(12, (sr.width - cw) / 2) + 'px';
+    commentComposer.style.top = Math.max(12, (sr.height - ch) / 2) + 'px';
+    return;
+  }
+  const r = el.getBoundingClientRect();
+  const fr = frame.getBoundingClientRect();
+  let left = fr.left - sr.left + r.right + 22;
+  if (left + cw > sr.width - 4) left = fr.left - sr.left + r.left - cw - 14;
+  left = Math.max(12, Math.min(left, sr.width - cw - 4));
+  let top = fr.top - sr.top + r.top - 8;
+  top = Math.max(12, Math.min(top, sr.height - ch - 12));
+  commentComposer.style.left = left + 'px';
+  commentComposer.style.top = top + 'px';
+}
+
+function showCommentComposer(){
+  commentComposer.classList.add('is-open');
+  ccTitle.textContent = editingId ? 'Editar comentário' : 'Novo comentário';
+  ccDelete.hidden = !editingId;
+  ccSave.textContent = editingId ? 'Salvar alterações' : 'Salvar balão';
+  setComposerCategory(commentCategory);
+  positionCommentComposer();
+  setTimeout(function(){ positionCommentComposer(); ccText.focus(); }, 30);
+}
+
+function closeCommentComposer(){
+  commentComposer.classList.remove('is-open');
+  editingId = null;
+  draftTarget = null;
+  ccText.value = '';
+  if (commentSelect) commentSelect.classList.remove('is-on');
+}
+
+function openCommentForTarget(el){
+  if (!el) return;
+  const target = benchTargetFor(el);
+  if (!target || !target.selector) { showBenchToast('Escolha um componente com área visível.'); return; }
+  const existing = benchComments.find(function(c){ return c.screen === target.screen && c.selector === target.selector; });
+  if (existing) {
+    openCommentById(existing.id);
+    showBenchToast('Este ponto já tem um balão; edite o comentário.');
+    return;
+  }
+  editingId = null;
+  draftTarget = {
+    el: el,
+    selector: target.selector,
+    tag: target.tag,
+    label: target.label,
+    text: target.text,
+    screen: target.screen,
+    rect: target.rect
+  };
+  commentCategory = 'ajuste';
+  ccText.value = '';
+  renderComposerTarget(draftTarget);
+  showCommentComposer();
+}
+
+function openCommentById(id){
+  const c = benchComments.find(function(x){ return x.id === id; });
+  if (!c) return;
+  editingId = c.id;
+  draftTarget = null;
+  commentCategory = c.category;
+  ccText.value = c.comment;
+  renderComposerTarget(c);
+  showCommentComposer();
+}
+
+function saveCommentComposer(){
+  const text = ccText.value.trim();
+  if (!text) {
+    showBenchToast('Escreva o ajuste antes de salvar.');
+    ccText.focus();
+    return;
+  }
+  const now = new Date().toISOString();
+  const wasEditing = !!editingId;
+  if (editingId) {
+    const c = benchComments.find(function(x){ return x.id === editingId; });
+    if (c) { c.comment = text; c.category = commentCategory; c.updatedAt = now; }
+  } else if (draftTarget) {
+    benchComments.push({
+      id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      selector: draftTarget.selector,
+      tag: draftTarget.tag,
+      label: draftTarget.label,
+      text: draftTarget.text,
+      screen: draftTarget.screen,
+      rect: draftTarget.rect,
+      category: commentCategory,
+      comment: text,
+      createdAt: now,
+      updatedAt: now
+    });
+  } else {
+    return;
+  }
+  saveBenchComments();
+  closeCommentComposer();
+  showBenchToast(wasEditing ? 'Comentário atualizado.' : 'Balão adicionado.');
+}
+
+function deleteCommentById(id){
+  const c = benchComments.find(function(x){ return x.id === id; });
+  if (!c) return;
+  if (!confirm('Excluir este comentário?')) return;
+  benchComments = benchComments.filter(function(x){ return x.id !== id; });
+  if (editingId === id) closeCommentComposer();
+  saveBenchComments();
+  showBenchToast('Comentário excluído.');
+}
+
+function saveBenchComments(){
+  try { localStorage.setItem(COMMENT_KEY, JSON.stringify(benchComments)); } catch (e) {}
+  renderCommentMarkers();
+  renderCommentList();
+  syncBenchComments();
+}
+
+function renderCommentList(){
+  if (!commentsListEl) return;
+  commentsListEl.textContent = '';
+  if (!benchComments.length) {
+    const empty = document.createElement('div');
+    empty.className = 'cd-empty';
+    const b = document.createElement('b');
+    b.textContent = 'Nenhum balão ainda';
+    empty.appendChild(b);
+    empty.appendChild(document.createTextNode('Ative “Comentar” e toque em um componente da prévia. O comentário fica ancorado no ponto escolhido.'));
+    commentsListEl.appendChild(empty);
+    updateCommentCounts();
+    return;
+  }
+  benchComments.forEach(function(c, i){
+    const card = document.createElement('article');
+    card.className = 'comment-card';
+    card.dataset.id = c.id;
+    const meta = document.createElement('div');
+    meta.className = 'cc-meta';
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.dataset.cat = c.category;
+    num.textContent = String(i + 1);
+    const tag = document.createElement('span');
+    tag.className = 'cc-tag';
+    tag.textContent = (COMMENT_CATS[c.category] || COMMENT_CATS.ajuste).label;
+    const screen = document.createElement('span');
+    screen.className = 'cc-screen';
+    screen.textContent = benchScreenLabel(c.screen);
+    meta.appendChild(num);
+    meta.appendChild(tag);
+    meta.appendChild(screen);
+    const title = document.createElement('div');
+    title.className = 'cc-target-label';
+    title.textContent = c.label || c.selector;
+    const text = document.createElement('div');
+    text.className = 'cc-text';
+    text.textContent = c.comment;
+    const actions = document.createElement('div');
+    actions.className = 'cc-card-actions';
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.dataset.commentAction = 'edit';
+    edit.textContent = 'Editar';
+    const go = document.createElement('button');
+    go.type = 'button';
+    go.dataset.commentAction = 'focus';
+    go.textContent = 'Ir para';
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.dataset.commentAction = 'delete';
+    del.textContent = 'Excluir';
+    actions.appendChild(edit);
+    actions.appendChild(go);
+    actions.appendChild(del);
+    card.appendChild(meta);
+    card.appendChild(title);
+    card.appendChild(text);
+    if (ready() && !benchResolveTarget(c)) {
+      const warn = document.createElement('span');
+      warn.className = 'cc-warn';
+      warn.textContent = 'alvo não encontrado na tela atual';
+      card.appendChild(warn);
+    }
+    card.appendChild(actions);
+    commentsListEl.appendChild(card);
+  });
+  updateCommentCounts();
+}
+
+function setCommentsDrawer(open){
+  if (!commentsDrawer) return;
+  commentsDrawer.classList.toggle('is-open', open);
+  commentsDrawer.setAttribute('aria-hidden', String(!open));
+  if (open) renderCommentList();
+}
+
+function focusComment(id){
+  const c = benchComments.find(function(x){ return x.id === id; });
+  if (!c) return;
+  setCommentsDrawer(false);
+  if (benchAppScreen() !== c.screen && SCREENS.some(function(s){ return s[0] === c.screen; })) {
+    call('showScreen', c.screen);
+  }
+  setTimeout(function(){
+    const el = benchResolveTarget(c);
+    if (!el) { showBenchToast('Não encontrei este elemento na tela atual.'); return; }
+    try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); }
+    setTimeout(function(){ openCommentById(id); scheduleCommentPaint(); }, 220);
+  }, 140);
+}
+
+function commentMarkdown(){
+  const lines = [];
+  lines.push('# Comentários da bancada');
+  lines.push('');
+  lines.push('- Tela: ' + benchScreenLabel(benchAppScreen()));
+  lines.push('- Aparelho: ' + deviceSize + '% · texto: ' + textRange.value + '% · tema: ' + benchAppTheme());
+  lines.push('- Gerado em: ' + new Date().toLocaleString('pt-BR'));
+  lines.push('');
+  if (!benchComments.length) lines.push('Nenhum comentário.');
+  benchComments.forEach(function(c, i){
+    lines.push('### ' + (i + 1) + '. ' + (COMMENT_CATS[c.category] || COMMENT_CATS.ajuste).label + ' — ' + benchScreenLabel(c.screen));
+    lines.push('- Alvo: `' + c.selector + '`');
+    lines.push('- Texto: ' + (c.label || '—'));
+    if (c.rect) lines.push('- Posição: ' + c.rect.x + ', ' + c.rect.y + ' dp · ' + c.rect.w + '×' + c.rect.h + ' dp');
+    lines.push('- Comentário: ' + c.comment);
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+function copyBenchComments(){
+  const text = commentMarkdown();
+  const done = function(ok){ showBenchToast(ok ? 'Comentários copiados. Cole no chat.' : 'Não foi possível copiar; use Baixar JSON.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ fallbackCopy(text, done); });
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done){
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  area.remove();
+  done(ok);
+}
+
+function downloadBenchComments(){
+  const blob = new Blob([JSON.stringify(buildCommentPayload(), null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'central-tecnico-comentarios.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  showBenchToast('JSON dos comentários baixado.');
+}
+
+function clearBenchComments(){
+  if (!benchComments.length) return;
+  if (!confirm('Apagar os ' + benchComments.length + ' comentários da bancada?')) return;
+  benchComments = [];
+  closeCommentComposer();
+  saveBenchComments();
+  showBenchToast('Comentários apagados.');
+}
+
+function setCommentCursor(on){
+  const d = D();
+  if (!d) return;
+  let style = d.getElementById('rev-comment-cursor');
+  if (on) {
+    if (!style) {
+      style = d.createElement('style');
+      style.id = 'rev-comment-cursor';
+      style.textContent = '#app, #app *{cursor:crosshair!important}';
+      d.head.appendChild(style);
+    }
+  } else if (style) {
+    style.remove();
+  }
+}
+
+function onAppCommentClick(e){
+  if (!commentMode) return;
+  let el = e.target;
+  if (!el || el.nodeType !== 1) return;
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+  if (e.altKey && el.parentElement) el = el.parentElement;
+  if (el.tagName === 'svg' || el.tagName === 'use' || el.tagName === 'path') {
+    el = el.closest('button,a,label,[role="button"]') || el.parentElement;
+  }
+  if (!el || el === D().body || el === D().documentElement || el.id === 'app' || el.classList.contains('screen') || el.classList.contains('device')) {
+    showBenchToast('Escolha um componente dentro da tela.');
+    return;
+  }
+  openCommentForTarget(el);
+}
+
+function bindCommentDoc(){
+  const d = D();
+  if (!d) return;
+  if (commentsBoundDoc === d) { setCommentCursor(commentMode); return; }
+  if (commentsBoundDoc) {
+    try {
+      commentsBoundDoc.removeEventListener('click', onAppCommentClick, true);
+      commentsBoundDoc.removeEventListener('scroll', scheduleCommentPaint, true);
+    } catch (e) {}
+  }
+  commentsBoundDoc = d;
+  d.addEventListener('click', onAppCommentClick, true);
+  d.addEventListener('scroll', scheduleCommentPaint, true);
+  setCommentCursor(commentMode);
+}
+
+function setCommentMode(on){
+  if (on && !ready()) { showBenchToast('Aguarde a prévia carregar para comentar.'); return; }
+  commentMode = !!on;
+  const label = commentMode ? 'Sair do modo' : '＋ Comentar';
+  [commentModeBtn, stageCommentMode].forEach(function(b){
+    if (!b) return;
+    b.textContent = label;
+    b.setAttribute('aria-pressed', String(commentMode));
+    b.classList.toggle('on', commentMode);
+  });
+  document.body.classList.toggle('commenting', commentMode);
+  setCommentCursor(commentMode);
+  if (commentMode) {
+    pauseTour();
+    if (commentNote) commentNote.textContent = 'Modo comentário ativo: toque no componente que quer marcar. Alt + clique pega o bloco pai.';
+    showBenchToast('Clique no componente que deseja comentar.');
+  } else {
+    if (commentNote) commentNote.textContent = benchDefaultNote;
+    closeCommentComposer();
+  }
+}
+
+commentLayer.addEventListener('click', function(e){
+  const pin = e.target.closest('.comment-pin');
+  if (pin) openCommentById(pin.dataset.id);
+});
+
+ccCats.addEventListener('click', function(e){
+  const b = e.target.closest('[data-cat]');
+  if (b) setComposerCategory(b.dataset.cat);
+});
+
+document.getElementById('ccClose').addEventListener('click', closeCommentComposer);
+document.getElementById('ccCancel').addEventListener('click', closeCommentComposer);
+ccSave.addEventListener('click', saveCommentComposer);
+ccDelete.addEventListener('click', function(){ if (editingId) deleteCommentById(editingId); });
+
+commentModeBtn.addEventListener('click', function(){ setCommentMode(!commentMode); });
+stageCommentMode.addEventListener('click', function(){ setCommentMode(!commentMode); });
+document.getElementById('commentsListBtn').addEventListener('click', function(){ setCommentsDrawer(true); });
+stageCommentsList.addEventListener('click', function(){ setCommentsDrawer(true); });
+document.getElementById('commentsClose').addEventListener('click', function(){ setCommentsDrawer(false); });
+document.getElementById('commentsCopy').addEventListener('click', copyBenchComments);
+document.getElementById('commentsDownload').addEventListener('click', downloadBenchComments);
+document.getElementById('commentsClear').addEventListener('click', clearBenchComments);
+
+commentsListEl.addEventListener('click', function(e){
+  const card = e.target.closest('.comment-card');
+  if (!card) return;
+  const action = e.target.closest('[data-comment-action]');
+  const id = card.dataset.id;
+  if (!action) { focusComment(id); return; }
+  if (action.dataset.commentAction === 'delete') deleteCommentById(id);
+  else if (action.dataset.commentAction === 'focus') focusComment(id);
+  else focusComment(id);
+});
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    if (commentComposer.classList.contains('is-open')) { closeCommentComposer(); return; }
+    if (commentsDrawer.classList.contains('is-open')) { setCommentsDrawer(false); return; }
+    if (commentMode) setCommentMode(false);
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && commentComposer.classList.contains('is-open')) {
+    e.preventDefault();
+    saveCommentComposer();
+  }
+});
+
+window.addEventListener('resize', scheduleCommentPaint);
+benchComments = loadBenchComments();
+renderCommentMarkers();
+renderCommentList();
+setBenchSync('Salvo neste navegador · use Copiar para o chat', false);
+probeBenchCommentsServer();
+setInterval(function(){ if (benchComments.length || draftTarget || editingId) scheduleCommentPaint(); }, 500);
+
+function initBenchCommentsInFrame(){
+  bindCommentDoc();
+  renderCommentList();
+  scheduleCommentPaint();
+}
 
 (function liveReload() {
   const frame = document.getElementById('frame');
