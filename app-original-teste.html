@@ -5,65 +5,90 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>APP FTTH TÉCNICO · bancada de testes</title>
 <style>
-:root{--bg:#070A0F;--panel:#0B1017;--panel2:#0E141D;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--txt:#DDE5EE;--mut:#7C8A9B;--mut2:#5A6878;--acc:#F97316;--accSoft:rgba(249,115,22,.14);--ok:#22C55E;--warn:#F59E0B;--bad:#EF4444;--info:#22D3EE;--mono:"Cascadia Mono",Consolas,monospace;--sans:Roboto,"Segoe UI",system-ui,sans-serif}
+:root{--bg:#05080D;--panel:#070B12;--panel2:#0B1017;--line:rgba(166,196,226,.12);--line2:rgba(166,196,226,.16);--txt:#E9EFF7;--mut:#91A4B8;--mut2:#7C90A6;--acc:#FF5B35;--accSoft:rgba(255,91,53,.14);--ok:#22C55E;--warn:#F59E0B;--bad:#EF4444;--info:#22D3EE;--mono:"Cascadia Mono",Consolas,monospace;--sans:"Segoe UI Variable Display","Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:var(--sans);overflow:hidden}
-body.panel-open .stage{margin-right:420px}
-.bench{display:grid;grid-template-columns:252px 1fr;height:100%}
+body.panel-open:not(.compare) .stage{margin-right:420px}
+.bench{display:grid;grid-template-columns:320px minmax(0,1fr);height:100%}
 
 /* sidebar */
-.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 14px;border-bottom:1px solid var(--line)}
-.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#F97316,#FB923C);color:#0b0f14;font:800 13px var(--sans)}
-.brand b{display:block;font-size:11px;letter-spacing:.14em}
-.brand span{display:block;font-size:9.5px;color:var(--mut2);margin-top:2px}
-.brand .dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px rgba(245,158,11,.6)}
-.scroll{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#223041 transparent;padding-bottom:14px}
-.sec{padding:14px 16px 4px;border-top:1px solid var(--line)}
-.sec:first-child{border-top:0}
-.sec-h{display:flex;align-items:center;gap:6px;font:700 9px var(--sans);letter-spacing:.14em;color:var(--mut2);margin-bottom:9px;text-transform:uppercase}
-.sec-h .hint{margin-left:auto;font-weight:600;letter-spacing:.06em;color:#3f4b59}
-.step{display:flex;align-items:center;gap:9px;width:100%;padding:6px 7px;margin:0 -7px;border:0;background:none;border-radius:7px;color:var(--mut);font:500 11.5px var(--sans);cursor:pointer;text-align:left}
-.step:hover{background:rgba(255,255,255,.04);color:var(--txt)}
-.step.on{background:var(--accSoft);color:#FFD0B0}
-.step .n{width:18px;font:600 9px var(--mono);color:var(--mut2)}
-.step.on .n{color:var(--acc)}
-.step .st{margin-left:auto;width:6px;height:6px;border-radius:50%;background:#2a3644}
-.step.on .st{background:var(--acc);box-shadow:0 0 8px rgba(249,115,22,.7)}
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;padding:18px 0 16px}
+.brand .logo{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#FF5B35,#B62E12);box-shadow:0 8px 18px rgba(255,91,53,.25);color:#fff}
+.brand .logo svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round}
+.brand b{display:block;font-size:11px;letter-spacing:.16em}
+.brand span{display:block;font-size:8.5px;color:#5F748A;letter-spacing:.08em;margin-top:3px}
+.brand .dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:#FF5B35;box-shadow:0 0 10px rgba(255,91,53,.6)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#223041 transparent;padding:0 0 26px;margin:0}
+.sec{padding:9px 0 3px;border-top:1px solid var(--line);margin-top:5px}
+.sec:first-child{border-top:0;margin-top:0;padding-top:0}
+.sec-h{display:flex;align-items:center;gap:6px;font:700 9px var(--mono);letter-spacing:.16em;color:#7C90A6;margin-bottom:9px;text-transform:uppercase}
+.sec-h .hint{margin-left:auto;font:600 8px var(--mono);letter-spacing:.08em;color:#FF8A61}
+.roteiro-nav{display:grid;grid-template-columns:32px 1fr 32px;gap:6px;margin:0 0 10px}
+.rn-btn{height:32px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#CFDBE8;font-size:13px;cursor:pointer}
+.rn-btn:hover{border-color:rgba(255,91,53,.38);color:#fff}
+.rn-go{height:32px;border-radius:8px;background:var(--acc);border:0;color:#fff;font:650 11px var(--sans);cursor:pointer}
+.rn-go:hover{background:#FF6E4C}
+.steps{display:flex;flex-direction:column;gap:2px}
+.step{display:flex;align-items:center;gap:8px;width:100%;padding:5px 9px;border:0;border-left:2px solid transparent;background:none;border-radius:0 6px 6px 0;color:#6E8298;font:500 10.5px var(--sans);cursor:pointer;text-align:left}
+.step:hover{color:#C7D4E2;background:rgba(255,255,255,.03)}
+.step.on{color:#F2F6FB;border-left-color:var(--acc);background:rgba(255,91,53,.08)}
+.step .n{width:16px;font:600 8px var(--mono);letter-spacing:.06em;color:#5F748A}
+.step.on .n{color:#FF8A61}
+.step em{margin-left:auto;font:600 8px var(--mono);letter-spacing:.08em;font-style:normal;color:#5F748A;text-transform:uppercase}
+.step.on em{color:#FF8A61}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{padding:5px 9px;border-radius:6px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mut);font:600 10px var(--sans);cursor:pointer}
+.chip{height:27px;padding:0 9px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#9FB2C6;font:600 10.5px var(--sans);cursor:pointer}
 .chip:hover{color:var(--txt);border-color:#33414f}
-.chip.on{background:var(--accSoft);border-color:rgba(249,115,22,.55);color:#FFC79E}
-.seg{display:flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden}
-.seg button{flex:1;height:27px;border:0;background:none;color:var(--mut);font:600 10.5px var(--sans);cursor:pointer}
-.seg button.on{background:var(--accSoft);color:#FFC79E}
+.chip.on{background:rgba(255,91,53,.14);border-color:rgba(255,91,53,.42);color:#FF8A61}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{height:26px;border-radius:6px;border:0;background:none;color:#9FB2C6;font:600 10.5px var(--sans);cursor:pointer}
+.seg button.on{background:#1B2A3B;color:#F2F6FB;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.cc-row{display:grid;grid-template-columns:1fr auto;gap:6px}
+.cc-btn{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#C2CFDC;font:700 10.5px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.cc-btn:hover{border-color:#3a4756;color:#fff}
+.cc-btn.primary{background:var(--acc);border-color:transparent;color:#fff}
+.cc-btn.primary:hover{background:#FF6E4C;color:#fff}
+.cc-count{min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:rgba(249,115,22,.22);color:#FFC79E;font:700 9px var(--mono);display:inline-flex;align-items:center;justify-content:center}
+.cc-status{margin:8px 0 0;font:500 9px/1.6 var(--mono);letter-spacing:.06em;color:#5F748A}
+.cc-status.ok{color:#6EE7A0}
 .size-presets{display:flex;gap:4px;margin-top:8px}
-.size-presets button{flex:1;height:24px;border-radius:6px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mut);font:600 9.5px var(--sans);cursor:pointer}
+.size-presets button{flex:1;height:24px;border-radius:6px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#9FB2C6;font:600 9.5px var(--mono);cursor:pointer}
 .size-presets button:hover{color:var(--txt);border-color:#33414f}
-.size-presets button.on{background:var(--accSoft);border-color:rgba(249,115,22,.55);color:#FFC79E}
-.note{font:500 9.5px var(--sans);color:var(--mut2);line-height:1.5;margin:0 0 8px}
+.size-presets button.on{border-color:rgba(255,91,53,.42);background:rgba(255,91,53,.14);color:#FF8A61}
+.note{margin:0 0 8px;font-size:11px;line-height:1.45;color:#91A4B8}
 .field{margin-top:9px}
-.field label{display:flex;justify-content:space-between;font:600 10px var(--sans);color:var(--mut);margin-bottom:6px}
-.field input[type=range]{width:100%;accent-color:var(--acc);height:16px}
+.field label{display:flex;justify-content:space-between;font:500 10.5px var(--sans);color:#91A4B8;margin-bottom:6px}
+.field input[type=range]{width:100%;margin:0;display:block;accent-color:var(--acc);height:16px}
 .check{display:flex;align-items:center;gap:8px;font:500 11px var(--sans);color:var(--mut);padding:4px 0;cursor:pointer}
 .check input{accent-color:var(--acc);width:13px;height:13px}
 .prog{margin-top:10px;height:5px;border-radius:4px;background:#1a2330;overflow:hidden}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,#F97316,#FBBF24);width:0%;transition:width .3s}
 .prog-txt{display:flex;justify-content:space-between;font:600 9.5px var(--mono);color:var(--mut2);margin-top:6px}
-.side-foot{padding:10px 16px;border-top:1px solid var(--line);font:500 9px var(--mono);color:var(--mut2);line-height:1.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-foot{padding:10px 0;border-top:1px solid var(--line);font:500 9px var(--mono);color:var(--mut2);line-height:1.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* stage */
-.stage{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;background:radial-gradient(720px 520px at 50% 0%,rgba(249,115,22,.06),transparent 65%),#070A0F}
-.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
-.device{position:relative;width:420px;height:880px;flex:0 0 auto;padding:8px;border-radius:38px;background:#080b0f;border:1px solid #2b323b;box-shadow:0 0 0 5px #0b0e12,0 30px 80px rgba(0,0,0,.72);transform-origin:center center;z-index:2}
-.device iframe{width:100%;height:100%;border:0;border-radius:30px;background:#000;display:block}
-.grid-ov,.safe-ov{position:absolute;inset:0;pointer-events:none;border-radius:30px;display:none;z-index:5}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;background:#05080D}
+.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,rgba(255,91,53,.10),transparent 55%),radial-gradient(ellipse at 30% 80%,rgba(77,163,255,.07),transparent 60%);pointer-events:none}
+.stage-inner{display:flex;align-items:center;justify-content:center;gap:28px}
+.device-wrap{position:relative;flex:0 0 auto}
+.compare-only{display:none}
+body.compare .compare-only{display:block}
+.device-label{display:none;position:absolute;left:50%;top:-26px;transform:translateX(-50%);white-space:nowrap;font:700 9px var(--sans);letter-spacing:.12em;color:#8FA0B2;background:rgba(11,16,23,.9);border:1px solid var(--line2);border-radius:5px;padding:4px 8px}
+body.compare .device-label{display:block}
+.device-label b{color:#FFC79E;font-weight:700}
+.device{position:relative;width:480px;height:1040px;flex:0 0 auto;padding:8px;border-radius:30px;background:linear-gradient(145deg,#2A2F36,#0B0E12 26%,#05070A 62%,#1E242B);border:1px solid rgba(190,214,238,.16);box-shadow:0 44px 90px rgba(0,0,0,.68),0 0 0 1px rgba(0,0,0,.5) inset,0 0 80px rgba(255,91,53,.07);transform-origin:center center;z-index:2}
+.device:before,.device:after{content:"";position:absolute;right:-3px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(#2A323D,#11161D)}
+.device:before{top:116px;height:52px}
+.device:after{top:180px;height:38px}
+.device iframe{width:100%;height:100%;border:0;border-radius:24px;background:#000;display:block}
+.grid-ov,.safe-ov{position:absolute;inset:8px;pointer-events:none;border-radius:24px;display:none;z-index:5}
 .grid-ov{background-image:linear-gradient(rgba(34,211,238,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.16) 1px,transparent 1px);background-size:8px 8px}
-.safe-ov{border:1px dashed rgba(249,115,22,.7);inset:12px;border-radius:20px}
+.safe-ov{border:1px dashed rgba(255,91,53,.7);inset:20px;border-radius:18px}
 .stage-hint{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);padding:7px 12px;border-radius:8px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.45);color:#FFD0B0;font:600 10.5px var(--sans);display:none;z-index:6;pointer-events:none;white-space:nowrap}
 .stage-hint.on{display:block}
-.stage-hud{position:absolute;left:18px;bottom:14px;font:500 9.5px var(--mono);color:var(--mut2);letter-spacing:.04em;pointer-events:none}
-.stage-hud b{color:var(--mut)}
+.stage-hud{position:absolute;left:14px;bottom:12px;z-index:5;font:600 8px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6E8298;background:rgba(5,8,13,.72);border:1px solid rgba(166,196,226,.14);border-radius:999px;padding:6px 10px;pointer-events:none}
+.stage-hud b{color:#C7D4E2;font-weight:600}
 .stage-top{position:absolute;left:18px;top:14px;display:flex;align-items:center;gap:8px;pointer-events:none}
 .tag-bench{font:700 9px var(--sans);letter-spacing:.12em;color:#FFC79E;background:rgba(249,115,22,.11);border:1px solid rgba(249,115,22,.3);padding:4px 8px;border-radius:5px}
 .tag-bench.sub{color:var(--mut);background:rgba(255,255,255,.03);border-color:var(--line2)}
@@ -139,19 +164,41 @@ body.panel-open .stage{margin-right:420px}
 <div class="bench">
   <aside class="side" id="side">
     <div class="brand">
-      <div class="logo">CT</div>
-      <div><b>CENTRAL TÉCNICO</b><span>bancada de revisão · APP 1.0.16</span></div>
+      <div class="logo"><svg viewBox="0 0 24 24"><path d="M3 13c4 0 5-7 9-7s3 6 9 6"/><path d="M3 18c4 0 5-6 9-6s3 5 9 5"/></svg></div>
+      <div><b>CENTRAL TÉCNICO</b><span>revisão da interface · Galaxy S25+ · 480 × 1040 dp</span></div>
       <div class="dot"></div>
     </div>
     <div class="scroll">
       <div class="sec">
         <div class="sec-h">Roteiro <span class="hint" id="stepHint">1/8</span></div>
-        <div id="steps"></div>
-        <button class="step" id="loginDemo" style="margin-top:6px"><span class="n">→</span>Entrar no app (demo)<span class="st"></span></button>
+        <p class="note">Inicie o roteiro para percorrer o app do boot ao perfil, com uma pausa em cada tela.</p>
+        <div class="roteiro-nav">
+          <button class="rn-btn" id="stepPrev" title="Passo anterior">←</button>
+          <button class="rn-go" id="stepGo">Continuar</button>
+          <button class="rn-btn" id="stepNext" title="Próximo passo">→</button>
+        </div>
+        <div class="steps" id="steps"></div>
+        <button class="step" id="loginDemo" style="margin-top:6px;color:#FF8A61"><span class="n">→</span>Entrar no app (demo)<em>atalho</em></button>
       </div>
       <div class="sec">
         <div class="sec-h">Telas</div>
         <div class="chips" id="chips"></div>
+      </div>
+      <div class="sec">
+        <div class="sec-h">Comparar</div>
+        <div class="seg" id="compareSeg">
+          <button data-cmp="off" class="on">App atual</button>
+          <button data-cmp="on">Antes × depois</button>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h">Comentários <span class="hint" id="balloonHint">0 balões</span></div>
+        <p class="note">Ative e toque em qualquer componente da tela para marcar o que quer ajustar. A prévia recarrega sozinha quando o app muda; os balões ficam salvos.</p>
+        <div class="cc-row">
+          <button class="cc-btn primary" id="ccNew">＋ Comentar</button>
+          <button class="cc-btn" id="ccBalloons">Ver balões <span class="cc-count" id="balloonCount">0</span></button>
+        </div>
+        <p class="cc-status" id="ccStatus">Salvo neste navegador · use Copiar para o chat</p>
       </div>
       <div class="sec">
         <div class="sec-h">Aparelho <span class="hint" id="sizeVal">100%</span></div>
@@ -169,9 +216,9 @@ body.panel-open .stage{margin-right:420px}
       <div class="sec">
         <div class="sec-h">Aparência</div>
         <div class="seg" id="themeSeg">
-          <button data-th="escuro" class="on">Escuro</button>
           <button data-th="claro">Claro</button>
-          <button data-th="oled">OLED</button>
+          <button data-th="escuro" class="on">Escuro</button>
+          <button data-th="auto">Auto</button>
         </div>
         <div class="field">
           <label>Texto <span id="tsVal">100%</span></label>
@@ -181,43 +228,59 @@ body.panel-open .stage{margin-right:420px}
       <div class="sec">
         <div class="sec-h">Inspeção</div>
         <label class="check"><input type="checkbox" id="ovGrid">Grade de 8dp</label>
-        <label class="check"><input type="checkbox" id="ovSafe">Área segura</label>
-        <label class="check"><input type="checkbox" id="ovHit">Alvos de toque</label>
+        <label class="check"><input type="checkbox" id="ovSafe">Área segura de 24dp</label>
+        <label class="check"><input type="checkbox" id="ovHit">Alvos menores que 48dp</label>
       </div>
       <div class="sec">
-        <div class="sec-h">Progresso</div>
-        <div class="prog"><i id="progBar"></i></div>
-        <div class="prog-txt"><span id="progTxt">0 de 0 aprovadas</span><span id="progPct">0%</span></div>
+        <div class="sec-h">Sessão</div>
+        <div class="cc-row">
+          <button class="cc-btn" id="resetBoot">Reiniciar boot</button>
+          <button class="cc-btn" id="reloadApp">Recarregar app</button>
+        </div>
       </div>
     </div>
     <div class="side-foot" id="sideFoot">login · 420×880 · escala 100%</div>
   </aside>
 
   <main class="stage" id="stage">
-    <div class="stage-top"><span class="tag-bench">VERSÃO DE TESTES</span><span class="tag-bench sub" id="stageScreen">login</span></div>
-    <div class="device" id="device">
-      <iframe id="frame" src="app-original.html?embed=1" title="APP FTTH TÉCNICO"></iframe>
-      <div class="grid-ov" id="gridOv"></div>
-      <div class="safe-ov" id="safeOv"></div>
+        <div class="stage-inner" id="stageInner">
+      <div class="device-wrap" id="wrapA">
+        <span class="device-label">ANTES · <b>APP 1.0.16</b></span>
+        <div class="device" id="device">
+          <iframe id="frame" src="app-original.html?embed=1" title="APP FTTH TÉCNICO"></iframe>
+          <div class="grid-ov" id="gridOv"></div>
+          <div class="safe-ov" id="safeOv"></div>
+        </div>
+      </div>
+      <div class="device-wrap compare-only" id="wrapB">
+        <span class="device-label">DEPOIS · <b>CENTRAL TÉCNICO</b></span>
+        <div class="device" id="deviceB">
+          <iframe id="frameB" title="Protótipo novo" src="about:blank"></iframe>
+        </div>
+      </div>
     </div>
     <div class="stage-hint" id="stageHint"></div>
-    <div class="stage-hud" id="hud">GALAXY · 420 × 880 · <b>100%</b></div>
+    <div class="stage-hud" id="hud">GALAXY · 420 × 880 · 19,5:9 · <b>escala 100%</b></div>
   </main>
 </div>
 
 <div class="tools" id="tools">
   <button class="tool on" data-tool="select" title="Selecionar / navegar"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg><span class="tip">Selecionar</span></button>
-  <button class="tool" data-tool="elemento" title="Marcar elemento"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="tip">Marcar ponto</span></button>
+  <button class="tool" data-tool="elemento" title="Comentar / marcar componente"><svg viewBox="0 0 24 24"><path d="M21 11.8a7.6 7.6 0 0 1-7.6 7.6H8l-4.5 3v-5.6A7.6 7.6 0 0 1 11 4.6h2.4A7.6 7.6 0 0 1 21 11.8z"/><path d="M9.5 12h.01M13 12h.01M16.5 12h.01"/></svg><span class="tip">Comentar</span></button>
   <button class="tool" data-tool="area" title="Marcar área"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" stroke-dasharray="3 3"/></svg><span class="tip">Área</span></button>
   <button class="tool" data-tool="circulo" title="Circular"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6.5" stroke-dasharray="3 3"/></svg><span class="tip">Circular</span></button>
   <button class="tool" data-tool="caneta" title="Desenhar à mão"><svg viewBox="0 0 24 24"><path d="M4 20c3-1 4-4 6-7s5-6 8-4-1 6-3 7-5 2-5 0 2-3 3-2"/></svg><span class="tip">Caneta</span></button>
   <div class="sep"></div>
-  <button class="tool" data-tool="tarefas" title="Tarefas"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="badge" id="taskBadge">0</span><span class="tip">Tarefas</span></button>
+  <button class="tool" data-tool="tarefas" title="Tarefas"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="badge" id="taskBadge">0</span><span class="tip">Balões</span></button>
   <button class="tool" data-tool="limpar" title="Limpar marcações"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg><span class="tip">Limpar tudo</span></button>
 </div>
 
 <aside class="tasks" id="tasksPanel">
-  <header><b>Tarefas</b><span class="sub" id="taskCount">0</span><button class="close" id="tasksClose">×</button></header>
+  <header><b>Balões</b><span class="sub" id="taskCount">0</span><button class="close" id="tasksClose">×</button></header>
+  <div class="cc-row" style="padding:0 12px 9px">
+    <button class="cc-btn primary" data-cc="new">＋ Comentar</button>
+    <button class="cc-btn" data-cc="list">Balões <span class="cc-count" data-balloons>0</span></button>
+  </div>
   <div class="filters" id="filters">
     <button data-f="todas" class="on">Todas</button>
     <button data-f="aberto">Abertas</button>
@@ -320,12 +383,51 @@ function boot(){
 frame.addEventListener('load', () => setTimeout(inject, 60));
 setTimeout(inject, 800);
 
+const DW = 480, DH = 1040, DGAP = 28;
+let compare = false;
+const frameB = document.getElementById('frameB');
+const deviceB = document.getElementById('deviceB');
+const wrapA = document.getElementById('wrapA');
+const wrapB = document.getElementById('wrapB');
+const MAP_B = { login:'login', home:'home', orders:'orders', os:'detail', speed:'speed', mapa:'map', report:'report', profile:'profile' };
+
 function fit(){
-  const s = Math.min((stage.clientWidth - 96) / 420, (stage.clientHeight - 110) / 880, 1.45) * (deviceSize / 100);
-  const k = Math.max(0.45, s);
-  device.style.transform = 'scale(' + k + ')';
-  hud.innerHTML = 'GALAXY · 420 × 880 · <b>' + Math.round(k * 100) + '%</b>';
-  document.getElementById('sideFoot').textContent = (currentScreen() || 'login') + ' · 420×880 · escala ' + Math.round(k * 100) + '%';
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const base = compare
+    ? Math.min((sw - 110) / (DW * 2 + DGAP), (sh - 140) / DH, 1)
+    : Math.min((sw - 96) / DW, (sh - 140) / DH, 1);
+  const k = Math.max(0.32, base * (deviceSize / 100));
+  const w = DW * k, h = DH * k;
+  [device, deviceB].forEach(d => { d.style.transformOrigin = 'top left'; d.style.transform = 'scale(' + k + ')'; });
+  [wrapA, wrapB].forEach(wr => { wr.style.width = w + 'px'; wr.style.height = h + 'px'; });
+  hud.innerHTML = compare
+    ? 'ANTES 1.0.16 × DEPOIS BETA · <b>escala ' + Math.round(k * 100) + '%</b>'
+    : 'GALAXY S25+ · 480 × 1040 DP · 19,5:9 · <b>escala ' + Math.round(k * 100) + '%</b>';
+}
+
+function setCompare(on, persist){
+  compare = !!on;
+  document.body.classList.toggle('compare', compare);
+  document.querySelectorAll('#compareSeg [data-cmp]').forEach(x => x.classList.toggle('on', (x.dataset.cmp === 'on') === compare));
+  if (compare && !/index\.html/.test(frameB.getAttribute('src') || '')){
+    frameB.src = 'index.html?embed=1';
+    frameB.onload = () => {
+      setTimeout(() => {
+        try { const w = frameB.contentWindow; if (w && w.showScreen) w.showScreen('login'); } catch(e){}
+      }, 900);
+    };
+  }
+  if (persist !== false) localStorage.setItem('bench.compare', compare ? '1' : '0');
+  fit();
+  setTimeout(fit, 500);
+  setTimeout(fit, 1600);
+}
+
+function syncCompare(kind){
+  if (!compare) return;
+  const name = MAP_B[kind];
+  if (!name) return;
+  try { const w = frameB.contentWindow; if (w && typeof w.showScreen === 'function') w.showScreen(name); } catch(e){}
 }
 function currentScreen(){ try { return W.__anotar.tela(); } catch(e){ return null; } }
 
@@ -343,30 +445,43 @@ function nav(kind){
     else if (kind === 'stock'){ W.__demo.go('stock'); }
     else if (kind === 'report'){ W.__demo.go('report'); }
     else if (kind === 'profile'){ W.__demo.go('profile'); }
-    setTimeout(() => { syncScreen(); renderTasks(); }, 220);
+    setTimeout(() => { syncScreen(); renderTasks(); syncCompare(kind); }, 220);
   } catch(e){}
+}
+function themeName(){
+  const on = document.querySelector('#themeSeg button.on');
+  return on ? on.dataset.th : 'escuro';
+}
+function updateFoot(){
+  const sc = currentScreen() || 'login';
+  const ts = document.getElementById('tsVal').textContent;
+  document.getElementById('sideFoot').textContent = 'tela: ' + sc + ' · tema: ' + themeName() + ' · texto: ' + ts;
 }
 function syncScreen(){
   const sc = currentScreen() || '—';
-  document.getElementById('stageScreen').textContent = sc;
   const idx = STEPS.findIndex(s => s[1] === (sc === 'home' ? 'home' : sc));
   if (idx >= 0) setStep(idx);
   const chips = document.querySelectorAll('#chips .chip');
   chips.forEach(c => c.classList.toggle('on', c.dataset.chip === sc));
+  updateFoot();
   fit();
 }
 function setStep(i){
   currentStep = i;
   document.querySelectorAll('#steps .step').forEach((b, n) => b.classList.toggle('on', n === i));
   document.getElementById('stepHint').textContent = (i + 1) + '/' + STEPS.length;
-  document.getElementById('sideFoot').textContent = STEPS[i][0].toLowerCase() + ' · 420×880 · escala ' + (document.getElementById('hud').innerText.split('·').pop().trim());
+  document.querySelectorAll('#steps .step').forEach((b2, n) => {
+    const em = b2.querySelector('em'); if (!em) return;
+    em.textContent = n === i ? 'aqui' : (n === STEPS.length - 1 ? 'fim' : 'próximo');
+  });
+  updateFoot();
 }
 
 function renderSteps(){
   const wrap = document.getElementById('steps');
   STEPS.forEach((s, i) => {
     const b = el('button', 'step' + (i === 1 ? ' on' : ''));
-    b.innerHTML = '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' + s[0] + '<span class="st"></span>';
+    b.innerHTML = '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' + s[0] + '<em>' + (i === STEPS.length - 1 ? 'fim' : (i === 1 ? 'aqui' : 'próximo')) + '</em>';
     b.addEventListener('click', () => { setStep(i); nav(s[1]); });
     wrap.appendChild(b);
   });
@@ -382,22 +497,25 @@ function renderChips(){
 
 /* ferramentas */
 let tool = 'select';
+function setTool(t){
+  tool = (t === tool && t !== 'select') ? 'select' : t;
+  document.querySelectorAll('.tool[data-tool]').forEach(x => x.classList.toggle('on', x.dataset.tool === tool));
+  if (ready) W.__anotar.ferramenta(tool === 'select' ? 'select' : tool);
+  const hint = document.getElementById('stageHint');
+  const HINTS = { elemento:'Toque no componente para comentar', area:'Arraste para demarcar a área', circulo:'Arraste para circular', caneta:'Desenhe com o dedo ou o mouse' };
+  hint.textContent = HINTS[tool] || '';
+  hint.classList.toggle('on', !!HINTS[tool]);
+}
 document.getElementById('tools').addEventListener('click', (e) => {
   const b = e.target.closest('[data-tool]'); if (!b) return;
   const t = b.dataset.tool;
   if (t === 'tarefas'){ if (tasksPanel.classList.contains('open')) closePanel(); else openPanel(); return; }
   if (t === 'limpar'){
     if (!ready) return;
-    if (W.__anotar.notas().length && confirm('Remover todas as tarefas desta página?')){ W.__anotar.limpar(); renderTasks(); }
+    if (W.__anotar.notas().length && confirm('Remover todas as marcações desta página?')){ W.__anotar.limpar(); renderTasks(); }
     return;
   }
-  tool = t === tool && t !== 'select' ? 'select' : t;
-  document.querySelectorAll('.tool[data-tool]').forEach(x => x.classList.toggle('on', x.dataset.tool === tool));
-  if (ready) W.__anotar.ferramenta(tool === 'select' ? 'select' : tool);
-  const hint = document.getElementById('stageHint');
-  const HINTS = { elemento:'Toque no componente para marcar', area:'Arraste para demarcar a área', circulo:'Arraste para circular', caneta:'Desenhe com o dedo ou o mouse' };
-  hint.textContent = HINTS[tool] || '';
-  hint.classList.toggle('on', !!HINTS[tool]);
+  setTool(t);
 });
 
 /* lista de tarefas */
@@ -408,9 +526,15 @@ function renderTasks(){
   const ap = all.filter(n => n.status === 'aprovado').length;
   taskBadge.textContent = total; taskBadge.classList.toggle('vis', total > 0);
   taskCount.textContent = total + ' · ' + ap + ' aprovada(s)';
-  document.getElementById('progBar').style.width = total ? Math.round(ap / total * 100) + '%' : '0%';
-  document.getElementById('progTxt').textContent = ap + ' de ' + total + ' aprovadas';
-  document.getElementById('progPct').textContent = total ? Math.round(ap / total * 100) + '%' : '0%';
+  document.getElementById('balloonCount').textContent = total;
+  document.querySelectorAll('[data-balloons]').forEach(x => x.textContent = total);
+  document.getElementById('balloonHint').textContent = total + (total === 1 ? ' balão' : ' balões');
+  document.getElementById('ccStatus').classList.remove('ok');
+  document.getElementById('ccStatus').textContent = total ? total + ' marcação(ões) salvas neste navegador' : 'salvo neste navegador';
+  const pb = document.getElementById('progBar'), pt = document.getElementById('progTxt'), pp = document.getElementById('progPct');
+  if (pb) pb.style.width = total ? Math.round(ap / total * 100) + '%' : '0%';
+  if (pt) pt.textContent = ap + ' de ' + total + ' aprovadas';
+  if (pp) pp.textContent = total ? Math.round(ap / total * 100) + '%' : '0%';
   if (all.length > lastCount){ openPanel(); }
   lastCount = all.length;
   scheduleSync();
@@ -418,7 +542,7 @@ function renderTasks(){
   taskList.innerHTML = '';
   if (!list.length){
     const e = el('div', 'empty');
-    e.innerHTML = 'Nenhuma tarefa aqui.<br><b>Use a barra à direita</b> para marcar um ponto, uma área, circular ou desenhar.';
+    e.innerHTML = 'Nenhum balão aqui.<br><b>Use ＋ Comentar</b> ou a barra à direita para marcar um ponto, uma área, circular ou desenhar.';
     taskList.appendChild(e);
     return;
   }
@@ -448,6 +572,24 @@ filters.addEventListener('click', (e) => {
 function openPanel(){ tasksPanel.classList.add('open'); document.body.classList.add('panel-open'); setTimeout(fit, 220); }
 function closePanel(){ tasksPanel.classList.remove('open'); document.body.classList.remove('panel-open'); setTimeout(fit, 220); }
 document.getElementById('tasksClose').addEventListener('click', closePanel);
+document.getElementById('ccNew').addEventListener('click', () => {
+  if (!ready){ document.getElementById('ccStatus').textContent = 'aguarde o app carregar'; return; }
+  closePanel();
+  setTool('elemento');
+});
+document.getElementById('ccBalloons').addEventListener('click', () => {
+  openPanel();
+  const todas = document.querySelector('.filters [data-f=todas]');
+  if (todas && !todas.classList.contains('on')) todas.click();
+});
+tasksPanel.addEventListener('click', (e) => {
+  const b2 = e.target.closest('[data-cc]'); if (!b2) return;
+  if (b2.dataset.cc === 'new'){ if (!ready) return; closePanel(); setTool('elemento'); }
+  if (b2.dataset.cc === 'list'){
+    const todas = document.querySelector('.filters [data-f=todas]');
+    if (todas && !todas.classList.contains('on')) todas.click();
+  }
+});
 
 /* export */
 function b64(str){
@@ -474,7 +616,7 @@ function postAgent(manual){
   fetch('/__comments/app-original-teste', { method: 'POST', body, cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('sem rota'); return r.json(); })
     .catch(() => fetch('/__comments', { method: 'POST', body, cache: 'no-store' }).then(r => r.json()))
-    .then(j => { if (manual) alert(j && j.ok ? 'Tarefas enviadas para o agente.' : 'Não foi possível enviar.'); })
+    .then(j => { if (j && j.ok){ const s = document.getElementById('ccStatus'); s.classList.add('ok'); s.textContent = 'sincronizado com o agente'; } if (manual) alert(j && j.ok ? 'Marcações enviadas para o agente.' : 'Não foi possível enviar.'); })
     .catch(() => { if (manual) alert('Envio direto disponível apenas no servidor local. Use Copiar relatório ou o GitHub.'); });
 }
 function report(){
@@ -512,11 +654,13 @@ document.getElementById('themeSeg').addEventListener('click', (e) => {
   const b = e.target.closest('[data-th]'); if (!b) return;
   document.querySelectorAll('#themeSeg button').forEach(x => x.classList.toggle('on', x === b));
   if (ready) W.__demo.theme(b.dataset.th);
+  updateFoot();
 });
 document.getElementById('tsRange').addEventListener('input', (e) => {
   const v = +e.target.value;
   document.getElementById('tsVal').textContent = v + '%';
   if (ready) W.__demo.ts(v / 100);
+  updateFoot();
 });
 document.getElementById('ovGrid').addEventListener('change', (e) => { document.getElementById('gridOv').style.display = e.target.checked ? 'block' : 'none'; });
 document.getElementById('ovSafe').addEventListener('change', (e) => { document.getElementById('safeOv').style.display = e.target.checked ? 'block' : 'none'; });
@@ -537,13 +681,36 @@ document.getElementById('loginDemo').addEventListener('click', () => {
 });
 document.getElementById('sideToggle').addEventListener('click', () => side.classList.toggle('open'));
 
+document.getElementById('stepPrev').addEventListener('click', () => goStep(-1));
+document.getElementById('stepNext').addEventListener('click', () => goStep(1));
+document.getElementById('stepGo').addEventListener('click', () => goStep(1));
+function goStep(d){
+  const cur = STEPS.findIndex(s => s[1] === currentScreen());
+  const i = Math.min(STEPS.length - 1, Math.max(0, (cur < 0 ? currentStep : cur) + d));
+  setStep(i); nav(STEPS[i][1]);
+}
+document.getElementById('resetBoot').addEventListener('click', () => {
+  if (!ready) return;
+  try { W.__demo.stopBoot(); W.__demo.screen('boot'); } catch(e){}
+  setTimeout(() => { if (ready) W.__demo.screen('login'); syncScreen(); }, 900);
+});
+document.getElementById('reloadApp').addEventListener('click', () => {
+  ready = false; W = null; lastCount = 0;
+  try { frame.contentWindow.location.reload(); } catch(e){}
+  setTimeout(inject, 700);
+  setTimeout(() => { if (ready){ renderTasks(); syncScreen(); } }, 2200);
+});
+document.getElementById('compareSeg').addEventListener('click', (e) => {
+  const b2 = e.target.closest('[data-cmp]'); if (!b2) return;
+  setCompare(b2.dataset.cmp === 'on');
+});
 document.getElementById('sizeRange').addEventListener('input', (e) => setSize(e.target.value));
 document.getElementById('sizePresets').addEventListener('click', (e) => {
   const b2 = e.target.closest('[data-size]');
   if (b2) setSize(b2.dataset.size);
 });
 window.addEventListener('resize', fit);
-renderSteps(); renderChips(); syncSizeUI(); fit();
+renderSteps(); renderChips(); syncSizeUI(); setCompare(localStorage.getItem('bench.compare') === '1', false); fit();
 setInterval(syncScreen, 700);
 </script>
 </body>
