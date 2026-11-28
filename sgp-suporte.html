@@ -772,7 +772,7 @@ function renderPane(p){
     h+=field("Motivo",esc(o.motivo));
     h+=field("Cliente",esc(o.cliente));
     h+=field("Endereço",esc(o.endereco));
-    h+='<div class="field"><div class="k">Contato</div><div class="row"><div class="v" style="flex:1">'+esc(o.contato)+'<div class="muted tiny">'+esc(o.contato)+'</div></div><button class="copybtn" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(o.contato)+'\').catch(function(){});App.toast(\'Contato copiado.\')">Copiar</button></div></div>';
+    h+='<div class="field"><div class="k">Contato</div><div class="row"><div class="v" style="flex:1">'+esc(o.contato)+'</div><button class="copybtn" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(o.contato)+'\').catch(function(){});App.toast(\'Contato copiado.\')">Copiar</button></div></div>';
     h+='<div class="field two"><div><div class="k">Latitude</div><div class="v">'+esc(o.lat)+'</div></div><div><div class="k">Longitude</div><div class="v">'+esc(o.lng)+'</div></div></div>';
     h+=field("Conteúdo",esc(o.conteudo));
     h+='<div class="field select" id="statusPick"><div><div class="k">Status</div><div class="v" style="margin-top:4px">'+esc(o.status)+'</div></div>'+icon("expand")+'</div>';

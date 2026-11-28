@@ -1206,6 +1206,108 @@ OS["4825"].materials = [
   { name: "Fita isolante", detail: "Unidade", qty: 1, voided: 1, icon: "i-box", mode: "baixa", at: "Ontem · 16:42", status: "estornado" }
 ];
 
+/* histórico mensal do Resumo do mês (demo) */
+const REPORT_TYPES = [
+  { key: "instalacao", name: "Instalação", service: "Instalação de fibra óptica", icon: "i-wifi", tint: "rgba(255,91,53,.13)", color: "#FF8A61", content: "Ativar ONU, configurar Wi-Fi e validar o sinal no local.", summary: "Instalação concluída. Sinal validado e Wi-Fi configurado." },
+  { key: "reparo", name: "Reparo", service: "Reparo de drop", icon: "i-refresh", tint: "rgba(77,163,255,.12)", color: "#78B8FF", content: "Substituir cabo drop e conector, testar sinal e liberar a conexão.", summary: "Reparo concluído. Sinal estável após troca do drop." },
+  { key: "mudanca", name: "Mudança", service: "Mudança de ponto", icon: "i-route", tint: "rgba(255,193,91,.12)", color: "#FFC15B", content: "Reposicionar ponto de fibra e verificar viabilidade da nova rota.", summary: "Ponto remanejado e conexão validada no novo local." },
+  { key: "visita", name: "Visita técnica", service: "Visita técnica", icon: "i-pin", tint: "rgba(56,211,159,.12)", color: "#55DDB4", content: "Vistoriar sinal, organizar cabos e registrar a condição final.", summary: "Visita concluída. Sinal estável e cabos organizados." }
+];
+
+const REPORT_PEOPLE = [
+  ["Maria Souza", "Rua das Acácias, 142 · Centro"],
+  ["João Batista", "Av. Brasil, 980 · São Vitor"],
+  ["Ana Paula", "Rua Ipê, 77 · Jardim América"],
+  ["Carlos Lima", "Rua das Orquídeas, 31 · Novo Horizonte"],
+  ["Fernanda Alves", "Rua dos Pinheiros, 8 · Loteamento"],
+  ["Roberto Nunes", "Rua Jacarandá, 215 · Canaã"],
+  ["Patrícia Gomes", "Av. Vitória, 64 · Centro"],
+  ["Eduardo Martins", "Rua Sabiá, 309 · Bethânia"],
+  ["Juliana Rocha", "Rua Peroba, 18 · Horto"],
+  ["Marcos Vinícius", "Rua Araucária, 501 · Cidade Nobre"],
+  ["Camila Ferreira", "Rua dos Ipês, 90 · Imbaúbas"],
+  ["Rafael Teixeira", "Av. Selinópolis, 300 · Caravelas"],
+  ["Débora Santos", "Rua Ceará, 45 · Iguaçu"],
+  ["Leandro Almeida", "Rua Bahia, 721 · Centro"],
+  ["Simone Ribeiro", "Rua Minas Gerais, 120 · Ferroviários"],
+  ["André Carvalho", "Rua Paraíba, 33 · Veneza"],
+  ["Tatiane Melo", "Rua Goiás, 480 · Esperança"],
+  ["Gustavo Pires", "Rua Espírito Santo, 55 · Bom Retiro"],
+  ["Aline Castro", "Rua Rio Doce, 210 · Novo Cruzeiro"],
+  ["Fábio Moreira", "Rua Itambé, 17 · Limoeiro"],
+  ["Renata Lopes", "Av. Amazonas, 900 · Cidade Nova"],
+  ["Diego Fernandes", "Rua Bahia, 201 · Das Águas"],
+  ["Vanessa Souza", "Rua Maranhão, 76 · Panorama"],
+  ["Paulo Henrique", "Rua Piauí, 9 · Vila Formosa"],
+  ["Cristiane Dias", "Rua Alagoas, 144 · Bela Vista"],
+  ["Sérgio Matos", "Rua Sergipe, 38 · Industrial"],
+  ["Luciana Prado", "Rua Paraná, 603 · Jardim Vitória"],
+  ["Wellington Costa", "Rua Santa Catarina, 12 · São Francisco"]
+];
+
+const REPORT_WINDOWS = [["08:30", "10:00"], ["09:20", "10:50"], ["10:10", "11:40"], ["11:00", "12:30"], ["13:30", "15:00"], ["14:20", "15:50"], ["15:10", "16:40"], ["16:00", "17:30"]];
+
+const REPORT_MONTHS = [
+  { key: "2026-11", label: "Novembro 2026", short: "novembro", abbr: "nov", year: 2026, month: 10, base: 4701, counts: [8, 7, 4, 5] },
+  { key: "2026-10", label: "Outubro 2026", short: "outubro", abbr: "out", year: 2026, month: 9, base: 4651, counts: [7, 6, 3, 5] }
+];
+
+(function buildReportData() {
+  REPORT_MONTHS.forEach((m, mi) => {
+    const last = new Date(m.year, m.month + 1, 0).getDate();
+    const slots = [];
+    for (let d = 1; d <= last; d++) {
+      if (new Date(m.year, m.month, d).getDay() !== 0) slots.push(d);
+    }
+    m.end = last;
+    m.workdays = slots.length;
+    m.total = m.counts.reduce((sum, n) => sum + n, 0);
+    m.records = [];
+
+    const queue = [];
+    const max = Math.max(...m.counts);
+    for (let i = 0; i < max; i++) {
+      m.counts.forEach((count, ti) => { if (i < count) queue.push(ti); });
+    }
+
+    queue.forEach((ti, idx) => {
+      const type = REPORT_TYPES[ti];
+      const person = REPORT_PEOPLE[(idx + mi * 6) % REPORT_PEOPLE.length];
+      const day = slots[Math.floor(idx * slots.length / queue.length)];
+      const id = String(m.base + idx);
+      const win = REPORT_WINDOWS[idx % REPORT_WINDOWS.length];
+      const parts = person[0].split(" ");
+      const initials = (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+      const rec = {
+        id, month: m.key, day,
+        date: String(day).padStart(2, "0") + " " + m.abbr,
+        type: type.key, typeName: type.name,
+        name: person[0], address: person[1], initials,
+        service: type.service, window: win[0] + " – " + win[1],
+        summary: type.summary
+      };
+      m.records.push(rec);
+
+      OS[id] = {
+        id, name: rec.name, initials, doc: "000.000.000-00", contact: "(31) 90000-0000",
+        email: "cliente" + id + "@email.com",
+        address: rec.address, shortAddress: rec.address.split(" · ")[0],
+        fullAddress: rec.address + " · Ipatinga/MG",
+        service: rec.service, content: type.content,
+        window: rec.window, schedule: rec.date + " · " + win[0],
+        status: "finalizada", team: "Thiago", pop: "Ipatinga", plan: "Fibra 600 Mbps · Residencial",
+        pppoe: "cliente" + id + "@fastfibra", password: "Fftb@" + id,
+        ip: "177.92.14." + (100 + (idx % 150)),
+        serviceText: type.summary, materials: [],
+        reportMonth: m.label, reportDate: rec.date
+      };
+    });
+
+    m.records.sort((a, b) => a.day - b.day || a.id.localeCompare(b.id));
+    m.weeks = [1, 2, 3, 4, 5].map(w => m.records.filter(r => Math.min(5, Math.ceil(r.day / 7)) === w).length);
+  });
+})();
+
 const state = {
   current: "boot", detailFrom: "orders", currentOS: "4821", filter: "todos", search: "",
   theme: "escuro", textScale: 100, loggingIn: false, notifCount: 2,
