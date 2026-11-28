@@ -324,7 +324,9 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .order-main .line{display:flex;align-items:center;gap:4px;min-width:0}
 .order-main b{font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .order-main small{display:block;font:500 6px/1 "Cascadia Mono",Consolas,monospace;color:var(--dim);letter-spacing:.04em;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.order-main .addr{font-size:7px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-main .addr{display:flex;align-items:flex-start;gap:3px;font-size:7.4px;font-weight:600;color:var(--text);margin-top:3px}
+.order-main .addr svg{width:8px;height:8px;color:var(--ember);flex:0 0 auto;margin-top:1px}
+.order-main .addr span{min-width:0;white-space:normal;line-height:1.35}
 .order-card > svg{width:12px;height:12px;color:var(--dim);flex:0 0 auto}
 .empty-state{padding:28px 16px;text-align:center;color:var(--dim);font-size:10px;border:1px dashed var(--line);border-radius:12px;margin-top:12px}
 
@@ -844,6 +846,11 @@ body.focus-mode .focus-exit{display:flex}
 .summary-sheet .summary-head .grow{min-width:0}
 .summary-sheet .summary-head h2{margin:0 0 3px}
 .summary-sheet .summary-head .sub{font-size:6.8px;color:var(--dim)}
+.summary-sheet .summary-os{display:flex;align-items:center;gap:6px;margin-top:1px}
+.summary-sheet .summary-os > span:first-child{font:600 6.2px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.08em;color:var(--dim)}
+.summary-sheet .summary-os .pill{margin-left:auto}
+.summary-sheet .summary-client{font-size:13.5px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:4px 0 5px}
+.summary-sheet .summary-reason{display:inline-flex;align-items:center;gap:4px;font:700 6.1px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ember);background:rgba(255,91,53,.09);border:1px solid rgba(255,91,53,.22);padding:4px 6px;border-radius:5px}
 .summary-sheet .summary-head .pill{margin-left:auto;flex:0 0 auto}
 .summary-service, .summary-sheet .summary-service{padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:var(--surface);margin-bottom:7px}
 .summary-service small, .summary-sheet .summary-service small{display:block;font:600 5.5px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.1em;color:var(--dim);margin-bottom:4px}
@@ -1008,25 +1015,25 @@ body.focus-mode .focus-exit{display:flex}
             <div class="search"><svg><use href="#i-search"></use></svg><input id="ordersSearch" placeholder="Buscar por cliente, endereço ou OS" aria-label="Buscar ordens"></div>
             <div class="chip-row" id="ordersChips"><button class="chip is-active" data-filter="todos">Todas <b>5</b></button><button class="chip" data-filter="aberta">Abertas <b>3</b></button><button class="chip" data-filter="execucao">Em execução <b>1</b></button><button class="chip" data-filter="atraso">Atraso <b>1</b></button></div>
             <div class="order-list" id="orderList">
-              <button class="order-card" data-os="4821" data-from="orders" data-status="aberta" data-search="maria souza rua das acacias 142 centro instalacao fibra 4821">
+              <button class="order-card" data-os="4821" data-from="orders" data-status="aberta" data-search="maria souza rua das acacias 142 centro ipatinga mg instalacao fibra 4821">
                 <div class="order-time"><b>09:30</b><span>HOJE</span></div><div class="avatar">MS</div>
-                <div class="order-main"><div class="line"><b>Maria Souza</b><span class="pill aberta" data-os-pill="4821">ABERTA</span></div><span class="addr">Rua das Acácias, 142 · Centro</span><small>OS #4821 · INSTALAÇÃO FIBRA</small></div><svg><use href="#i-chevron"></use></svg>
+                <div class="order-main"><div class="line"><b>Maria Souza</b><span class="pill aberta" data-os-pill="4821">ABERTA</span></div><span class="addr"><svg><use href="#i-pin"></use></svg><span>Rua das Acácias, 142<br>Centro · Ipatinga/MG</span></span><small>OS #4821 · INSTALAÇÃO FIBRA</small></div><svg><use href="#i-chevron"></use></svg>
               </button>
-              <button class="order-card" data-os="4822" data-from="orders" data-status="execucao" data-search="joao batista av brasil 980 sao vitor reparo drop 4822">
+              <button class="order-card" data-os="4822" data-from="orders" data-status="execucao" data-search="joao batista av brasil 980 sao vitor ipatinga mg reparo drop 4822">
                 <div class="order-time"><b>11:00</b><span>HOJE</span></div><div class="avatar ember">JB</div>
-                <div class="order-main"><div class="line"><b>João Batista</b><span class="pill execucao" data-os-pill="4822">EXEC</span></div><span class="addr">Av. Brasil, 980 · São Vitor</span><small>OS #4822 · REPARO DE DROP</small></div><svg><use href="#i-chevron"></use></svg>
+                <div class="order-main"><div class="line"><b>João Batista</b><span class="pill execucao" data-os-pill="4822">EXEC</span></div><span class="addr"><svg><use href="#i-pin"></use></svg><span>Av. Brasil, 980<br>São Vitor · Ipatinga/MG</span></span><small>OS #4822 · REPARO DE DROP</small></div><svg><use href="#i-chevron"></use></svg>
               </button>
-              <button class="order-card" data-os="4823" data-from="orders" data-status="aberta" data-search="ana paula rua ipe 77 jardim america instalacao fibra 4823">
+              <button class="order-card" data-os="4823" data-from="orders" data-status="aberta" data-search="ana paula rua ipe 77 jardim america ipatinga mg instalacao fibra 4823">
                 <div class="order-time"><b>13:30</b><span>HOJE</span></div><div class="avatar">AP</div>
-                <div class="order-main"><div class="line"><b>Ana Paula</b><span class="pill aberta" data-os-pill="4823">ABERTA</span></div><span class="addr">Rua Ipê, 77 · Jardim América</span><small>OS #4823 · INSTALAÇÃO FIBRA</small></div><svg><use href="#i-chevron"></use></svg>
+                <div class="order-main"><div class="line"><b>Ana Paula</b><span class="pill aberta" data-os-pill="4823">ABERTA</span></div><span class="addr"><svg><use href="#i-pin"></use></svg><span>Rua Ipê, 77<br>Jardim América · Ipatinga/MG</span></span><small>OS #4823 · INSTALAÇÃO FIBRA</small></div><svg><use href="#i-chevron"></use></svg>
               </button>
-              <button class="order-card" data-os="4824" data-from="orders" data-status="aberta" data-atraso="true" data-search="carlos lima rua das orquideas 31 novo horizonte mudanca de ponto 4824">
+              <button class="order-card" data-os="4824" data-from="orders" data-status="aberta" data-atraso="true" data-search="carlos lima rua das orquideas 31 novo horizonte ipatinga mg mudanca de ponto 4824">
                 <div class="order-time"><b>15:00</b><span>HOJE</span></div><div class="avatar">CL</div>
-                <div class="order-main"><div class="line"><b>Carlos Lima</b><span class="pill atraso" data-os-pill="4824">ATRASO</span></div><span class="addr">Rua das Orquídeas, 31 · Novo Horizonte</span><small>OS #4824 · MUDANÇA DE PONTO</small></div><svg><use href="#i-chevron"></use></svg>
+                <div class="order-main"><div class="line"><b>Carlos Lima</b><span class="pill atraso" data-os-pill="4824">ATRASO</span></div><span class="addr"><svg><use href="#i-pin"></use></svg><span>Rua das Orquídeas, 31<br>Novo Horizonte · Ipatinga/MG</span></span><small>OS #4824 · MUDANÇA DE PONTO</small></div><svg><use href="#i-chevron"></use></svg>
               </button>
-              <button class="order-card" data-os="4825" data-from="orders" data-status="aberta" data-search="fernanda alves rua dos pinheiros 8 loteamento vistoria 4825">
+              <button class="order-card" data-os="4825" data-from="orders" data-status="aberta" data-search="fernanda alves rua dos pinheiros 8 loteamento ipatinga mg vistoria 4825">
                 <div class="order-time"><b>16:30</b><span>HOJE</span></div><div class="avatar">FA</div>
-                <div class="order-main"><div class="line"><b>Fernanda Alves</b><span class="pill finalizada" data-os-pill="4825">FINAL</span></div><span class="addr">Rua dos Pinheiros, 8 · Loteamento</span><small>OS #4825 · VISTORIA TÉCNICA</small></div><svg><use href="#i-chevron"></use></svg>
+                <div class="order-main"><div class="line"><b>Fernanda Alves</b><span class="pill finalizada" data-os-pill="4825">FINAL</span></div><span class="addr"><svg><use href="#i-pin"></use></svg><span>Rua dos Pinheiros, 8<br>Loteamento · Ipatinga/MG</span></span><small>OS #4825 · VISTORIA TÉCNICA</small></div><svg><use href="#i-chevron"></use></svg>
               </button>
             </div>
             <div class="empty-state" id="ordersEmpty" hidden>Nenhuma ordem encontrada para esse filtro.</div>
@@ -1839,7 +1846,7 @@ function osSummarySheet(id) {
   const leadRole = "Técnico responsável";
   const aux = parts[1] ? (parts[1] === "Juliana" ? "Juliana Martins" : "Eber Rocha") : "";
   const auxRole = parts[1] === "Juliana" ? "Supervisão de campo" : "Auxiliar técnico";
-  openSheet(`<div class="summary-sheet"><div class="summary-head"><div class="avatar ember">${os.initials}</div><div class="grow"><h2>OS #${os.id}</h2><div class="sub">${os.name} · ${os.service}</div></div><span class="pill ${os.status}">${statusLabel(os.status)}</span></div>
+  openSheet(`<div class="summary-sheet"><div class="summary-head"><div class="avatar ember">${os.initials}</div><div class="grow"><div class="summary-os"><span>OS #${os.id}</span><span class="pill ${os.status}">${statusLabel(os.status)}</span></div><h2 class="summary-client">${os.name}</h2><div class="summary-reason">${os.service}</div></div></div>
     <div class="summary-service"><small>SERVIÇO A EXECUTAR</small><b>${os.content}</b><span>${os.fullAddress}</span></div>
     <div class="summary-meta"><div><small>JANELA</small><b>${os.window}</b></div><div><small>DESLOCAMENTO</small><b>6,2 km · 14 min</b></div></div>
     <div class="summary-team"><small>EQUIPE NO ATENDIMENTO</small><div class="summary-person"><div class="avatar ember">TS</div><b>${lead}</b><span>${leadRole}</span></div>${aux ? `<div class="summary-person"><div class="avatar">${aux.split(" ").map(n => n[0]).join("")}</div><b>${aux}</b><span>${auxRole}</span></div>` : ""}</div>
