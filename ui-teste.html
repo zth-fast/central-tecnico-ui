@@ -735,7 +735,7 @@ function benchSelector(el){
 
 function benchElementText(el){
   if (!el) return '';
-  return benchCleanText(el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || '');
+  return benchCleanText(el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.textContent || '');
 }
 
 function benchTargetFor(el){
@@ -784,7 +784,7 @@ function benchResolveTarget(c){
       const scope = d.querySelector('.screen.is-active') || d.getElementById('app');
       if (scope) {
         el = Array.from(scope.querySelectorAll(c.tag || '*')).find(function(n){
-          return benchCleanText(n.getAttribute('aria-label') || n.textContent).slice(0, 220) === c.text;
+          return benchElementText(n).slice(0, 220) === c.text;
         }) || null;
       }
     }
