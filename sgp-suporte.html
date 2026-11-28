@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGP Suporte 2.0.43 · interface original em versão web</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{min-height:100vh;background:#0d0f12;color:#e9edf2;font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;display:flex;align-items:flex-start;justify-content:center;gap:36px;padding:32px 24px 48px}
+.intro{width:300px;padding-top:24px;flex:0 0 auto}
+.intro .brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8b96a5;font-weight:600}
+.intro .brand img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:9px;padding:3px}
+.intro .kicker{margin:36px 0 10px;font-size:11px;letter-spacing:.2em;color:#6f7a89;text-transform:uppercase}
+.intro h1{margin:0;font-size:38px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.intro h1 em{font-style:normal;color:#f0a63c}
+.intro p{margin:18px 0 0;font-size:14px;line-height:1.6;color:#9aa5b3}
+.intro ol{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid #22262c}
+.intro ol li{padding:12px 0;border-bottom:1px solid #22262c;font-size:13px;color:#c6ced8;display:flex;gap:12px}
+.intro ol li b{color:#f0a63c;font-weight:700;font-variant-numeric:tabular-nums}
+.intro ol li span{color:#8b96a5}
+.intro .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.intro .actions a,.intro .actions button{font:inherit;font-size:13px;font-weight:600;color:#dfe6ee;background:#171b21;border:1px solid #2a3038;border-radius:999px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.intro .actions a:hover,.intro .actions button:hover{background:#1e242c;border-color:#3a424d}
+.intro .actions svg{width:15px;height:15px}
+.intro .foot{margin-top:26px;font-size:11px;line-height:1.7;color:#5f6a78;letter-spacing:.06em}
+.stage{position:relative;flex:0 0 auto}
+.device{width:390px;height:844px;background:#000;border-radius:34px;padding:9px;box-shadow:0 30px 70px -20px #000,0 0 0 1px #2c323a;transition:transform .25s ease}
+.screenwrap{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:#fafafa;color:#212121}
+.app{position:absolute;inset:0;display:flex;flex-direction:column;font-size:14px;line-height:1.35;overflow:hidden}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:#fafafa}
+.screen.on{display:flex}
+.statusbar{height:24px;flex:0 0 24px;background:#26313f;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:11px;font-weight:500;letter-spacing:.02em}
+.statusbar .right{display:flex;align-items:center;gap:6px}
+.statusbar svg{width:12px;height:12px;fill:currentColor;stroke:none}
+.appbar{height:56px;flex:0 0 56px;background:#324153;color:#fff;display:flex;align-items:center;padding:0 4px;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:4;position:relative}
+.appbar h1{margin:0;font-size:20px;font-weight:500;letter-spacing:.01em;flex:1;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar .sub{display:block;font-size:12px;font-weight:400;color:rgba(255,255,255,.78);margin-top:1px}
+.appbar.tall{height:64px;flex-basis:64px;align-items:center}
+.icon-btn{width:44px;height:44px;flex:0 0 44px;border:0;background:transparent;color:inherit;display:grid;place-items:center;border-radius:50%;cursor:pointer;padding:0}
+.icon-btn:hover{background:rgba(255,255,255,.09)}
+.icon-btn svg{width:22px;height:22px}
+.appbar .icon-btn svg{width:23px;height:23px}
+.svc-tabs{display:flex;background:#324153;color:rgba(255,255,255,.72);height:48px;flex:0 0 48px;position:relative;z-index:4}
+.svc-tabs button{flex:1;background:transparent;border:0;color:inherit;font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;position:relative}
+.svc-tabs button.on{color:#fff}
+.svc-tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#f0a63c}
+.body{flex:1;overflow:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;position:relative}
+.body::-webkit-scrollbar{width:0}
+.pad{padding:12px 12px 88px}
+.row{display:flex;align-items:center;gap:10px}
+.spacer{flex:1}
+.muted{color:#757575}
+.tiny{font-size:12px}
+.card{background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.1);padding:14px;margin:0 0 10px}
+.os-card{display:flex;gap:12px;align-items:flex-start;cursor:pointer;position:relative}
+.os-card:hover{background:#fdfdfd}
+.avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#f0a63c;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:500;text-transform:uppercase}
+.os-main{flex:1;min-width:0}
+.os-title{font-size:16px;font-weight:700;color:#212121;margin:0 0 4px;line-height:1.25}
+.os-line{font-size:14px;line-height:1.42;color:#616161}
+.os-line b{color:#424242;font-weight:400}
+.os-line .lbl{color:#757575}
+.status-off{color:#d32f2f;font-weight:600}
+.status-on{color:#2e7d32;font-weight:600}
+.chev{color:#9e9e9e;flex:0 0 auto;margin-top:14px}
+.chev svg{width:20px;height:20px}
+.grouphead{display:flex;align-items:center;gap:10px;padding:8px 2px 10px;font-size:15px;font-weight:700;color:#212121}
+.grouphead svg{width:20px;height:20px;color:#424242}
+.toolbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid #e6e8eb}
+.toolbar .seg{display:flex;border:1px solid #d5d9de;border-radius:4px;overflow:hidden}
+.toolbar .seg button{border:0;background:#fff;padding:7px 12px;font:inherit;font-size:13px;color:#424242;cursor:pointer}
+.toolbar .seg button.on{background:#e8edf2;color:#324153;font-weight:600}
+.searchbar{display:none;align-items:center;gap:8px;padding:8px 12px;background:#324153;color:#fff}
+.searchbar.on{display:flex}
+.searchbar input{flex:1;border:0;border-radius:3px;background:rgba(255,255,255,.14);color:#fff;padding:9px 10px;font:inherit;font-size:14px;outline:none}
+.searchbar input::placeholder{color:rgba(255,255,255,.6)}
+.fab{position:absolute;right:16px;bottom:20px;width:56px;height:56px;border-radius:50%;border:0;background:#324153;color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.3);cursor:pointer;z-index:5}
+.fab svg{width:26px;height:26px}
+.fab.spin svg{animation:spin .8s linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+.listline{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border-bottom:1px solid #eceff2;cursor:pointer;font-size:15px;color:#324153}
+.listline svg{width:22px;height:22px;flex:0 0 22px;color:#324153}
+.listline .count{margin-left:auto;font-size:13px;color:#757575}
+.field{padding:12px 16px;border-bottom:1px solid #e0e0e0;background:#fff}
+.field .k{font-size:13px;color:#757575;margin-bottom:4px}
+.field .v{font-size:17px;color:#212121;line-height:1.35;word-break:break-word}
+.field .v.strong{font-weight:500}
+.field.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.copybtn{border:0;border-radius:3px;background:#f0a63c;color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}
+.select{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.select svg{width:20px;height:20px;color:#616161}
+.os-tabs{display:flex;background:#324153;height:52px;flex:0 0 52px}
+.os-tabs button{flex:1;background:transparent;border:0;color:rgba(255,255,255,.6);display:grid;place-items:center;cursor:pointer;position:relative;padding:0}
+.os-tabs button.on{color:#fff}
+.os-tabs button.on::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;background:#f0a63c}
+.os-tabs svg{width:22px;height:22px}
+.bottom-actions{display:flex;gap:12px;padding:10px 16px 14px;background:#fff;border-top:1px solid #e0e0e0;flex:0 0 auto}
+.btn{border:0;border-radius:4px;background:#324153;color:#fff;font:inherit;font-size:15px;font-weight:500;padding:13px 18px;cursor:pointer;flex:1;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.btn.ghost{background:#eceff1;color:#324153;box-shadow:none}
+.btn.amber{background:#f0a63c}
+.btn.small{flex:0 0 auto;padding:9px 14px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.empty{text-align:center;padding:60px 24px;color:#9e9e9e}
+.empty svg{width:56px;height:56px;color:#cfd5db;margin-bottom:10px}
+.empty p{margin:0;font-size:14px}
+/* drawer */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:absolute;top:0;left:0;bottom:0;width:300px;background:#fff;z-index:21;transform:translateX(-102%);transition:transform .24s cubic-bezier(.2,.7,.3,1);display:flex;flex-direction:column;box-shadow:2px 0 12px rgba(0,0,0,.3)}
+.drawer.on{transform:none}
+.drawer-head{background:#324153;color:#fff;padding:18px 16px 16px;position:relative;flex:0 0 auto}
+.drawer-head .u{font-size:15px;font-weight:500}
+.drawer-head .url{font-size:13px;color:rgba(255,255,255,.78);margin-top:5px;word-break:break-all}
+.drawer-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#f0a63c}
+.drawer nav{flex:1;overflow:auto;padding-top:6px}
+.ditem{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:18px;padding:14px 16px;font:inherit;font-size:15px;color:#324153;cursor:pointer;text-align:left}
+.ditem:hover{background:#f2f5f8}
+.ditem svg{width:22px;height:22px;flex:0 0 22px;color:#324153}
+.ditem .exp{margin-left:auto;transition:transform .2s;color:#5b6b7c}
+.ditem .exp svg{width:20px;height:20px}
+.ditem.open .exp{transform:rotate(180deg)}
+.dsub{max-height:0;overflow:hidden;transition:max-height .22s ease;background:#f7f9fb}
+.dsub.open{max-height:220px}
+.dsub button{border:0;background:transparent;width:100%;text-align:left;padding:11px 16px 11px 56px;font:inherit;font-size:14px;color:#405267;cursor:pointer}
+.dsub button:hover{background:#eef2f6}
+.ditem.sair{color:#d32f2f}
+.ditem.sair svg{color:#d32f2f}
+.drawer .divider{height:1px;background:#e0e0e0;margin:8px 0}
+/* sheets */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:10px 10px 0 0;transform:translateY(102%);transition:transform .24s cubic-bezier(.2,.7,.3,1);z-index:31;max-height:78%;display:flex;flex-direction:column;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+.sheet.on{transform:none}
+.sheet .grab{width:34px;height:4px;border-radius:2px;background:#d5d9de;margin:8px auto 0}
+.sheet h3{margin:8px 16px 6px;font-size:16px;font-weight:600;color:#212121}
+.sheet .sheet-body{overflow:auto;padding:6px 0 14px}
+.sheet .opt{width:100%;border:0;background:transparent;text-align:left;padding:14px 16px;font:inherit;font-size:15px;color:#212121;display:flex;align-items:center;gap:14px;cursor:pointer}
+.sheet .opt:hover{background:#f5f5f5}
+.sheet .opt svg{width:20px;height:20px;color:#5b6b7c}
+/* snackbar */
+.snack{position:absolute;left:16px;right:16px;bottom:88px;background:#323232;color:#fff;font-size:13.5px;border-radius:4px;padding:12px 14px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:40;pointer-events:none;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.snack.on{opacity:1;transform:none}
+/* login */
+.login{position:absolute;inset:0;background:#fbfbf9;display:flex;flex-direction:column;overflow:auto;padding:0 26px}
+.login .paper{position:absolute;inset:0;background:linear-gradient(#fbfbf9,#fbfbf9),repeating-linear-gradient(0deg,transparent 0 43px,rgba(50,65,83,.07) 43px 44px);background-blend-mode:normal;opacity:1;pointer-events:none}
+.login .inner{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100%;padding-top:10px}
+.login .logo{width:300px;max-width:88%;margin:26px auto 6px;display:block}
+.login .tag{text-align:center;font-size:12px;letter-spacing:.06em;color:#324153;font-weight:700;margin-bottom:26px}
+.login label{display:block;font-size:15px;color:#6d6d6d;margin:12px 0 8px}
+.login .inputwrap{display:flex;align-items:center;height:56px;border:1px solid #cfd4d9;border-radius:28px;background:#fff;padding:0 16px;gap:12px}
+.login .inputwrap svg{width:22px;height:22px;color:#4d5b6b;flex:0 0 22px}
+.login .inputwrap .sep{width:1px;height:26px;background:#e2e5e9;flex:0 0 1px}
+.login .inputwrap input{border:0;outline:none;flex:1;min-width:0;font:inherit;font-size:16px;color:#212121;background:transparent;padding:0}
+.login .inputwrap input::placeholder{color:#9aa1a9}
+.login .plus{width:30px;height:30px;border-radius:50%;border:0;background:#324153;color:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 30px}
+.login .plus svg{width:18px;height:18px;color:#fff}
+.login .btn-login{width:100%;margin:34px 0 0;height:56px;border-radius:8px;background:#324153;color:#fff;font:inherit;font-size:16px;font-weight:600;letter-spacing:.08em;border:0;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.login .foot{margin-top:auto;padding:18px 0 16px;text-align:center;font-size:11px;color:#9aa1a9;letter-spacing:.04em}
+/* dashboard */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.14);padding:12px 12px 10px;position:relative;cursor:pointer}
+.stat .lab{font-size:12px;color:#757575;line-height:1.3}
+.stat .num{font-size:28px;font-weight:700;color:#324153;margin-top:2px;line-height:1.1}
+.stat .num.warn{color:#d32f2f}
+.stat .hint{font-size:11px;color:#9e9e9e;margin-top:2px}
+.stat svg{position:absolute;right:10px;top:10px;width:20px;height:20px;color:#b0b8c1}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5b6b7c}
+.section-title a{color:#324153;font-size:12px;text-decoration:none;text-transform:none;letter-spacing:0}
+.bar{height:6px;background:#eceff1;border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:#f0a63c;border-radius:3px}
+.resumo .row{margin-bottom:12px;font-size:13px;color:#424242}
+.resumo .row b{font-weight:600;color:#212121}
+.aviso{background:#fff8e8;border-left:4px solid #f0a63c;padding:12px 14px;font-size:13px;color:#5c4a26;border-radius:3px;margin-bottom:10px}
+/* olt */
+.olt-card{display:flex;gap:12px;align-items:flex-start}
+.olt-card .avatar{width:44px;height:44px;flex-basis:44px;font-size:18px}
+.menu-btn{width:36px;height:36px;border:0;background:transparent;color:#616161;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.menu-btn:hover{background:#eee}
+/* map */
+.mapwrap{position:absolute;inset:0;background:#e9e6df}
+.map-svg{position:absolute;inset:0;width:100%;height:100%}
+.mapctl{position:absolute;right:14px;display:grid;gap:12px;z-index:3}
+.mapctl button{width:50px;height:50px;border-radius:50%;border:0;background:#324153;color:#fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.35);cursor:pointer}
+.mapctl button svg{width:24px;height:24px}
+.zoomctl{position:absolute;right:14px;bottom:84px;display:flex;flex-direction:column;background:#fff;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.3);overflow:hidden;z-index:3}
+.zoomctl button{width:44px;height:44px;border:0;background:#fff;color:#424242;font-size:24px;cursor:pointer;display:grid;place-items:center}
+.zoomctl button+button{border-top:1px solid #e0e0e0}
+.pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);color:#e53935;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.pin svg{width:40px;height:40px;fill:currentColor}
+.maplabel{position:absolute;left:50%;top:46%;transform:translateX(-50%);background:#fff;color:#c62828;font-size:12px;padding:2px 8px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+/* misc */
+.hdr{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #e6e8eb}
+.hdr .k{font-size:12px;color:#757575}
+.hdr .v{font-size:17px;color:#212121;font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:#e8f5e9;color:#2e7d32}
+.chip.off{background:#ffebee;color:#c62828}
+.chip.wait{background:#fff8e1;color:#b26a00}
+.chip.info{background:#e3f2fd;color:#1565c0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:13px}
+.kv .k{color:#757575;font-size:12px}
+.kv .v{color:#212121;font-size:14px;font-weight:500}
+@media (max-width:820px){body{flex-direction:column;align-items:center;padding:16px 12px 32px;gap:18px}.intro{width:min(390px,100%);padding-top:0}.intro h1{font-size:30px}.stage{transform:scale(var(--fit,1));transform-origin:top center}}
+@media (max-width:430px){.device{width:360px;height:780px;border-radius:30px;padding:8px}.screenwrap{border-radius:24px}}
+</style>
+</head>
+<body>
+<aside class="intro">
+  <div class="brand"><img src="assets/sgp/logo.png" alt="">SGP Suporte</div>
+  <div class="kicker">Reprodução navegável · 2.0.43</div>
+  <h1>A interface do <em>app original</em>.</h1>
+  <p>Cópia web do SGP Suporte (com.seisxis.artorias) na versão publicada na APKPure. Usuário, provedor e banco de dados são simulados — nada sai do navegador.</p>
+  <ol>
+    <li><b>01</b><div>Login com provedor, painel e fila de OS<br><span>ABERTAS / FINALIZADAS por período</span></div></li>
+    <li><b>02</b><div>OS completa<br><span>seis abas: OS, cliente, mapa, fotos, lançamentos, comodato</span></div></li>
+    <li><b>03</b><div>FTTH e rede<br><span>OLTs, CTOs, ONUs, mapa e Radius Log</span></div></li>
+  </ol>
+  <div class="actions">
+    <button id="restartBtn" type="button">Reiniciar</button>
+    <a href="app-original.html">Versão 1.0.16</a>
+    <a href="index.html">Nova versão</a>
+  </div>
+  <div class="foot">SGP SUPORTE · V2.0.43 · TSMX<br>REPRODUÇÃO DA INTERFACE · DADOS SIMULADOS</div>
+</aside>
+
+<div class="stage">
+<div class="device">
+<div class="screenwrap">
+<div class="app" id="app">
+  <div class="statusbar"><span>5:13</span><span class="right"><svg viewBox="0 0 24 24"><path d="M2 20h3v-6H2v6zm5 0h3V9H7v11zm5 0h3V5h-3v15zm5 0h3V2h-3v18z"/></svg><svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M20 10h2v4h-2z"/></svg></span></div>
+
+<style>.app svg{fill:currentColor;stroke:none;display:block}</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+<symbol id="i-build" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.38 4.9c-.22.07-.38.25-.38.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.62-1.9c.22-.07.38-.25.38-.48V4c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9z"/></symbol>
+<symbol id="i-assignment" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/></symbol>
+<symbol id="i-locate" viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></symbol>
+<symbol id="i-place" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+<symbol id="i-visible" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></symbol>
+<symbol id="i-router" viewBox="0 0 24 24"><path d="M20.2 5.9l.8-.8C19.6 3.7 17.8 3 16 3s-3.6.7-5 2.1l.8.8C13 4.8 14.5 4.2 16 4.2s3 .6 4.2 1.7zM19.3 8.7c-.9-.9-2.1-1.4-3.4-1.4s-2.5.5-3.4 1.4l.8.8c.7-.7 1.6-1.1 2.6-1.1s1.9.4 2.6 1.1l.8-.8zM12 11v2H4c-1.1 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2v-4c0-1.11-.89-2-2-2h-8v-2h2V2h-4v9h2z"/></symbol>
+<symbol id="i-tower" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.6 1.4 4.9 3.5 6.1l1-1.7A5 5 0 0 1 12 4a5 5 0 0 1 2.5 9.4l1 1.7A7 7 0 0 0 12 2zm0 4a3 3 0 0 0-3 3c0 1.1.6 2.1 1.5 2.6l-2 5.4 1.9.7L12 13l1.6 4.7 1.9-.7-2-5.4c.9-.5 1.5-1.5 1.5-2.6a3 3 0 0 0-3-3zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.8 11.8 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></symbol>
+</defs></svg>
+<div class="scrim" id="scrim"></div>
+<div class="snack" id="snack"></div>
+
+<!-- LOGIN -->
+<section class="screen on" data-screen="login">
+  <div class="login">
+    <div class="paper"></div>
+    <div class="inner">
+      <img class="logo" src="assets/sgp/logo.png" alt="SGP TSMX">
+      <div class="tag">SISTEMA DE GERENCIAMENTO PARA PROVEDORES</div>
+      <label>Provedor</label>
+      <div class="inputwrap">
+        <svg><use href="#i-build"></use></svg><span class="sep"></span>
+        <input id="provider" value="teste" readonly>
+        <button class="plus" id="providerBtn" type="button" aria-label="Selecionar provedor"><svg><use href="#i-add"></use></svg></button>
+      </div>
+      <label>Usuário</label>
+      <div class="inputwrap">
+        <svg><use href="#i-person"></use></svg><span class="sep"></span>
+        <input id="user" placeholder="Insira o seu usuário" autocomplete="off">
+      </div>
+      <label>Senha</label>
+      <div class="inputwrap">
+        <svg><use href="#i-lock"></use></svg><span class="sep"></span>
+        <input id="pass" type="password" placeholder="Insira sua senha" autocomplete="off">
+        <button class="plus" id="passToggle" type="button" aria-label="Mostrar senha" style="background:transparent;color:#7a8694"><svg><use href="#i-visible"></use></svg></button>
+      </div>
+      <button class="btn-login" id="loginBtn" type="button">LOGIN</button>
+      <div class="foot">SGP SUPORTE · V 2.0.43 · TSMX</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="screen" data-screen="home">
+  <header class="appbar">
+    <button class="icon-btn" id="homeMenu" type="button"><svg><use href="#i-menu"></use></svg></button>
+    <h1>SGP Suporte</h1>
+    <button class="icon-btn" type="button" onclick="toast('Nenhuma notificação nova.')"><svg><use href="#i-bell"></use></svg></button>
+  </header>
+  <div class="body">
+    <div class="pad">
+      <div class="grid2">
+        <div class="stat" data-go="oslist">
+          <svg><use href="#i-assignment"></use></svg>
+          <div class="lab">Abertas<br>(Dia)</div><div class="num">12</div><div class="hint">3 em atraso</div>
+        </div>
+        <div class="stat" data-go="oslist">
+          <svg><use href="#i-check"></use></svg>
+          <div class="lab">Finalizadas<br>(Dia)</div><div class="num">7</div><div class="hint">mês: 24</div>
+        </div>
+        <div class="stat" data-go="oslist">
+          <svg><use href="#i-build"></use></svg>
+          <div class="lab">Em Execução</div><div class="num">2</div><div class="hint">em campo</div>
+        </div>
+        <div class="stat" data-go="oslist">
+          <svg><use href="#i-place"></use></svg>
+          <div class="lab">Em Atraso</div><div class="num warn">3</div><div class="hint">reagendar</div>
+        </div>
+      </div>
+      <div class="section-title">Avisos técnicos <a href="#" onclick="return false">2 novos</a></div>
+      <div class="aviso"><b>PON 1/4 da OLT ZTE C300</b> com perda de sinal acima do normal desde 08:20. Evitar novas ativações nesta PON.</div>
+      <div class="section-title">Agenda de hoje <a href="#oslist" data-go="oslist">Ver OS</a></div>
+      <div class="card os-card" data-os="1">
+        <div class="avatar">A</div>
+        <div class="os-main">
+          <div class="os-title">10:30 · 210920112200</div>
+          <div class="os-line"><span class="lbl">Cliente:</span> Ana Paula Ribeiro</div>
+          <div class="os-line"><span class="lbl">Motivo:</span> Sem internet</div>
+        </div>
+        <div class="chev"><svg><use href="#i-chev"></use></svg></div>
+      </div>
+      <div class="card os-card" data-os="2">
+        <div class="avatar">J</div>
+        <div class="os-main">
+          <div class="os-title">14:00 · 210920112214</div>
+          <div class="os-line"><span class="lbl">Cliente:</span> José Carlos Mendes</div>
+          <div class="os-line"><span class="lbl">Motivo:</span> Visita técnica</div>
+        </div>
+        <div class="chev"><svg><use href="#i-chev"></use></svg></div>
+      </div>
+      <div class="section-title">Resumo de serviços</div>
+      <div class="card resumo">
+        <div class="row"><span class="spacer">SEM INTERNET</span><b>10</b></div><div class="bar"><i style="width:83%"></i></div>
+        <div class="row" style="margin-top:10px"><span class="spacer">VISITA TÉCNICA</span><b>6</b></div><div class="bar"><i style="width:50%"></i></div>
+        <div class="row" style="margin-top:10px"><span class="spacer">REDE</span><b>4</b></div><div class="bar"><i style="width:33%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OS LIST -->
+<section class="screen" data-screen="oslist">
+  <header class="appbar tall">
+    <button class="icon-btn" data-back type="button"><svg><use href="#i-back"></use></svg></button>
+    <h1>Ordem de Serviço</h1>
+    <button class="icon-btn" id="osSearchBtn" type="button"><svg><use href="#i-search"></use></svg></button>
+  </header>
+  <div class="searchbar" id="osSearch"><svg style="width:20px;height:20px"><use href="#i-search"></use></svg><input id="osQuery" placeholder="Buscar por OS, cliente ou endereço"><button class="icon-btn" id="osSearchClose" type="button"><svg><use href="#i-close"></use></svg></button></div>
+  <div class="svc-tabs" id="osTabs">
+    <button class="on" data-tab="abertas">Abertas (12)</button>
+    <button data-tab="finalizadas">Finalizadas (24)</button>
+  </div>
+  <div class="toolbar">
+    <button class="icon-btn" style="color:#424242;width:32px;height:32px;flex-basis:32px" id="dateBtn" type="button"><svg><use href="#i-calendar"></use></svg></button>
+    <span id="dateLabel" style="font-size:14px;font-weight:700;color:#212121">Hoje</span>
+    <span class="spacer"></span>
+    </div>
+  <div class="body" id="osBody"></div>
+  <button class="fab" id="osRefresh" type="button"><svg><use href="#i-refresh"></use></svg></button>
+</section>
+
+<!-- OS DETAIL -->
+<section class="screen" data-screen="osdetail">
+  <header class="appbar tall">
+    <button class="icon-btn" data-back type="button"><svg><use href="#i-back"></use></svg></button>
+    <h1>Ordem de Serviço<span class="sub" id="osdSub">210920112200 (Aberta)</span></h1>
+  </header>
+  <div class="os-tabs" id="osdTabs">
+    <button class="on" data-pane="0"><svg><use href="#i-home"></use></svg></button>
+    <button data-pane="1"><svg><use href="#i-people"></use></svg></button>
+    <button data-pane="2"><svg><use href="#i-map"></use></svg></button>
+    <button data-pane="3"><svg><use href="#i-camera"></use></svg></button>
+    <button data-pane="4"><svg><use href="#i-assignment"></use></svg></button>
+    <button data-pane="5"><svg><use href="#i-card"></use></svg></button>
+  </div>
+  <div class="body" id="osdBody"></div>
+  <div class="bottom-actions" id="osdActions">
+    <button class="btn" id="osdSave" type="button">Salvar</button>
+    <button class="btn ghost" id="osdCheck" type="button">Check-In</button>
+  </div>
+</section>
+
+<!-- OLTs -->
+<section class="screen" data-screen="olt">
+  <header class="appbar tall">
+    <button class="icon-btn" data-back type="button"><svg><use href="#i-back"></use></svg></button>
+    <h1>OLTs</h1>
+    <button class="icon-btn" id="oltSearchBtn" type="button"><svg><use href="#i-search"></use></svg></button>
+  </header>
+  <div class="searchbar" id="oltSearch"><svg style="width:20px;height:20px"><use href="#i-search"></use></svg><input id="oltQuery" placeholder="Buscar OLT"><button class="icon-btn" id="oltSearchClose" type="button"><svg><use href="#i-close"></use></svg></button></div>
+  <div class="body"><div class="pad" id="oltBody"></div></div>
+</section>
+
+<!-- CLIENTES -->
+<section class="screen" data-screen="clientes">
+  <header class="appbar tall">
+    <button class="icon-btn" data-back type="button"><svg><use href="#i-back"></use></svg></button>
+    <h1>Cliente</h1>
+    <button class="icon-btn" id="cliSearchBtn" type="button"><svg><use href="#i-search"></use></svg></button>
+  </header>
+  <div class="searchbar" id="cliSearch"><svg style="width:20px;height:20px"><use href="#i-search"></use></svg><input id="cliQuery" placeholder="Buscar cliente"><button class="icon-btn" id="cliSearchClose" type="button"><svg><use href="#i-close"></use></svg></button></div>
+  <div class="body"><div class="pad" id="cliBody"></div></div>
+</section>
+
+<!-- RADIUS -->
+<section class="screen" data-screen="radius">
+  <header class="appbar tall">
+    <button class="icon-btn" data-back type="button"><svg><use href="#i-back"></use></svg></button>
+    <h1>Radius Log</h1>
+    <button class="icon-btn" type="button" onclick="toast('Registros atualizados.')"><svg><use href="#i-refresh"></use></svg></button>
+  </header>
+  <div class="body"><div class="pad" id="radiusBody"></div></div>
+</section>
+
+<!-- PROVEDOR -->
+<section class="screen" data-screen="provedor">
+  <header class="appbar tall">
+    <button class="icon-btn" data-back type="button"><svg><use href="#i-back"></use></svg></button>
+    <h1>Gerenciar Provedor</h1>
+  </header>
+  <div class="body"><div class="pad" id="provBody"></div></div>
+  <button class="fab" id="provAdd" type="button"><svg><use href="#i-add"></use></svg></button>
+</section>
+
+<!-- SOBRE -->
+<section class="screen" data-screen="sobre">
+  <header class="appbar tall">
+    <button class="icon-btn" data-back type="button"><svg><use href="#i-back"></use></svg></button>
+    <h1>Sobre</h1>
+  </header>
+  <div class="body">
+    <div class="pad" style="text-align:center">
+      <img src="assets/sgp/logo.png" alt="SGP" style="width:210px;max-width:70%;margin:18px auto 6px;display:block">
+      <div style="font-size:12px;letter-spacing:.06em;font-weight:700;color:#324153">SISTEMA DE GERENCIAMENTO PARA PROVEDORES</div>
+      <div style="margin:14px 0 4px;font-size:16px;font-weight:500;color:#212121">SGP Suporte</div>
+      <div style="font-size:14px;color:#757575">Versão 2.0.43</div>
+      <div class="card" style="text-align:left;margin-top:22px">
+        <div style="font-size:14px;color:#424242;line-height:1.6">App para gerenciar Ordens de Serviço, Estoque e FTTH no Sistema SGP. Encerre ordens de serviço, capture fotos e assinatura do cliente, finalize ocorrências e acompanhe a rede.</div>
+      </div>
+      <div class="card" style="padding:0;text-align:left;overflow:hidden;margin-top:10px">
+        <div class="listline" style="border-bottom:1px solid #eceff2" onclick="toast('Termos de uso simulados nesta demonstração.')"><svg><use href="#i-assignment"></use></svg>Termos de uso<svg style="margin-left:auto;width:20px;height:20px;color:#9e9e9e"><use href="#i-chev"></use></svg></div>
+        <div class="listline" style="border-bottom:1px solid #eceff2" onclick="toast('Política de privacidade simulada.')"><svg><use href="#i-lock"></use></svg>Política de privacidade<svg style="margin-left:auto;width:20px;height:20px;color:#9e9e9e"><use href="#i-chev"></use></svg></div>
+        <div class="listline" onclick="toast('suporte@sgp.net.br')"><svg><use href="#i-info"></use></svg>Suporte<svg style="margin-left:auto;width:20px;height:20px;color:#9e9e9e"><use href="#i-chev"></use></svg></div>
+      </div>
+      <div style="font-size:12px;color:#9e9e9e;margin:18px 0 90px;line-height:1.7">© 2026 TSMX · SGP<br>com.seisxis.artorias</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="screen" data-screen="mapa">
+  <header class="appbar tall">
+    <button class="icon-btn" data-back type="button"><svg><use href="#i-back"></use></svg></button>
+    <h1>Mapa<span class="sub">Ordens de serviço em campo</span></h1>
+  </header>
+  <div class="body" style="overflow:hidden">
+    <div class="mapwrap">
+      <svg class="map-svg" viewBox="0 0 390 700" preserveAspectRatio="xMidYMid slice">
+        <rect width="390" height="700" fill="#e9e6df"/>
+        <path d="M0 120 L390 40 L390 0 L0 0 Z" fill="#dfe5d8"/>
+        <path d="M250 700 C240 560 300 500 320 380 C340 260 300 180 330 0" stroke="#a9cfe8" stroke-width="26" fill="none" opacity=".9"/>
+        <path d="M250 700 C240 560 300 500 320 380 C340 260 300 180 330 0" stroke="#c9e3f4" stroke-width="18" fill="none"/>
+        <g stroke="#ffffff" stroke-width="14" stroke-linecap="round">
+          <path d="M-20 250 L410 190"/><path d="M-10 470 L400 420"/><path d="M40 0 L120 700"/>
+          <path d="M240 0 L200 700"/><path d="M0 610 L390 560"/><path d="M0 80 L380 140"/>
+        </g>
+        <g stroke="#d8d3c8" stroke-width="2">
+          <path d="M-20 250 L410 190"/><path d="M-10 470 L400 420"/><path d="M40 0 L120 700"/><path d="M240 0 L200 700"/><path d="M0 610 L390 560"/><path d="M0 80 L380 140"/>
+        </g>
+        <g stroke="#fff" stroke-width="6" opacity=".9">
+          <path d="M150 0 L140 700"/><path d="M300 0 L280 700"/><path d="M0 340 L390 300"/><path d="M0 550 L390 500"/><path d="M190 0 L170 700"/>
+        </g>
+        <g font-family="Roboto,Arial" font-size="11" fill="#6b6f74">
+          <text x="24" y="210">R. das Acácias</text><text x="230" y="150" transform="rotate(9 230 150)">Av. Central</text>
+          <text x="60" y="440">R. Projetada</text><text x="270" y="330" transform="rotate(-6 270 330)">R. Ipiranga</text>
+          <text x="150" y="640">R. Cel. Eunir</text><text x="22" y="90">Praça Habor</text>
+        </g>
+        <g>
+          <circle cx="120" cy="260" r="8" fill="#5b7fa6"/><circle cx="300" cy="380" r="8" fill="#5b7fa6"/><circle cx="80" cy="520" r="8" fill="#5b7fa6"/>
+          <circle cx="330" cy="170" r="8" fill="#8a7fbf"/><circle cx="210" cy="470" r="8" fill="#5b7fa6"/>
+        </g>
+        <g font-family="Roboto,Arial" font-size="11" fill="#3d5a7a">
+          <text x="134" y="264">Cliente Ana Paula</text><text x="312" y="384">CTO-04</text><text x="94" y="524">CTO-02</text><text x="342" y="174">OLT</text>
+        </g>
+      </svg>
+      <div class="pin" style="left:52%;top:46%"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></div>
+      <div class="maplabel" style="left:52%;top:47%">210920112200</div>
+      <div class="mapctl" style="top:14px"><button type="button" onclick="toast('Camadas: OS, CTOs e OLTs.')"><svg><use href="#i-layers"></use></svg></button><button type="button" onclick="toast('Centralizando no técnico...')"><svg><use href="#i-locate"></use></svg></button></div>
+      <div class="zoomctl"><button type="button" onclick="toast('Zoom +')">+</button><button type="button" onclick="toast('Zoom −')">−</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- DRAWER -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="u">Usuário: demo</div>
+    <div class="url">URL: https://demo.sgp.net.br/</div>
+  </div>
+  <nav>
+    <button class="ditem" data-nav="clientes"><svg><use href="#i-people"></use></svg>Cliente</button>
+    <button class="ditem" data-nav="oslist"><svg><use href="#i-assignment"></use></svg>Ordem de Serviço</button>
+    <button class="ditem" id="ftthToggle"><svg><use href="#i-tower"></use></svg>FTTH<span class="exp"><svg><use href="#i-expand"></use></svg></span></button>
+    <div class="dsub" id="ftthSub">
+      <button data-nav="olt">OLTs</button>
+      <button data-nav="cto">CTOs</button>
+      <button data-nav="onu">ONUs</button>
+    </div>
+    <button class="ditem" id="mapaToggle"><svg><use href="#i-map"></use></svg>Mapa<span class="exp"><svg><use href="#i-expand"></use></svg></span></button>
+    <div class="dsub" id="mapaSub">
+      <button data-nav="mapa">Mapa das OS</button>
+      <button data-nav="mapaftth">Mapa FTTH</button>
+    </div>
+    <button class="ditem" data-nav="radius"><svg><use href="#i-wifi"></use></svg>Radius Log</button>
+    <button class="ditem" data-nav="provedor"><svg><use href="#i-build"></use></svg>Gerenciar Provedor</button>
+    <button class="ditem" data-nav="sobre"><svg><use href="#i-info"></use></svg>Sobre</button>
+    <div class="divider"></div>
+    <button class="ditem sair" id="logoutBtn"><svg><use href="#i-logout"></use></svg>Sair</button>
+  </nav>
+</aside>
+
+<!-- sheets -->
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <h3 id="sheetTitle">Opções</h3>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<div class="toastbox"></div>
+</div><!-- app -->
+</div><!-- screenwrap -->
+</div><!-- device -->
+</div><!-- stage -->
+
+<style>
+.textarea{width:100%;min-height:92px;border:1px solid #d5d9de;border-radius:4px;padding:10px 12px;font:inherit;font-size:15px;color:#212121;resize:vertical;outline:none;background:#fff}
+.textarea:focus{border-color:#324153}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 4px}
+.photo{aspect-ratio:1;border:1px dashed #b8c0c8;border-radius:4px;background:#f5f7f9;display:grid;place-items:center;color:#90a0b0;cursor:pointer}
+.photo svg{width:26px;height:26px}
+.mats{padding:0}
+.mat{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #eceff2;font-size:14px;color:#212121}
+.mat .qtd{margin-left:auto;font-weight:600}
+.mat small{display:block;color:#757575;font-size:12px;margin-top:2px}
+.sig{height:170px;margin:12px 16px;border:1px dashed #b8c0c8;border-radius:6px;background:#fbfbfb;display:grid;place-items:center;color:#9aa6b2;font-size:13px}
+.auxlist .card{display:flex;gap:12px;align-items:center}
+.kv2{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:14px 16px}
+.kv2 .k{font-size:12px;color:#757575}
+.kv2 .v{font-size:15px;color:#212121;font-weight:500}
+.olt-title{font-size:16px;font-weight:700;color:#212121;margin-bottom:2px}
+.olt-line{font-size:14px;color:#757575;line-height:1.45;word-break:break-word}
+.olt-line b{font-weight:400;color:#616161}
+.menu-btn{flex:0 0 36px}
+.menu-btn svg{width:20px;height:20px}
+.screen{top:24px}
+.drawer{top:24px}
+.scrim{top:24px}
+.statusbar{position:relative;z-index:30}
+.login .paper{background:repeating-linear-gradient(0deg,transparent 0 43px,rgba(50,65,83,.09) 43px 44px)}
+.toastbox{display:none}
+</style>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+var icon=function(n,cls){return '<svg class="'+(cls||"")+'"><use href="#i-'+n+'"></use></svg>';};
+
+var PROVIDERS=[
+ {name:"teste",url:"https://demo.sgp.net.br/"},
+ {name:"Fast Fibra",url:"https://fastfibra.sgp.net.br/"},
+ {name:"Provedor demo",url:"https://demo2.sgp.net.br/"}
+];
+
+var MOTIVOS=["Sem internet","Visita técnica","Rede","Mudança de endereço","Instalação","Corretiva"];
+var NOMES=["Ana Paula Ribeiro","José Carlos Mendes","Maria Eduarda Santos","Pedro Henrique Alves","Condomínio Vila Verde","Lúcia Fernandes","Roberto Nunes","Fernanda Costa","Escola Semente","Cláudio Ramos","Supermercado Bom Preço","Helena Martins"];
+var RUAS=["R. das Acácias, 240","R. Ipiranga, 118","Av. Central, 900","R. Projetada, 35","R. Cel. Eunir, 77","R. das Palmeiras, 152","R. São João, 48","R. Bela Vista, 311"];
+var BAIRROS=["GARDÊNIA AZUL","CENTRO","JARDIM AMÉRICA","VILA NOVA","IPIRANGA"];
+var STATUS=["Aberta","Em execução","Em atraso"];
+
+var OS=[];
+(function(){
+  var i,j;
+  for(i=0;i<12;i++){
+    OS.push({id:"2109201"+(12200+i),cliente:NOMES[i%NOMES.length],contrato:40+i,
+      agendamento:"2026-11-28 "+(9+Math.floor(i/2))+":"+(i%2?30:0)+"0:00",
+      motivo:MOTIVOS[i%MOTIVOS.length],endereco:RUAS[i%RUAS.length]+", "+BAIRROS[i%BAIRROS.length]+", RIO DE JANEIRO/RJ",
+      status:i<8?"Aberta":"Em execução",offline:i%4===0,lat:"-22.9571745",lng:"-43.3563465",conteudo:"123123123",numero:65+i,
+      contato:"(21) 98"+(1000+i*37)+"-"+(2000+i*11),finalizada:false,
+      tecnico:i%3===0?"Carlos Eduardo":"Marcos Vinícius",abertaEm:"28/11/2026 "+(8+i)+":00"});
+  }
+  for(j=0;j<24;j++){
+    OS.push({id:"2109201"+(11900+j),cliente:NOMES[j%NOMES.length],contrato:40+j,
+      agendamento:"2026-11-"+(20+j%7)+" "+(9+j%8)+":20:00",motivo:MOTIVOS[(j+2)%MOTIVOS.length],
+      endereco:RUAS[j%RUAS.length]+", "+BAIRROS[j%BAIRROS.length]+", RIO DE JANEIRO/RJ",
+      status:"Finalizada",offline:false,lat:"-22.9571745",lng:"-43.3563465",conteudo:"123123123",numero:90+j,
+      contato:"(21) 98"+(3000+j*13)+"-"+(4000+j*7),finalizada:true,tecnico:"Carlos Eduardo",
+      abertaEm:"20/11/2026 09:00"});
+  }
+})();
+
+var CLIENTES=[
+ {nome:"Ana Paula Ribeiro",contrato:40,plano:"600 MEGA",cidade:"RIO DE JANEIRO/RJ",status:"Ativo"},
+ {nome:"José Carlos Mendes",contrato:41,plano:"400 MEGA",cidade:"RIO DE JANEIRO/RJ",status:"Ativo"},
+ {nome:"Maria Eduarda Santos",contrato:42,plano:"300 MEGA",cidade:"NITERÓI/RJ",status:"Ativo"},
+ {nome:"Pedro Henrique Alves",contrato:43,plano:"200 MEGA",cidade:"RIO DE JANEIRO/RJ",status:"Bloqueado"},
+ {nome:"Condomínio Vila Verde",contrato:44,plano:"LINK DEDICADO",cidade:"RIO DE JANEIRO/RJ",status:"Ativo"},
+ {nome:"Lúcia Fernandes",contrato:45,plano:"600 MEGA",cidade:"SÃO GONÇALO/RJ",status:"Ativo"},
+ {nome:"Roberto Nunes",contrato:46,plano:"400 MEGA",cidade:"RIO DE JANEIRO/RJ",status:"Ativo"},
+ {nome:"Fernanda Costa",contrato:47,plano:"300 MEGA",cidade:"RIO DE JANEIRO/RJ",status:"Ativo"}
+];
+
+var OLTS=[
+ {titulo:"OLT HUAWEI (DATACENTER)",tipo:"Huawei",nome:"OLT HUAWEI (DATACENTER)",host:"177.67.21.4",onus:342,pons:8},
+ {titulo:"OLT ZTE (C300) R1/DF",tipo:"ZTE",nome:"OLT ZTE (C300) R1/DF",host:"177.67.21.9",onus:198,pons:16},
+ {titulo:"FiberHome",tipo:"FiberHome RP1000 5116-06B (v4)",nome:"FiberHome",host:"177.67.22.10",onus:0,pons:0},
+ {titulo:"TESTE",tipo:"FiberHome RP1000 5116-06B (v4)",nome:"TESTE",host:"177.67.22.14",onus:0,pons:0}
+];
+
+var RADIUS=[
+ {login:"ana.paula@sgp",ip:"100.64.12.31",mac:"A4:2B:8C:11:9F:02",tempo:"02:14:36",online:true},
+ {login:"jc.mendes@sgp",ip:"100.64.12.48",mac:"A4:2B:8C:22:1D:77",tempo:"00:41:12",online:true},
+ {login:"maria.eduarda@sgp",ip:"100.64.13.7",mac:"B8:27:EB:4C:0A:11",tempo:"05:03:55",online:true},
+ {login:"roberto.nunes@sgp",ip:"100.64.13.22",mac:"B8:27:EB:5D:3E:9A",tempo:"—",online:false},
+ {login:"lucia.fernandes@sgp",ip:"100.64.14.3",mac:"C0:4A:00:7E:2B:51",tempo:"00:12:08",online:true},
+ {login:"escola.semente@sgp",ip:"100.64.14.19",mac:"C0:4A:00:8F:1C:63",tempo:"—",online:false}
+];
+
+var CTOS=[
+ {nome:"CTO-04 · Gardênia Azul",portas:16,ocupadas:11,online:true},
+ {nome:"CTO-02 · Ipiranga",portas:8,ocupadas:8,online:true},
+ {nome:"CTO-07 · Centro",portas:16,ocupadas:4,online:true},
+ {nome:"CTO-11 · Vila Nova",portas:8,ocupadas:1,online:false}
+];
+var ONUS=[
+ {nome:"ANA-PAULA-01",serial:"HWTC4A2B8C11",sinal:"-21.4 dBm",status:"Online"},
+ {nome:"JC-MENDES-01",serial:"HWTC4A2B8C22",sinal:"-23.8 dBm",status:"Online"},
+ {nome:"MARIA-EDUARDA",serial:"FHTT8B27EB4C",sinal:"-27.1 dBm",status:"Online"},
+ {nome:"ROBERTO-NUNES",serial:"FHTT8B27EB5D",sinal:"—",status:"Offline"},
+ {nome:"ESCOLA-SEMENTE",serial:"ZTEGC04A007E",sinal:"-19.6 dBm",status:"Online"}
+];
+
+var state={screen:"login",osTab:"abertas",date:"Hoje",offlineOnly:false,q:"",curOS:null,pane:0,user:"demo",prov:PROVIDERS[0]};
+var backStack=[];
+var snackTimer=null;
+
+function toast(msg){
+  var el=$("#snack"); el.textContent=msg; el.classList.add("on");
+  clearTimeout(snackTimer); snackTimer=setTimeout(function(){el.classList.remove("on");},2600);
+}
+
+function screenEl(name){ return $('.screen[data-screen="'+name+'"]'); }
+
+function show(name,remember){
+  var cur=state.screen;
+  if(remember!==false && cur && cur!==name && screenEl(cur)) backStack.push(cur);
+  if(backStack.length>12) backStack.shift();
+  $$(".screen").forEach(function(s){s.classList.remove("on");});
+  var el=screenEl(name);
+  if(!el){ el=buildAux(name); }
+  el.classList.add("on");
+  state.screen=name;
+  var bd=el.querySelector(".body"); if(bd) bd.scrollTop=0;
+  if(location.hash!=="#"+name) history.replaceState(null,"","#"+name);
+}
+function go(name){ show(name,true); }
+function back(){
+  var prev=backStack.pop();
+  if(prev){ show(prev,false); } else { show("home",false); }
+}
+function buildAux(name){
+  var sec=document.createElement("section");
+  sec.className="screen"; sec.setAttribute("data-screen",name);
+  sec.innerHTML='<header class="appbar tall"><button class="icon-btn" data-back type="button">'+icon("back")+'</button><h1 id="auxTitle">'+name+'</h1></header><div class="body"><div class="pad" id="auxBody"></div></div>';
+  $("#app").insertBefore(sec,$(".drawer"));
+  return sec;
+}
+function renderAux(title,html){
+  var sec=screenEl("aux")||buildAux("aux");
+  $("#auxTitle",sec).textContent=title;
+  $("#auxBody",sec).innerHTML='<div class="auxlist">'+html+'</div>';
+  show("aux",true);
+}
+
+/* ---------- drawer ---------- */
+function openDrawer(){ $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); }
+function closeDrawer(){ $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); }
+
+/* ---------- sheets ---------- */
+function showSheet(title,items){
+  $("#sheetTitle").textContent=title;
+  var body=$("#sheetBody"); body.innerHTML="";
+  items.forEach(function(it){
+    var b=document.createElement("button");
+    b.type="button"; b.className="opt";
+    b.innerHTML=(it.icon?icon(it.icon):icon("chev"))+"<span>"+esc(it.label)+"</span>";
+    b.onclick=function(){ hideSheet(); if(it.action) it.action(); };
+    body.appendChild(b);
+  });
+  $("#sheet").classList.add("on"); $("#scrim").classList.add("on");
+}
+function hideSheet(){ $("#sheet").classList.remove("on"); if(!$("#drawer").classList.contains("on")) $("#scrim").classList.remove("on"); }
+
+/* ---------- OS list ---------- */
+function osFiltered(){
+  var tab=state.osTab;
+  var list=OS.filter(function(o){ return tab==="abertas" ? !o.finalizada : o.finalizada; });
+  if(state.offlineOnly) list=list.filter(function(o){return o.offline;});
+  if(state.q){
+    var q=state.q.toLowerCase();
+    list=list.filter(function(o){ return (o.id+" "+o.cliente+" "+o.endereco+" "+o.motivo).toLowerCase().indexOf(q)>=0; });
+  }
+  return list;
+}
+function renderOS(){
+  var list=osFiltered();
+  var html="";
+  if(!list.length){
+    html='<div class="empty">'+icon("assignment")+'<p>Nenhuma ordem de serviço encontrada.</p></div>';
+  } else {
+    list.forEach(function(o,idx){
+      html+='<div class="card os-card" data-os="'+OS.indexOf(o)+'">'
+        +'<div class="avatar">'+esc(o.cliente.charAt(0))+'</div>'
+        +'<div class="os-main">'
+        +'<div class="os-title">'+esc(o.id)+' - '+esc(o.finalizada?"Finalizada":o.status)+'</div>'
+        +'<div class="os-line"><span class="lbl">Cliente:</span>'+esc(o.cliente)+'</div>'
+        +'<div class="os-line">Contrato '+esc(o.contrato)+'</div>'
+        +'<div class="os-line"><span class="lbl">Agendamento:</span> '+esc(o.agendamento)+'</div>'
+        +'<div class="os-line"><span class="lbl">Motivo:</span>'+esc(o.motivo)+'</div>'
+        +'<div class="os-line"><span class="lbl">Endereço:</span> '+esc(o.endereco)+'</div>'
+        +'<div class="os-line"><span class="lbl">Status:</span>'+(o.offline?'<span class="status-off">Offline</span>':'<span class="status-on">Online</span>')+'</div>'
+        +'</div><div class="chev">'+icon("chev")+'</div></div>';
+    });
+  }
+  $("#osBody").innerHTML='<div class="pad">'+html+'</div>';
+  $("#osBody").scrollTop=0;
+}
+
+/* ---------- OS detail ---------- */
+function openOS(index){
+  var o=OS[index];
+  if(!o) return;
+  state.curOS=o; state.pane=0;
+  $("#osdSub").textContent=o.id+" ("+o.status+")";
+  renderPane(0);
+  show("osdetail",true);
+}
+function field(k,v,extra){
+  return '<div class="field"><div class="k">'+esc(k)+'</div><div class="v'+(extra||"")+'">'+v+'</div></div>';
+}
+function renderPane(p){
+  state.pane=p;
+  $$("#osdTabs button").forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-pane")===p);});
+  var o=state.curOS; if(!o) return;
+  var h="";
+  if(p===0){
+    h+=field("OS",esc(o.numero));
+    h+=field("Motivo",esc(o.motivo));
+    h+=field("Cliente",esc(o.cliente));
+    h+=field("Endereço",esc(o.endereco));
+    h+='<div class="field"><div class="k">Contato</div><div class="row"><div class="v" style="flex:1">'+esc(o.contato)+'<div class="muted tiny">'+esc(o.contato)+'</div></div><button class="copybtn" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(o.contato)+'\').catch(function(){});App.toast(\'Contato copiado.\')">Copiar</button></div></div>';
+    h+='<div class="field two"><div><div class="k">Latitude</div><div class="v">'+esc(o.lat)+'</div></div><div><div class="k">Longitude</div><div class="v">'+esc(o.lng)+'</div></div></div>';
+    h+=field("Conteúdo",esc(o.conteudo));
+    h+='<div class="field select" id="statusPick"><div><div class="k">Status</div><div class="v" style="margin-top:4px">'+esc(o.status)+'</div></div>'+icon("expand")+'</div>';
+    h+='<div class="field" style="border-bottom:0"><div class="k">Serviço Prestado</div><textarea class="textarea" placeholder="Descreva o serviço executado">'+esc("")+'</textarea></div>';
+    h+='<div style="height:8px"></div>';
+  } else if(p===1){
+    h+='<div class="hdr"><div class="avatar" style="width:52px;height:52px;flex-basis:52px;font-size:22px">'+esc(o.cliente.charAt(0))+'</div><div><div class="v">'+esc(o.cliente)+'</div><div class="k">Contrato '+esc(o.contrato)+' · 600 MEGA</div></div></div>';
+    h+='<div class="kv2"><div><div class="k">Status</div><div class="v"><span class="chip">Ativo</span></div></div><div><div class="k">Tipo</div><div class="v">Pessoa física</div></div>'
+      +'<div><div class="k">CPF/CNPJ</div><div class="v">***.421.870-**</div></div><div><div class="k">Vencimento</div><div class="v">Dia 10</div></div>'
+      +'<div><div class="k">Telefone</div><div class="v">'+esc(o.contato)+'</div></div><div><div class="k">E-mail</div><div class="v" style="font-size:13px">cliente@sgp.net.br</div></div>'
+      +'<div style="grid-column:1/-1"><div class="k">Endereço</div><div class="v">'+esc(o.endereco)+'</div></div>'
+      +'<div style="grid-column:1/-1"><div class="k">Plano</div><div class="v">600 MEGA · FTTH</div></div></div>';
+    h+='<div style="padding:14px 16px"><button class="btn amber" type="button" onclick="App.toast(\'Ligando para o cliente...\')">Ligar para o cliente</button></div>';
+  } else if(p===2){
+    h+='<div style="height:260px;position:relative;background:#e9e6df;overflow:hidden"><svg viewBox="0 0 390 260" style="position:absolute;inset:0;width:100%;height:100%"><rect width="390" height="260" fill="#e9e6df"/><g stroke="#fff" stroke-width="12"><path d="M-10 90 L400 70"/><path d="M120 0 L100 260"/><path d="M0 190 L390 170"/></g><path d="M250 260 C240 190 300 150 320 90 C340 30 300 -10 330 -40" stroke="#bcd9ee" stroke-width="18" fill="none"/></svg><div class="pin" style="left:52%;top:52%">'+icon("place")+'</div></div>';
+    h+=field("Endereço",esc(o.endereco));
+    h+='<div class="field two"><div><div class="k">Latitude</div><div class="v">'+esc(o.lat)+'</div></div><div><div class="k">Longitude</div><div class="v">'+esc(o.lng)+'</div></div></div>';
+    h+='<div style="padding:14px 16px"><button class="btn" type="button" onclick="App.toast(\'Abrindo rota no mapa...\')">Traçar rota</button></div>';
+  } else if(p===3){
+    h+='<div class="hdr"><div><div class="v">Fotos da OS</div><div class="k">'+esc(o.id)+' · 2 anexos</div></div><span class="spacer"></span><button class="btn small" style="box-shadow:none" type="button" onclick="App.toast(\'Câmera simulada.\')">'+icon("camera")+'</button></div>';
+    h+='<div class="photo-grid">';
+    for(var i=0;i<5;i++){ h+='<div class="photo" onclick="App.toast(\'Anexo simulado.\')">'+icon("camera")+'</div>'; }
+    h+='</div><div style="padding:10px 16px 30px;font-size:13px;color:#757575">Fotos do medidor, ONU e fachada. Toque em um espaço para capturar.</div>';
+  } else if(p===4){
+    h+='<div class="hdr"><div><div class="v">Lançamentos</div><div class="k">Materiais aplicados na OS</div></div></div>';
+    h+='<div class="card mats">'
+      +'<div class="mat"><div>'+icon("router")+'</div><div>Cabo drop 1 FO<small>60 m · BAIXA</small></div><div class="qtd">60 m</div></div>'
+      +'<div class="mat"><div>'+icon("tower")+'</div><div>Conector SC/APC<small>2 un · BAIXA</small></div><div class="qtd">2</div></div>'
+      +'<div class="mat"><div>'+icon("wifi")+'</div><div>ONU Huawei HG8010<small>1 un · COMODATO</small></div><div class="qtd">1</div></div>'
+      +'<div class="mat" style="border-bottom:0"><div>'+icon("router")+'</div><div>Roteador WiFi 6<small>1 un · COMODATO</small></div><div class="qtd">1</div></div></div>';
+    h+='<div style="padding:4px 16px 30px"><button class="btn" type="button" onclick="App.toast(\'Lançamento de material simulado.\')">Lançar material</button></div>';
+  } else {
+    h+='<div class="hdr"><div><div class="v">Comodato</div><div class="k">Equipamentos em comodato</div></div></div>';
+    h+='<div class="card mats">'
+      +'<div class="mat"><div>'+icon("wifi")+'</div><div>ONU Huawei HG8010<small>Série HWTC4A2B8C11</small></div><div class="qtd"><span class="chip info">Comodato</span></div></div>'
+      +'<div class="mat" style="border-bottom:0"><div>'+icon("router")+'</div><div>Roteador WiFi 6<small>Série RT6-0091822</small></div><div class="qtd"><span class="chip info">Comodato</span></div></div></div>';
+    h+='<div style="padding:4px 16px 30px"><button class="btn ghost" type="button" onclick="App.toast(\'Estorno de comodato simulado.\')">Estornar equipamento</button></div>';
+  }
+  $("#osdBody").innerHTML=h;
+  $("#osdBody").scrollTop=0;
+}
+
+/* ---------- clientes / olt / radius / provedor ---------- */
+function renderClientes(){
+  var q=($("#cliQuery").value||"").toLowerCase();
+  var html="";
+  CLIENTES.forEach(function(c){
+    if(q && (c.nome+" "+c.contrato+" "+c.cidade).toLowerCase().indexOf(q)<0) return;
+    html+='<div class="card os-card" data-cli="'+esc(c.nome)+'">'
+      +'<div class="avatar">'+esc(c.nome.charAt(0))+'</div>'
+      +'<div class="os-main"><div class="os-title">'+esc(c.nome)+'</div>'
+      +'<div class="os-line"><span class="lbl">Contrato:</span> '+esc(c.contrato)+'</div>'
+      +'<div class="os-line"><span class="lbl">Plano:</span> '+esc(c.plano)+'</div>'
+      +'<div class="os-line"><span class="lbl">Cidade:</span> '+esc(c.cidade)+'</div>'
+      +'<div style="margin-top:6px"><span class="chip'+(c.status==="Bloqueado"?" off":"")+'">'+esc(c.status)+'</span></div>'
+      +'</div><div class="chev">'+icon("chev")+'</div></div>';
+  });
+  $("#cliBody").innerHTML=html||('<div class="empty">'+icon("people")+'<p>Nenhum cliente encontrado.</p></div>');
+}
+function renderOLT(){
+  var q=($("#oltQuery").value||"").toLowerCase();
+  var html="";
+  OLTS.forEach(function(o,i){
+    if(q && (o.titulo+" "+o.tipo+" "+o.host).toLowerCase().indexOf(q)<0) return;
+    html+='<div class="card olt-card" data-olt="'+i+'">'
+      +'<div class="avatar">'+esc(o.titulo.charAt(0))+'</div>'
+      +'<div class="os-main"><div class="olt-title">'+esc(o.titulo)+'</div>'
+      +'<div class="olt-line">Tipo: '+esc(o.tipo)+'</div>'
+      +'<div class="olt-line">Nome: '+esc(o.nome)+'</div>'
+      +'<div class="olt-line">Host: '+esc(o.host)+'</div>'
+      +'<div class="olt-line">ONUs: '+esc(o.onus)+'</div>'
+      +'<div class="olt-line">PONs: '+esc(o.pons)+'</div>'
+      +'</div><button class="menu-btn" data-oltmenu="'+i+'" type="button">'+icon("more")+'</button></div>';
+  });
+  $("#oltBody").innerHTML=html||('<div class="empty">'+icon("tower")+'<p>Nenhuma OLT encontrada.</p></div>');
+}
+function renderRadius(){
+  var html="";
+  RADIUS.forEach(function(r){
+    html+='<div class="card os-card" data-radius="1">'
+      +'<div class="avatar">'+esc(r.login.charAt(0).toUpperCase())+'</div>'
+      +'<div class="os-main"><div class="os-title" style="font-size:15px">'+esc(r.login)+'</div>'
+      +'<div class="os-line"><span class="lbl">IP:</span> '+esc(r.ip)+'</div>'
+      +'<div class="os-line"><span class="lbl">MAC:</span> '+esc(r.mac)+'</div>'
+      +'<div class="os-line"><span class="lbl">Tempo:</span> '+esc(r.tempo)+'</div>'
+      +'<div style="margin-top:6px"><span class="chip '+(r.online?"":"off")+'">'+(r.online?"Online":"Offline")+'</span></div>'
+      +'</div></div>';
+  });
+  $("#radiusBody").innerHTML=html;
+}
+function renderProvedor(){
+  var html="";
+  PROVIDERS.forEach(function(p,i){
+    var active=p.name===state.prov.name;
+    html+='<div class="card" data-prov="'+i+'" style="cursor:pointer">'
+      +'<div class="row"><div class="avatar" style="width:40px;height:40px;flex-basis:40px;font-size:17px;background:'+(active?"#324153":"#90a4ae")+'">'+esc(p.name.charAt(0).toUpperCase())+'</div>'
+      +'<div style="flex:1"><div style="font-size:15px;font-weight:600;color:#212121">'+esc(p.name)+'</div>'
+      +'<div style="font-size:12px;color:#757575;word-break:break-all">'+esc(p.url)+'</div></div>'
+      +(active?'<span class="chip">Em uso</span>':'<span class="chip info">Trocar</span>')+'</div></div>';
+  });
+  $("#provBody").innerHTML=html;
+}
+function auxCTO(){
+  renderAux("CTOs",CTOS.map(function(c){
+    return '<div class="card" onclick="App.toast(\'CTO '+esc(c.nome)+'\')"><div class="avatar">'+esc(c.nome.charAt(0))+'</div><div class="os-main"><div class="olt-title">'+esc(c.nome)+'</div><div class="olt-line">Portas: '+c.portas+' · Ocupadas: '+c.ocupadas+'</div><div class="olt-line">Status: '+(c.online?"Online":"Offline")+'</div></div><div class="chev">'+icon("chev")+'</div></div>';
+  }).join(""));
+}
+function auxONU(){
+  renderAux("ONUs",ONUS.map(function(o){
+    return '<div class="card" onclick="App.toast(\'ONU '+esc(o.nome)+'\')"><div class="avatar">'+esc(o.nome.charAt(0))+'</div><div class="os-main"><div class="olt-title">'+esc(o.nome)+'</div><div class="olt-line">Série: '+esc(o.serial)+'</div><div class="olt-line">Sinal: '+esc(o.sinal)+'</div><div class="olt-line">'+esc(o.status)+'</div></div><div class="chev">'+icon("chev")+'</div></div>';
+  }).join(""));
+}
+function auxMapaFTTH(){
+  renderAux("Mapa FTTH",CTOS.map(function(c){
+    return '<div class="card"><div class="avatar">'+icon("place")+'</div><div class="os-main"><div class="olt-title">'+esc(c.nome)+'</div><div class="olt-line">'+c.ocupadas+' de '+c.portas+' portas em uso</div></div></div>';
+  }).join(""));
+}
+
+/* ---------- bindings ---------- */
+function setProvider(p){
+  state.prov=p; $("#provider").value=p.name;
+  $(".drawer-head .url").textContent="URL: "+p.url;
+  toast("Provedor "+p.name+" selecionado.");
+}
+
+function doLogin(){
+  var u=$("#user").value.trim()||"demo";
+  var p=$("#pass").value;
+  state.user=u;
+  var btn=$("#loginBtn");
+  btn.disabled=true; btn.textContent="ENTRANDO...";
+  setTimeout(function(){
+    btn.disabled=false; btn.textContent="LOGIN";
+    $("#user").value=""; $("#pass").value="";
+    backStack.length=0;
+    go("home");
+    toast("Login efetuado com sucesso!");
+  },700);
+}
+
+function bind(){
+  $("#loginBtn").addEventListener("click",doLogin);
+  $("#pass").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin();});
+  $("#user").addEventListener("keydown",function(e){if(e.key==="Enter")$("#pass").focus();});
+  $("#passToggle").addEventListener("click",function(){
+    var p=$("#pass"); p.type=p.type==="password"?"text":"password";
+    this.innerHTML=icon(p.type==="password"?"visible":"eye-off");
+  });
+  $("#providerBtn").addEventListener("click",function(){
+    showSheet("Selecione o seu provedor",PROVIDERS.map(function(p){
+      return {label:p.name+" · "+p.url,icon:"build",action:function(){setProvider(p);}};
+    }));
+  });
+  $("#homeMenu").addEventListener("click",openDrawer);
+  $("#scrim").addEventListener("click",function(){hideSheet();closeDrawer();});
+  $("#logoutBtn").addEventListener("click",function(){
+    closeDrawer(); backStack.length=0; state.curOS=null;
+    show("login",false); toast("Sessão encerrada.");
+  });
+  $("#ftthToggle").addEventListener("click",function(){
+    this.classList.toggle("open"); $("#ftthSub").classList.toggle("open");
+  });
+  $("#mapaToggle").addEventListener("click",function(){
+    this.classList.toggle("open"); $("#mapaSub").classList.toggle("open");
+  });
+  $("#osTabs").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-tab]"); if(!b) return;
+    state.osTab=b.getAttribute("data-tab");
+    $$("#osTabs button").forEach(function(x){x.classList.toggle("on",x===b);});
+    if(state.osTab==="finalizadas") state.offlineOnly=false;
+    renderOS();
+  });
+  $("#osSearchBtn").addEventListener("click",function(){
+    var s=$("#osSearch"); s.classList.toggle("on");
+    if(s.classList.contains("on")) $("#osQuery").focus();
+    else { $("#osQuery").value=""; state.q=""; renderOS(); }
+  });
+  $("#osSearchClose").addEventListener("click",function(){
+    $("#osSearch").classList.remove("on"); $("#osQuery").value=""; state.q=""; renderOS();
+  });
+  $("#osQuery").addEventListener("input",function(){ state.q=this.value; renderOS(); });
+  $("#dateBtn").addEventListener("click",function(){
+    showSheet("Período",["Hoje","Ontem","Últimos 7 dias","Este mês"].map(function(d){
+      return {label:d,icon:"calendar",action:function(){ state.date=d; $("#dateLabel").textContent=d; toast("Período: "+d); }};
+    }));
+  });
+  $("#osRefresh").addEventListener("click",function(){
+    var f=this; f.classList.add("spin");
+    setTimeout(function(){ f.classList.remove("spin"); toast("Ordens de serviço atualizadas."); },900);
+  });
+  $("#osdTabs").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-pane]"); if(!b) return;
+    renderPane(+b.getAttribute("data-pane"));
+  });
+  $("#osdBody").addEventListener("click",function(e){
+    if(!e.target.closest("#statusPick")) return;
+    var o=state.curOS;
+    showSheet("Status da OS",STATUS.concat(["Finalizada"]).map(function(s){
+      return {label:s,icon:"check",action:function(){
+        o.status=s; o.finalizada=(s==="Finalizada");
+        $("#osdSub").textContent=o.id+" ("+s+")";
+        renderPane(0); renderOS(); toast("Status alterado para "+s+".");
+      }};
+    }));
+  });
+  $("#osdSave").addEventListener("click",function(){ toast("OS salva com sucesso!"); });
+  $("#osdCheck").addEventListener("click",function(){
+    var o=state.curOS; if(o){ o.status="Em execução"; $("#osdSub").textContent=o.id+" ("+o.status+")"; }
+    toast("Check-in registrado localmente. Será sincronizado.");
+  });
+  $("#oltSearchBtn").addEventListener("click",function(){
+    var s=$("#oltSearch"); s.classList.toggle("on");
+    if(s.classList.contains("on")) $("#oltQuery").focus(); else renderOLT();
+  });
+  $("#oltSearchClose").addEventListener("click",function(){ $("#oltSearch").classList.remove("on"); $("#oltQuery").value=""; renderOLT(); });
+  $("#oltQuery").addEventListener("input",renderOLT);
+  $("#cliSearchBtn").addEventListener("click",function(){
+    var s=$("#cliSearch"); s.classList.toggle("on");
+    if(s.classList.contains("on")) $("#cliQuery").focus(); else renderClientes();
+  });
+  $("#cliSearchClose").addEventListener("click",function(){ $("#cliSearch").classList.remove("on"); $("#cliQuery").value=""; renderClientes(); });
+  $("#cliQuery").addEventListener("input",renderClientes);
+  $("#oltBody").addEventListener("click",function(e){
+    var m=e.target.closest("[data-oltmenu]");
+    var idx=m?+m.getAttribute("data-oltmenu"):null;
+    if(idx!=null){ e.stopPropagation();
+      showSheet(OLTS[idx].titulo,["PONs","ONUs","Logs da OLT","Autorizar ONU"].map(function(x){
+        return {label:x,icon:"tower",action:function(){ toast(x+": dados simulados."); }};
+      })); return; }
+    var c=e.target.closest("[data-olt]");
+    if(c){ toast("Carregando OLT "+OLTS[+c.getAttribute("data-olt")].titulo+"..."); }
+  });
+  $("#cliBody").addEventListener("click",function(e){
+    var c=e.target.closest("[data-cli]"); if(c) toast("Abrindo cliente "+c.getAttribute("data-cli")+"...");
+  });
+  $("#provBody").addEventListener("click",function(e){
+    var c=e.target.closest("[data-prov]"); if(c) setProvider(PROVIDERS[+c.getAttribute("data-prov")]);
+  });
+  $("#provAdd").addEventListener("click",function(){
+    showSheet("Novo provedor",[{label:"Informar URL manualmente",icon:"build",action:function(){toast("Cadastro de provedor simulado.");}}]);
+  });
+  document.addEventListener("click",function(e){
+    var t;
+    if((t=e.target.closest("[data-back]"))){ back(); return; }
+    if((t=e.target.closest("[data-go]"))){ go(t.getAttribute("data-go")); return; }
+    if((t=e.target.closest("[data-os]"))){ openOS(+t.getAttribute("data-os")); return; }
+    if(e.target.closest("#drawer")||e.target.closest(".appbar")||e.target.closest("#scrim")||e.target.closest(".sheet")) return;
+    if($("#drawer").classList.contains("on") && !e.target.closest("#homeMenu")) closeDrawer();
+  });
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  bind();
+  $$("[data-nav]").forEach(function(b){
+    b.addEventListener("click",function(){
+      closeDrawer();
+      var n=b.getAttribute("data-nav");
+      if(n==="cto"){ auxCTO(); return; }
+      if(n==="onu"){ auxONU(); return; }
+      if(n==="mapaftth"){ auxMapaFTTH(); return; }
+      go(n);
+    });
+  });
+  document.getElementById("restartBtn").addEventListener("click",function(){
+    backStack.length=0; state.curOS=null; state.q=""; state.offlineOnly=false;
+    $("#user").value=""; $("#pass").value=""; state.prov=PROVIDERS[0]; $("#provider").value=PROVIDERS[0].name;
+    show("login",false);
+  });
+  function onHash(){
+    var h=(location.hash||"").replace("#","");
+    if(!h) return;
+    if(h.indexOf("os-")===0){
+      var id=h.slice(3);
+      var idx=OS.findIndex(function(o){return o.id===id;});
+      if(idx>=0){ show("oslist",false); renderOS(); openOS(idx); return; }
+    }
+    if(h==="oslist"){ go("oslist"); return; }
+    if(screenEl(h)){ show(h,false); return; }
+    if(h==="cto"){ auxCTO(); return; }
+    if(h==="onu"){ auxONU(); return; }
+    if(h==="mapaftth"){ auxMapaFTTH(); return; }
+  }
+  window.addEventListener("hashchange",onHash);
+  onHash();
+}
+
+window.App={ toast:toast, go:go, openOS:function(i){openOS(i);}, renderOS:renderOS, state:state,
+  setTheme:function(){}, demo:true };
+renderOS(); renderOLT(); renderClientes(); renderRadius(); renderProvedor();
+boot();
+})();
+</script>
+</body>
+</html>
