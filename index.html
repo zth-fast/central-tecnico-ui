@@ -283,7 +283,7 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .month-main{flex:0 0 54px;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
 .month-main small{font:600 6px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
 .month-main b{font-size:24px;line-height:1;font-weight:760;letter-spacing:-.05em;margin:5px 0 3px}
-.month-main span{font-size:6.5px;color:var(--mint)}
+.month-main span{font-size:6.5px;color:var(--dim)}
 .bars{height:66px;flex:1;display:flex;align-items:flex-end;gap:5px;padding-bottom:13px;position:relative}
 .bars:after{content:"";position:absolute;left:0;right:0;bottom:13px;border-bottom:1px dashed var(--line)}
 .bar{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
@@ -506,15 +506,19 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .report-head .icon-btn svg{transform:rotate(180deg)}
 .report-head .eyebrow{font:600 6.5px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.14em;color:var(--ember2);text-transform:uppercase}
 .report-head h1{font-size:21px;letter-spacing:-.04em;margin:4px 0 0}
+.month-picker{position:relative;flex:0 0 auto;margin-left:auto;max-width:118px}
+.month-picker select{width:100%;appearance:none;-webkit-appearance:none;padding:9px 21px 9px 9px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);color:var(--text);font:650 6.6px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.02em;cursor:pointer}
+.month-picker select:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.month-picker svg{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:10px;height:10px;color:var(--dim);pointer-events:none}
 .report-hero{margin-top:14px;border-radius:18px;padding:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;background:linear-gradient(140deg,#111C29,#0A121C 60%,#171016);border:1px solid rgba(255,91,53,.22);position:relative;overflow:hidden}
 .report-hero:after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,91,53,.16);box-shadow:0 0 0 20px rgba(255,91,53,.03)}
 .app[data-theme="light"] .report-hero{background:linear-gradient(140deg,#fff,#F8F2E8 62%,#F3E9DC);border-color:rgba(227,79,42,.22)}
 .report-hero small{display:block;font:600 6px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
 .report-hero b{display:block;font-size:46px;line-height:.9;letter-spacing:-.06em;font-weight:780;margin:6px 0 4px}
-.report-hero .delta{font-size:7px;color:var(--mint);font-weight:650}
+.report-hero .period{display:block;font:500 6px/1.4 "Cascadia Mono",Consolas,monospace;color:var(--dim);letter-spacing:.03em}
 .report-hero-side{position:relative;z-index:1;text-align:right;padding-bottom:3px}
 .report-hero-side b{font-size:18px;margin:0 0 4px;letter-spacing:-.04em}
-.report-hero-side span{font:600 5.8px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.report-hero-side span{font:600 5.8px/1.45 "Cascadia Mono",Consolas,monospace;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
 .report-card{margin-top:10px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .report-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .report-card-head h2{font-size:11px;font-weight:750;letter-spacing:-.02em;margin:0}
@@ -523,16 +527,30 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .report-bars i{display:block;width:100%;max-width:22px;height:var(--h);border-radius:4px 4px 1px 1px;background:linear-gradient(180deg,var(--ember),rgba(255,91,53,.25))}
 .report-bars b{font:700 7px/1 "Cascadia Mono",Consolas,monospace;margin-top:6px}
 .report-bars em{font:500 5.5px/1 "Cascadia Mono",Consolas,monospace;color:var(--dim);font-style:normal;margin-top:4px;letter-spacing:.06em}
-.report-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
-.report-stats div{padding:10px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
-.report-stats small{display:block;font:600 5.4px/1 "Cascadia Mono",Consolas,monospace;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
-.report-stats b{display:block;font-size:15px;letter-spacing:-.03em;margin-top:6px}
-.type-row{display:flex;align-items:center;gap:9px;margin-top:10px}
-.type-row span{flex:0 0 54px;font-size:7px;color:var(--muted);font-weight:650}
-.type-row .bar-track{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}
-.app[data-theme="light"] .type-row .bar-track{background:rgba(0,0,0,.07)}
-.type-row .bar-track em{display:block;height:100%;width:var(--w);border-radius:4px;background:linear-gradient(90deg,var(--ember),rgba(255,91,53,.4))}
-.type-row b{flex:0 0 18px;text-align:right;font:700 7.5px/1 "Cascadia Mono",Consolas,monospace}
+.report-types-card{padding-bottom:4px}
+.type-accordion{border-top:1px solid var(--line)}
+.type-accordion:first-child{border-top:0}
+.type-head{display:flex;align-items:center;gap:8px;width:100%;padding:10px 0;text-align:left;font:inherit;color:inherit}
+.type-head:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:7px}
+.t-ico{flex:0 0 auto;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:var(--tint,rgba(255,255,255,.05));color:var(--tcolor,var(--muted))}
+.t-ico svg{width:12px;height:12px}
+.t-name{flex:1;min-width:0;font-size:8.5px;font-weight:750;letter-spacing:-.01em}
+.t-name small{display:block;font:500 5.6px/1.3 "Cascadia Mono",Consolas,monospace;color:var(--dim);margin-top:3px;letter-spacing:.02em}
+.t-count{font:700 9px/1 "Cascadia Mono",Consolas,monospace;color:var(--muted);margin-left:2px}
+.t-chev{flex:0 0 auto;width:12px;height:12px;color:var(--dim);transition:transform .2s}
+.type-accordion.is-open .t-chev{transform:rotate(180deg)}
+.type-body{display:none;padding:0 0 8px}
+.type-accordion.is-open .type-body{display:block}
+.type-os{display:flex;align-items:center;gap:8px;width:100%;padding:8px;margin-top:5px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);text-align:left;font:inherit;color:inherit;transition:border-color .15s,background .15s}
+.app[data-theme="light"] .type-os{background:rgba(0,0,0,.02)}
+.type-os:hover{border-color:var(--line2);background:rgba(255,91,53,.05)}
+.type-os .os-id{flex:0 0 49px;font:700 6.2px/1.3 "Cascadia Mono",Consolas,monospace;color:var(--ember2);letter-spacing:.02em}
+.type-os .os-id small{display:block;margin-top:3px;font:500 5.5px/1.2 "Cascadia Mono",Consolas,monospace;color:var(--dim);letter-spacing:.03em}
+.type-os .os-info{flex:1;min-width:0}
+.type-os .os-info b{display:block;font-size:7.4px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.type-os .os-info span{display:flex;align-items:center;gap:3px;margin-top:3px;font-size:6px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.type-os .os-info svg{flex:0 0 auto;width:8px;height:8px}
+.type-os .os-chev{flex:0 0 auto;width:11px;height:11px;color:var(--dim)}
 .report-note{margin-top:12px;text-align:center;font:500 5.8px/1.4 "Cascadia Mono",Consolas,monospace;color:var(--dim);letter-spacing:.04em}
 
 /* ---------- mapa ---------- */
@@ -994,26 +1012,15 @@ body.focus-mode .focus-exit{display:flex}
 <div class="op-card"><span class="lbl">OS do dia</span><div class="op-main"><div class="op-total"><strong>12</strong><span class="of">ordens</span></div><div class="op-split"><div class="op-metric"><b>07</b><span>abertas</span></div><div class="op-metric"><b>03</b><span>em execução</span></div></div></div><button class="op-route" id="homeRouteBtn">Ver rota<svg><use href="#i-arrow-up-right"></use></svg></button></div>
             <div class="quick-grid"><button class="quick" data-goto="orders"><svg><use href="#i-list"></use></svg><span>Ordens</span></button><button class="quick" data-goto="map"><svg><use href="#i-map"></use></svg><span>Mapa</span></button><button class="quick" id="stockBtn"><svg><use href="#i-box"></use></svg><span>Estoque</span><i class="q-dot"></i></button><button class="quick" data-goto="speed"><svg><use href="#i-gauge"></use></svg><span>Teste</span></button></div>
             <div class="section-head"><h2>Resumo do mês</h2><button class="section-more" id="monthLink">Detalhes <svg><use href="#i-chevron"></use></svg></button></div>
-            <button class="month-card card" id="monthBtn" aria-label="Ver resumo do mês"><div class="month-main"><small>Finalizadas</small><b>24</b><span>+18% no mês</span></div><div class="bars"><div class="bar"><i style="--h:44%"></i><em>01</em></div><div class="bar"><i style="--h:62%"></i><em>05</em></div><div class="bar"><i style="--h:52%"></i><em>09</em></div><div class="bar"><i style="--h:82%"></i><em>13</em></div><div class="bar"><i style="--h:70%"></i><em>17</em></div><div class="bar"><i style="--h:95%"></i><em>21</em></div><div class="bar"><i style="--h:58%"></i><em>27</em></div></div></button>
+            <button class="month-card card" id="monthBtn" aria-label="Ver resumo do mês"><div class="month-main"><small>Finalizadas</small><b id="homeMonthTotal">24</b><span id="homeMonthPeriod">01–30 nov</span></div><div class="bars" id="homeMonthBars"></div></button>
           </section>
 
           <section class="screen report" data-screen="report">
-            <div class="report-head"><button class="icon-btn" id="reportBack" aria-label="Voltar"><svg><use href="#i-chevron"></use></svg></button><div><div class="eyebrow">Novembro 2026</div><h1>Resumo do mês</h1></div></div>
-            <div class="report-hero"><div><small>Finalizadas</small><b>24</b><span class="delta">+18% vs. outubro</span></div><div class="report-hero-side"><b>1,1</b><span>por dia útil</span></div></div>
-            <div class="report-card"><div class="report-card-head"><h2>Finalizadas por semana</h2><span class="mono">24 no mês</span></div><div class="report-bars">
-              <div class="rb"><i style="--h:71%"></i><b>05</b><em>S1</em></div>
-              <div class="rb"><i style="--h:100%"></i><b>07</b><em>S2</em></div>
-              <div class="rb"><i style="--h:57%"></i><b>04</b><em>S3</em></div>
-              <div class="rb"><i style="--h:86%"></i><b>06</b><em>S4</em></div>
-              <div class="rb"><i style="--h:29%"></i><b>02</b><em>S5</em></div>
-            </div></div>
-            <div class="report-stats"><div><small>Tempo médio</small><b>1h48</b></div><div><small>SLA</small><b>96%</b></div><div><small>Reincidência</small><b>2,1%</b></div></div>
-            <div class="report-card"><div class="report-card-head"><h2>Por tipo de serviço</h2></div>
-              <div class="type-row"><span>Instalação</span><div class="bar-track"><em style="--w:46%"></em></div><b>11</b></div>
-              <div class="type-row"><span>Reparo</span><div class="bar-track"><em style="--w:33%"></em></div><b>08</b></div>
-              <div class="type-row"><span>Mudança</span><div class="bar-track"><em style="--w:21%"></em></div><b>05</b></div>
-            </div>
-            <div class="report-note">Dados de 01 a 27 de novembro · atualizado agora</div>
+            <div class="report-head"><button class="icon-btn" id="reportBack" aria-label="Voltar"><svg><use href="#i-chevron"></use></svg></button><div class="grow"><div class="eyebrow" id="reportMonthLabel">Novembro 2026</div><h1>Resumo do mês</h1></div><label class="month-picker"><select id="reportMonth" aria-label="Selecionar mês do resumo"><option value="2026-11">Novembro 2026</option></select><svg><use href="#i-chevron-down"></use></svg></label></div>
+            <div class="report-hero"><div><small>Finalizadas</small><b id="reportTotal">24</b><span class="period" id="reportRange">01 a 30 de novembro</span></div><div class="report-hero-side"><b id="reportAvg">1,0</b><span>por dia útil<br>seg–sáb</span></div></div>
+            <div class="report-card"><div class="report-card-head"><h2>Finalizadas por semana</h2><span class="mono" id="reportWeekTotal">24 no mês</span></div><div class="report-bars" id="reportWeeks"></div></div>
+            <div class="report-card report-types-card"><div class="report-card-head"><h2>Por tipo de serviço</h2><span class="mono" id="reportTypeTotal">4 tipos</span></div><div id="reportTypes"></div></div>
+            <div class="report-note" id="reportNote">Mês completo · 01 a 30 de novembro · 25 dias úteis (seg–sáb)</div>
           </section>
 
                     <section class="screen orders" data-screen="orders">
