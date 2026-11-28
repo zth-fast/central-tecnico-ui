@@ -45,6 +45,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sw{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:11px;color:#C7D4E2;cursor:pointer}
 .sw input{width:14px;height:14px;accent-color:#FF5B35;margin:0}
 .status{margin:10px 0 0;font:500 9px/1.6 'Cascadia Mono',Consolas,monospace;letter-spacing:.06em;color:#5F748A}
+.size-note{margin:0 0 2px;font-size:10.5px;line-height:1.45;color:#6E8298}
+.size-presets{display:flex;gap:5px;margin-top:7px}
+.size-presets button{flex:1;height:24px;border-radius:6px;border:1px solid rgba(166,196,226,.16);background:rgba(255,255,255,.03);color:#9FB2C6;font:600 9.5px/1 'Cascadia Mono',Consolas,monospace}
+.size-presets button.on{border-color:rgba(255,91,53,.42);background:rgba(255,91,53,.14);color:#FF8A61}
+@media (max-width:900px){.size-block{display:none}}
 .stage{position:relative;display:grid;place-items:center;min-width:0}
 .stage-badge{position:absolute;left:14px;bottom:12px;z-index:5;font:600 8px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#6E8298;background:rgba(5,8,13,.72);border:1px solid rgba(166,196,226,.14);border-radius:999px;padding:6px 10px;pointer-events:none}
 .stage-badge b{color:#C7D4E2;font-weight:600}
@@ -101,6 +106,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
       <button data-theme='auto'>Auto</button>
     </div>
     <label class='slider'><span>Texto <b id='textVal'>100%</b></span><input id='textRange' type='range' min='85' max='135' step='5' value='100'></label>
+  </section>
+
+  <section class='block size-block'>
+    <div class='block-head'><h3>Aparelho</h3><span id='sizeVal'>100%</span></div>
+    <p class='size-note'>Quanto da altura disponível o smartphone ocupa. O conteúdo acompanha a escala.</p>
+    <label class='slider'><span>Tamanho na tela</span><input id='sizeRange' type='range' min='60' max='100' step='5' value='100'></label>
+    <div class='size-presets' id='sizePresets'>
+      <button data-size='75'>75%</button>
+      <button data-size='90'>90%</button>
+      <button data-size='100' class='on'>Tela cheia</button>
+    </div>
   </section>
 
   <section class='block'>
@@ -271,6 +287,60 @@ textRange.addEventListener('input', ()=>{
   paintOverlay();
 });
 
+const sizeRange = document.getElementById('sizeRange');
+const sizeVal = document.getElementById('sizeVal');
+const sizePresets = document.getElementById('sizePresets');
+const SIZE_KEY = 'central-bench-device-size';
+
+function clampDeviceSize(value){
+  if(value === null || value === undefined || value === '') return 100;
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.max(60, Math.min(100, Math.round(n / 5) * 5)) : 100;
+}
+let deviceSize = clampDeviceSize((()=>{ try { return localStorage.getItem(SIZE_KEY); } catch(e){ return 100; } })());
+
+function syncSizeUI(){
+  sizeRange.value = String(deviceSize);
+  sizeVal.textContent = deviceSize + '%';
+  sizePresets.querySelectorAll('[data-size]').forEach(b=>b.classList.toggle('on', Number(b.dataset.size) === deviceSize));
+}
+
+function applyDeviceSize(){
+  if(!ready()) return;
+  const stage = document.querySelector('.stage');
+  let dev = null;
+  try { dev = D().querySelector('.device'); } catch(e) {}
+  if(!stage || !dev) return;
+  const sw = stage.clientWidth;
+  const sh = stage.clientHeight;
+  if(window.innerWidth <= 900 || sw <= 620){
+    dev.style.transform = '';
+    return;
+  }
+  const pad = 24;
+  const targetH = Math.max(260, (sh - pad) * deviceSize / 100);
+  const targetW = Math.max(220, sw - pad);
+  const k = Math.min(targetH / dev.offsetHeight, targetW / dev.offsetWidth, 2.2);
+  dev.style.transformOrigin = 'center center';
+  dev.style.transform = 'scale(' + k.toFixed(4) + ')';
+  if(opts.grid || opts.safe || opts.targets) paintOverlay();
+  paintDeviceBadge();
+}
+
+function setDeviceSize(value, persist = true){
+  deviceSize = clampDeviceSize(value);
+  syncSizeUI();
+  applyDeviceSize();
+  if(persist){ try { localStorage.setItem(SIZE_KEY, String(deviceSize)); } catch(e) {} }
+}
+
+sizeRange.addEventListener('input', ()=>setDeviceSize(sizeRange.value));
+sizePresets.addEventListener('click', e=>{
+  const b = e.target.closest('[data-size]');
+  if(b) setDeviceSize(b.dataset.size);
+});
+syncSizeUI();
+
 ['grid','safe','targets','slow'].forEach(id=>{
   document.getElementById(id).addEventListener('change', e=>{
     opts[id] = e.target.checked;
@@ -372,6 +442,7 @@ function onReady(){
   try {
     if(!ready()) throw new Error('sem acesso');
     errorBox.hidden = true;
+    applyDeviceSize();
     if(!readout){
       readout = setInterval(()=>{
         try {
@@ -412,9 +483,9 @@ function paintDeviceBadge() {
   } catch (e) {}
   badge.innerHTML = 'Galaxy S25+ · <b>480 × 1040 dp</b> · 19,5:9 · 3x' + (scale ? ' · escala ' + scale + '%' : '');
 }
-frame.addEventListener('load', () => setTimeout(paintDeviceBadge, 150));
-window.addEventListener('resize', paintDeviceBadge);
-setTimeout(paintDeviceBadge, 900);
+frame.addEventListener('load', () => setTimeout(()=>{ applyDeviceSize(); paintDeviceBadge(); }, 150));
+window.addEventListener('resize', ()=>{ applyDeviceSize(); paintDeviceBadge(); });
+setTimeout(()=>{ applyDeviceSize(); paintDeviceBadge(); }, 900);
 
 (function liveReload() {
   const frame = document.getElementById('frame');

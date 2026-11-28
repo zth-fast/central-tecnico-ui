@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>APP FTTH TÉCNICO · interface original em versão web</title>
+<style>
+:root{--bg:#0E1013;--surface:#171A1F;--surfaceAlt:#20242B;--border:#2A2F37;--primary:#F97316;--primaryDark:#C2560B;--text:#EDEFF2;--muted:#98A1AC;--green:#22C55E;--red:#EF4444;--blue:#3B82F6;--amber:#F59E0B;--ciano:#22D3EE;--onPrimary:#fff;--scrim:rgba(0,0,0,.55)}
+[data-theme="claro"]{--bg:#F1F3F7;--surface:#fff;--surfaceAlt:#E8ECF2;--border:#D3DAE4;--primary:#E2570B;--primaryDark:#B84308;--text:#11161D;--muted:#5A6472;--green:#15803D;--red:#CF2D2D;--blue:#1D4ED8;--amber:#A85B04;--ciano:#0E7490;--onPrimary:#fff;--scrim:rgba(30,40,55,.35)}
+[data-theme="oled"]{--bg:#000;--surface:#080808;--surfaceAlt:#141414;--border:#262626;--text:#F4F6F8;--muted:#9AA3AE;--blue:#60A5FA;--amber:#FBBF24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:#07090c;color:#dfe7ef;font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;gap:48px;padding:28px 24px;background-image:radial-gradient(900px 520px at 18% 0%,rgba(249,115,22,.10),transparent 60%),radial-gradient(700px 500px at 90% 100%,rgba(59,130,246,.08),transparent 60%)}
+.intro{width:330px;flex:0 0 auto}
+.intro-brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.intro-brand img{width:38px;height:38px;border-radius:10px}
+.intro-brand b{display:block;font-size:12px;letter-spacing:.14em;color:#fff}
+.intro-brand span{display:block;font-size:11.5px;color:#7f8b99;margin-top:2px}
+.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8b98a8;margin-bottom:14px}
+.kicker i{width:22px;height:1px;background:#F97316}
+.intro h1{margin:0 0 14px;font-size:31px;line-height:1.16;font-weight:700;color:#f3f6fa;letter-spacing:-.02em}
+.intro h1 em{font-style:normal;color:#F97316}
+.intro p{margin:0 0 18px;font-size:13.5px;line-height:1.6;color:#94a1b0}
+.demo-notes{display:grid;gap:10px;margin-bottom:22px}
+.note-item{display:flex;gap:10px;align-items:flex-start}
+.note-item .num{font-family:"Cascadia Mono",Consolas,monospace;font-size:10px;color:#F97316;padding-top:2px}
+.note-item b{display:block;font-size:12.5px;color:#e7edf4;font-weight:600}
+.note-item span{display:block;font-size:11.5px;color:#8794a3;line-height:1.45;margin-top:1px}
+.intro-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ghost-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:9px;border:1px solid #26303a;background:#0d1116;color:#cfd9e4;font-size:12px;cursor:pointer;font-family:inherit}
+.ghost-btn:hover{border-color:#3a4756}
+.ghost-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.intro .meta{margin-top:22px;font-size:10.5px;line-height:1.6;color:#5f6b79;font-family:"Cascadia Mono",Consolas,monospace}
+.intro a{color:#F97316;text-decoration:none}
+.device-wrap{position:relative;flex:0 0 auto}
+.device-glow{position:absolute;inset:8% 4%;border-radius:60px;background:radial-gradient(circle at 50% 30%,rgba(249,115,22,.22),transparent 62%);filter:blur(40px)}
+.device{position:relative;width:min(420px,94vw);height:min(880px,92vh);min-height:620px;border-radius:46px;background:#06080b;padding:9px;box-shadow:0 0 0 1px #2b323b,0 0 0 6px #0b0e12,0 34px 80px rgba(0,0,0,.65);display:flex}
+.app{position:relative;flex:1;border-radius:38px;overflow:hidden;background:var(--bg);color:var(--text);display:flex;flex-direction:column;font-size:calc(14px * var(--ts,1));transition:background .2s,color .2s}
+.notch{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#05070a;box-shadow:inset 0 0 0 2px #10151a;z-index:60}
+.statusbar{flex:0 0 auto;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:11px;color:var(--text);opacity:.9;font-weight:500;letter-spacing:.02em;z-index:40}
+.statusbar .right{display:flex;align-items:center;gap:6px}
+.statusbar svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8}
+.statusbar .sb-pct{font-size:10px}
+.gesture{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:120px;height:4px;border-radius:4px;background:var(--text);opacity:.35;z-index:70;pointer-events:none}
+.screens{position:relative;flex:1;min-height:0;overflow:hidden}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg);overflow:hidden}
+.screen.on{display:flex;animation:fadein .18s ease-out}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:20px}
+.scroll::-webkit-scrollbar{display:none}
+.appbar{flex:0 0 auto;display:flex;align-items:center;gap:2px;padding:4px 6px;min-height:52px}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:0;background:none;color:var(--text);cursor:pointer;flex:0 0 auto}
+.appbar .icon-btn:active{background:var(--surfaceAlt)}
+.icon-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.appbar h1{margin:0;font-size:1.3em;font-weight:500;line-height:1.2}
+.appbar .grow{flex:1;min-width:0}
+.appbar .sub{display:block;font-size:.8em;color:var(--muted);font-weight:400;margin-top:1px}
+.title-pill{margin:0 auto;background:var(--surfaceAlt);border-radius:20px;padding:7px 18px;font-size:1.08em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.badge{position:absolute;top:3px;right:4px;min-width:15px;height:15px;border-radius:9px;background:var(--primary);color:#fff;font-size:9px;display:grid;place-items:center;padding:0 3px;font-weight:700}
+.rel{position:relative}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.card.pad{padding:14px}
+.muted{color:var(--muted)}
+.row{display:flex;align-items:center;gap:8px}
+.grow{flex:1;min-width:0}
+.mono{font-family:"Cascadia Mono",Consolas,monospace}
+.divider{height:1px;background:var(--border);border:0;margin:12px 0}
+.btn{border:0;border-radius:10px;min-height:44px;padding:0 18px;font-size:1em;font-weight:500;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.btn-fill{background:var(--primary);color:var(--onPrimary)}
+.btn-out{background:transparent;color:var(--primary);border:1px solid var(--border)}
+.btn-text{background:none;color:var(--primary);min-height:36px;padding:0 12px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:20px;font-size:.78em;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.chip svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.82em;color:var(--muted);margin:0 0 6px 2px;font-weight:500}
+.input{width:100%;height:48px;border-radius:10px;border:1px solid transparent;background:var(--surfaceAlt);color:var(--text);padding:0 14px;font-size:1em;font-family:inherit;outline:none}
+.input:focus{border-color:var(--primary)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap svg{position:absolute;left:12px;width:19px;height:19px;fill:none;stroke:var(--muted);stroke-width:1.9;pointer-events:none}
+.input-wrap .input{padding-left:40px}
+.input-wrap .trail{position:absolute;right:6px;width:36px;height:36px;border:0;background:none;color:var(--muted);border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.input-wrap .trail svg{position:static;width:19px;height:19px}
+.boot{align-items:center;justify-content:center;background:var(--bg);overflow:hidden}
+.boot .halo{position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(249,115,22,.18);animation:pulse 3s ease-out infinite}
+.boot .halo.b{width:420px;height:420px;animation-delay:.6s}
+@keyframes pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+.boot-center{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.boot-center img{width:92px;height:92px;border-radius:22px;box-shadow:0 18px 40px rgba(249,115,22,.28)}
+.boot-word{font-size:1.5em;font-weight:800;letter-spacing:.02em}
+.boot-word span{display:block;text-align:center;font-size:.72em;letter-spacing:.34em;color:var(--muted);font-weight:600;margin-top:2px}
+.boot-line{font-size:.82em;color:var(--muted)}
+.boot-foot{position:absolute;left:24px;right:24px;bottom:28px}
+.boot-status{display:flex;justify-content:space-between;font-size:.78em;color:var(--muted);margin-bottom:8px}
+.boot-bar{height:3px;border-radius:3px;background:var(--surfaceAlt);overflow:hidden}
+.boot-bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .2s linear}
+.boot-skip{margin:16px auto 0;display:block;background:none;border:0;color:var(--muted);font-size:.8em;cursor:pointer;text-decoration:underline;font-family:inherit}
+.login{padding:0 24px}
+.login-top{display:flex;align-items:center;justify-content:space-between;margin:18px 0 0}
+.login-brand{display:flex;align-items:center;gap:10px;font-size:.8em;font-weight:700;letter-spacing:.14em}
+.login-brand img{width:28px;height:28px;border-radius:8px}
+.version-chip{font-size:.72em;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:4px 9px}
+.login-hero{margin:38px 0 24px}
+.login-hero h1{margin:0;font-size:2.5em;line-height:1.02;letter-spacing:-.03em;font-weight:800}
+.login-hero h1 span{color:var(--primary)}
+.login-hero p{margin:10px 0 0;font-size:.85em;color:var(--muted)}
+.provider-btn{width:100%;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font-family:inherit;color:var(--text);margin-bottom:20px}
+.provider-btn .ico{width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary);display:grid;place-items:center;flex:0 0 auto}
+.provider-btn .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.provider-btn .lbl{display:block;font-size:.72em;color:var(--muted)}
+.provider-btn .nm{display:block;font-size:.98em;font-weight:600;margin-top:2px}
+.provider-btn .chg{margin-left:auto;font-size:.7em;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.login .btn-fill{width:100%;height:50px;font-size:1.02em;font-weight:600;margin-top:6px}
+.login-foot{margin-top:auto;padding:22px 0 26px;font-size:.75em;line-height:1.6;color:var(--muted)}
+.login-foot b{color:var(--text);font-weight:600}
+.home-body{padding:0 12px 10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:center;min-height:78px;cursor:pointer}
+.stat .top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.stat .name{font-size:.78em;color:var(--muted);line-height:1.15}
+.stat .val{font-size:1.7em;font-weight:700;line-height:1.1;margin-top:4px}
+.stat .foot{font-size:.68em;color:var(--muted);margin-top:2px}
+.stat svg.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.stat .side{color:var(--primary)}
+.row2{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin-top:8px}
+.date-card{padding:12px;min-height:118px;display:flex;flex-direction:column;justify-content:center}
+.date-card .wd{color:var(--primary);font-weight:700;font-size:.9em}
+.date-card .d{font-size:3.6em;font-weight:300;line-height:1.05;margin:2px 0 4px}
+.date-card .sub{font-size:.78em;color:var(--muted)}
+.stock-card{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;min-height:74px}
+.stock-card svg{width:28px;height:28px;fill:none;stroke:var(--primary);stroke-width:1.8;flex:0 0 auto}
+.stock-card b{font-size:1.15em;flex:1}
+.stock-card .chev{color:var(--muted)}
+.resumo{padding:12px;margin-top:8px}
+.resumo h3{margin:0 0 8px;font-size:1em;font-weight:700}
+.bar-row{margin-bottom:8px}
+.bar-row .lbl{display:flex;justify-content:space-between;font-size:.78em;color:var(--muted);margin-bottom:3px}
+.bar{height:8px;border-radius:5px;background:var(--surfaceAlt);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary);border-radius:5px}
+.resumo .more{display:flex;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--primary);font-size:.85em;width:100%;padding:6px 0 0;cursor:pointer;font-family:inherit}
+.banner-off{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--amber) 14%,transparent);color:var(--amber);padding:8px 12px;font-size:.8em;border-bottom:1px solid color-mix(in srgb,var(--amber) 25%,transparent)}
+.banner-off svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .22s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:min(310px,86%);background:var(--bg);z-index:90;transform:translateX(-102%);transition:transform .25s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;border-right:1px solid var(--border);padding-top:8px}
+.drawer.on{transform:none}
+.drawer .who{display:flex;gap:12px;align-items:center;padding:18px 16px 16px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--surfaceAlt);display:grid;place-items:center;font-size:1.5em;font-weight:700;flex:0 0 auto}
+.who b{display:block;font-size:1.05em}
+.who span{display:block;font-size:.82em;color:var(--muted)}
+.who .url{font-size:.72em;color:var(--muted);margin-top:1px;word-break:break-all}
+.drawer nav{flex:1;overflow-y:auto;padding-bottom:8px}
+.drawer .item{display:flex;align-items:center;gap:16px;padding:13px 18px;font-size:.95em;color:var(--text);cursor:pointer;border:0;background:none;width:100%;text-align:left;font-family:inherit}
+.drawer .item:hover{background:var(--surfaceAlt)}
+.drawer .item svg{width:21px;height:21px;fill:none;stroke:var(--muted);stroke-width:1.9;flex:0 0 auto}
+.drawer .item.red{color:var(--red)}
+.drawer .item.red svg{stroke:var(--red)}
+.drawer .sep{height:1px;background:var(--border);margin:6px 0}
+.tabs{flex:0 0 auto;display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border);gap:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;background:none;border:0;color:var(--muted);padding:12px 14px;font-size:.9em;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;font-family:inherit;white-space:nowrap}
+.tabs button.on{color:var(--primary);border-bottom-color:var(--primary)}
+.tabs.icons button{width:52px;padding:12px 0;display:grid;place-items:center}
+.tabs.icons svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9}
+.pane{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:none;padding-bottom:16px}
+.pane::-webkit-scrollbar{display:none}
+.pane.on{display:block}
+.period{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--surface);border-bottom:1px solid var(--border);font-size:.82em;color:var(--text)}
+.period svg{width:16px;height:16px;fill:none;stroke:var(--primary);stroke-width:2}
+.period .hoje{color:var(--primary);font-weight:700;font-size:.85em;letter-spacing:.06em;margin-left:auto;background:none;border:0;cursor:pointer;font-family:inherit}
+.period .edit{color:var(--muted)}
+.searchbar{padding:10px 12px}
+.searchbar .input-wrap .input{height:44px}
+.lista{padding:10px 12px 90px}
+.grupo{margin-bottom:10px}
+.grupo-head{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;cursor:pointer}
+.grupo-head b{display:block;font-size:.95em}
+.grupo-head span{display:block;font-size:.76em;color:var(--muted);margin-top:1px}
+.grupo-head svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;transition:transform .2s}
+.grupo.open .grupo-head svg{transform:rotate(180deg)}
+.grupo-body{display:none;padding-top:8px}
+.grupo.open .grupo-body{display:block}
+.os-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:9px;cursor:pointer;position:relative}
+.os-card .prio{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:.72em;font-weight:700;border:1px solid}
+.os-card .prio svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.4}
+.os-card .head{display:flex;align-items:center;gap:10px}
+.os-card .letter{width:40px;height:40px;border-radius:50%;background:var(--surfaceAlt);display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.os-card .ttl{font-weight:700;font-size:1.02em;line-height:1.2}
+.os-card .st{font-size:.8em;font-weight:600;margin-top:2px}
+.os-card .line{display:flex;gap:7px;align-items:flex-start;font-size:.84em;color:var(--text);margin-top:7px;line-height:1.35}
+.os-card .line svg{width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:1.9;flex:0 0 auto;margin-top:1px}
+.os-card .line.dim{color:var(--muted)}
+.os-card .foot{display:flex;gap:7px;align-items:flex-start;font-size:.84em;margin-top:7px;line-height:1.35}
+.os-card .foot svg{width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:1.9;flex:0 0 auto;margin-top:1px}
+.atraso{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:.68em;font-weight:700;background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 45%,transparent);margin-left:8px}
+.os-top{display:flex;align-items:center;gap:6px;padding:4px 6px}
+.os-top .ttl{flex:1;min-width:0}
+.os-top .ttl b{display:block;font-size:1.05em;font-weight:700}
+.os-top .ttl span{display:block;font-size:.78em;color:var(--muted);margin-top:1px}
+.panel{padding:14px}
+.info-line{display:flex;gap:10px;padding:7px 0;font-size:.9em;line-height:1.4}
+.info-line .k{width:76px;flex:0 0 auto;color:var(--muted);font-size:.86em;padding-top:1px}
+.info-line .v{flex:1;min-width:0;word-break:break-word}
+.info-line .copy{color:var(--muted);background:none;border:0;padding:0 2px;cursor:pointer}
+.info-line .copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.section-title{font-size:.78em;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);font-weight:700;margin:18px 0 8px}
+.modelo-chips{display:flex;flex-wrap:wrap;gap:6px}
+.modelo-chips button{padding:7px 11px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.8em;cursor:pointer;font-family:inherit}
+.modelo-chips button:active{border-color:var(--primary);color:var(--primary)}
+.textarea{width:100%;min-height:110px;border-radius:10px;border:1px solid var(--border);background:var(--surfaceAlt);color:var(--text);padding:12px;font-family:inherit;font-size:.95em;line-height:1.45;resize:vertical;outline:none}
+.textarea:focus{border-color:var(--primary)}
+.checkin{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--green) 12%,transparent);border:1px solid color-mix(in srgb,var(--green) 35%,transparent);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.84em;color:var(--green)}
+.checkin svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+.checkin.pending{background:color-mix(in srgb,var(--amber) 12%,transparent);border-color:color-mix(in srgb,var(--amber) 35%,transparent);color:var(--amber)}
+.attach-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.attach{position:relative;aspect-ratio:1.35;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,#243040,#10161e);display:grid;place-items:center;color:#7f8b99}
+.attach img{width:100%;height:100%;object-fit:cover}
+.attach .tag{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:.62em;padding:2px 6px;border-radius:4px}
+.photo-mock{width:100%;height:100%;background:radial-gradient(circle at 30% 25%,#3a4c63,#1a2431 60%,#0d141c)}
+.sign-wrap{border:1px dashed var(--border);border-radius:12px;background:var(--surface);height:220px;position:relative;overflow:hidden}
+.sign-wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sign-hint{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.85em;pointer-events:none}
+.estoque-local{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:.92em;font-weight:700}
+.estoque-local svg{width:18px;height:18px;fill:none;stroke:var(--primary);stroke-width:1.9}
+.estoque-local span{margin-left:auto;font-size:.72em;color:var(--muted);font-weight:500}
+.prod{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--border)}
+.prod:last-child{border-bottom:0}
+.prod .code{font-family:"Cascadia Mono",Consolas,monospace;font-size:.72em;color:var(--muted)}
+.prod .nm{font-size:.9em;line-height:1.25}
+.prod .qtd{margin-left:auto;text-align:right;flex:0 0 auto}
+.prod .qtd b{display:block;font-size:1em;font-weight:700;font-family:"Cascadia Mono",Consolas,monospace}
+.prod .qtd span{font-size:.66em;color:var(--muted)}
+.prod .qtd.zero b{color:var(--red)}
+.speed-tabs{display:flex;gap:3px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:3px;margin:0 16px 12px}
+.speed-tabs button{flex:1;height:34px;border:0;background:none;border-radius:9px;color:var(--muted);font-size:.82em;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:inherit}
+.speed-tabs button.on{background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary);border:1px solid color-mix(in srgb,var(--primary) 38%,transparent)}
+.speed-tabs svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.gauge-wrap{padding:8px 18px 0;display:flex;flex-direction:column;align-items:center}
+.gauge{width:100%;max-width:290px;aspect-ratio:1.55;position:relative}
+.gauge svg{width:100%;height:100%;overflow:visible}
+.gauge .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:8%}
+.gauge .num{font-size:2.5em;font-weight:300;line-height:1;font-family:"Cascadia Mono",Consolas,monospace}
+.gauge .unit{font-size:.76em;color:var(--muted);margin-top:3px;letter-spacing:.08em}
+.gauge .phase{font-size:.8em;color:var(--primary);font-weight:600;margin-top:2px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px 0}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 11px;text-align:center}
+.metric b{display:block;font-family:"Cascadia Mono",Consolas,monospace;font-size:1.1em}
+.metric span{font-size:.7em;color:var(--muted)}
+.speed-res{padding:14px 18px 24px}
+.res-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}
+.res-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.85em;border-bottom:1px solid var(--border)}
+.res-row:last-child{border-bottom:0}
+.res-row b{font-family:"Cascadia Mono",Consolas,monospace;font-weight:600}
+.report-head{padding:16px;margin:14px}
+.report-head .mes{color:var(--primary);font-weight:700;font-size:.9em}
+.report-head .big{font-size:2.6em;font-weight:700;line-height:1.05;margin-top:4px}
+.report-head .big span{font-size:.4em;font-weight:400;color:var(--muted);margin-left:6px}
+.report-head .sub{font-size:.9em;color:var(--muted);margin-top:2px}
+.motivo{margin:0 14px 8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.motivo-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.motivo-head>svg{width:20px;height:20px;fill:none;stroke:var(--primary);stroke-width:1.9}
+.motivo-head b{display:block;font-size:.92em}
+.motivo-head span{display:block;font-size:.75em;color:var(--muted)}
+.motivo-head .count{margin-left:auto;background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary);font-weight:700;font-size:.85em;border-radius:20px;padding:3px 10px}
+.motivo-list{display:none;padding:0 14px 10px}
+.motivo.open .motivo-list{display:block}
+.mo-item{display:flex;gap:8px;padding:9px 0;border-top:1px solid var(--border);font-size:.84em;align-items:center}
+.mo-item svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:1.9;flex:0 0 auto}
+.mo-item .grow b{display:block;font-weight:600}
+.mo-item .grow span{display:block;font-size:.78em;color:var(--muted);font-family:"Cascadia Mono",Consolas,monospace}
+.notif-list{padding:8px 12px 20px}
+.notif{display:flex;gap:10px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin-bottom:8px;cursor:pointer}
+.notif.unread{border-color:color-mix(in srgb,var(--primary) 40%,transparent)}
+.notif .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surfaceAlt);color:var(--muted);flex:0 0 auto}
+.notif.unread .ico{background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary)}
+.notif .ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9}
+.notif b{display:block;font-size:.9em;font-weight:600}
+.notif span{display:block;font-size:.78em;color:var(--muted);margin-top:2px;line-height:1.35}
+.notif .t{font-size:.7em;color:var(--muted);margin-top:4px}
+.map{position:relative;flex:1;background:#0c1117;overflow:hidden}
+[data-theme="claro"] .map{background:#dfe6ee}
+.map .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(120,140,160,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,160,.12) 1px,transparent 1px);background-size:38px 38px}
+.map .road{position:absolute;background:rgba(120,140,160,.22);border-radius:3px}
+.pin{position:absolute;width:26px;height:26px;transform:translate(-50%,-100%);cursor:pointer;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700}
+.pin svg{position:absolute;width:26px;height:26px;fill:currentColor;stroke:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.pin b{position:relative;transform:translateY(-4px)}
+.map-card{position:absolute;left:12px;right:12px;bottom:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sheet-scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .2s;z-index:100}
+.sheet-scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:var(--surface);border-radius:18px 18px 0 0;transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);z-index:110;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.sheet.on{transform:none}
+.sheet .grab{width:34px;height:4px;border-radius:3px;background:var(--border);margin:10px auto 4px;flex:0 0 auto}
+.sheet h2{margin:6px 18px 4px;font-size:1.22em;font-weight:700}
+.sheet .sub{margin:0 18px 12px;font-size:.82em;color:var(--muted)}
+.sheet .content{overflow-y:auto;padding:0 18px 18px;scrollbar-width:none}
+.sheet .content::-webkit-scrollbar{display:none}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--border);cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt .ic{width:36px;height:36px;border-radius:10px;background:var(--surfaceAlt);display:grid;place-items:center;color:var(--muted);flex:0 0 auto}
+.opt .ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9}
+.opt b{display:block;font-size:.95em;font-weight:500}
+.opt span{display:block;font-size:.76em;color:var(--muted);margin-top:1px}
+.opt .check{margin-left:auto;color:var(--primary);opacity:0}
+.opt.sel .check{opacity:1}
+.opt.sel .ic{background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary)}
+.opt .check svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4}
+.scale-row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.scale-row input[type=range]{flex:1;accent-color:var(--primary)}
+.scale-row b{font-family:"Cascadia Mono",Consolas,monospace;font-size:.85em;width:44px;text-align:right}
+.sheet .foot{padding:12px 18px 20px;border-top:1px solid var(--border)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.stepper button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4}
+.stepper b{min-width:18px;text-align:center;font-family:"Cascadia Mono",Consolas,monospace}
+.snack{position:absolute;left:14px;right:14px;bottom:16px;background:var(--surfaceAlt);color:var(--text);border-radius:8px;padding:13px 16px;font-size:.85em;z-index:130;transform:translateY(140%);transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+[data-theme="claro"] .snack{background:#232B36;color:#fff}
+.snack.on{transform:none}
+.app svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.stat svg{width:16px;height:16px}
+.statusbar svg{width:13px;height:13px}
+.gauge svg{width:100%;height:100%}
+.pin svg{width:26px;height:26px;stroke:none;fill:currentColor}
+.hide{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
+@media (max-width:900px){.intro{display:none}body{padding:10px}.device{width:min(430px,100vw);height:min(900px,96vh)}}
+@media (max-width:520px){.device{border-radius:0;height:100vh;width:100vw;padding:0;box-shadow:none}.app{border-radius:0}.device-glow{display:none}body{padding:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6Z"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4.2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+<symbol id="i-calendar-edit" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l5-2 3 3-5 2Z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 3.4-6 8-6s7.4 2 8 6"/></symbol>
+<symbol id="i-group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 19c.5-3 2.7-4.6 6.5-4.6s6 1.6 6.5 4.6"/><path d="M16 5.4a3 3 0 0 1 0 5.6M18 14.8c2.4.5 3.7 1.9 4 4.2"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 15 3-3 2.5 2.5L16 11l3 4"/><circle cx="8.5" cy="9" r="1.2"/></symbol>
+<symbol id="i-assignment" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2.8h6V4M8 10h8M8 14h8M8 18h5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4v10l-8 4-8-4V7Z"/><path d="m4 7 8 4 8-4M12 11v10"/></symbol>
+<symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 13 4-4"/><circle cx="12" cy="18" r="6"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v5l3 2"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h12l-2 4 2 4H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20c3-1 4-4 4-7V4h9v9c0 3 1 6 4 7"/><path d="M8 8h9M8 11h9"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="m15 8 4 4-4 4M19 12H9"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17v.01"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></symbol>
+<symbol id="i-desc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-loc" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-event" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+<symbol id="i-build" viewBox="0 0 24 24"><path d="m14.5 6.5 3-3 3 3-3 3-3-3Z"/><path d="m4 20 8-8"/><path d="m4 20-1.5-4L9 9.5l2.5 2.5L5 19.5 4 20Z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 3.8M6.5 6.7A17 17 0 0 0 2 12s3.5 6 10 6a10 10 0 0 0 4.2-.9"/></symbol>
+<symbol id="i-dns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15l-1 5Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M18 18H7a4 4 0 0 1-.7-7.9A6 6 0 0 1 17 8.5a3.5 3.5 0 0 1 1 2.1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+<symbol id="i-verified" viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 15.5a6 6 0 0 1 7 0M12 19h.01"/></symbol>
+<symbol id="i-signature" viewBox="0 0 24 24"><path d="M3 17c3 0 4-11 7-11s1 9 4 9 3-5 6-5"/><path d="M3 21h18"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 13 4-4"/><circle cx="12" cy="18" r="6"/></symbol>
+</defs></svg>
+<div class="intro">
+  <div class="intro-brand"><img src="assets/original/icon.png" alt=""><div><b>APP FTTH TÉCNICO</b><span>interface original · versão web</span></div></div>
+  <div class="kicker"><i></i> Reprodução navegável</div>
+  <h1>A interface que<br><em>já está na rua.</em></h1>
+  <p>Uma cópia web do aplicativo original (1.0.16) para comparar com a nova identidade. Usuário, senha e banco de dados são simulados — nada sai do navegador.</p>
+  <div class="demo-notes">
+    <div class="note-item"><span class="num">01</span><div><b>Fluxo do original</b><span>Login com provedor, painel com datas e atrasos, fila de OS por período.</span></div></div>
+    <div class="note-item"><span class="num">02</span><div><b>OS completa</b><span>Oito abas: OS, cliente, equipe, mapa, anexos, assinatura, lançamentos e comodato.</span></div></div>
+    <div class="note-item"><span class="num">03</span><div><b>Material de apoio</b><span>Estoque, teste de velocidade, relatório do mês, notificações e temas.</span></div></div>
+  </div>
+  <div class="intro-actions">
+    <button class="ghost-btn" id="restartBtn"><svg><use href="#i-refresh"></use></svg>Reiniciar</button>
+    <a class="ghost-btn" href="index.html?embed=1"><svg><use href="#i-external"></use></svg>Ver a nova versão</a>
+  </div>
+  <div class="meta">APP FTTH TÉCNICO · v1.0.16<br>reprodução da interface · dados simulados</div>
+</div>
+<main class="device-wrap">
+  <div class="device-glow"></div>
+  <div class="device">
+    <div class="notch"></div>
+    <div class="app" id="app" data-theme="escuro" style="--ts:1">
+      <div class="statusbar"><span>12:00</span><span class="right"><svg><use href="#i-wifi"></use></svg><span class="sb-pct">85%</span><svg><use href="#i-lock"></use></svg></span></div>
+      <div class="screens" id="screens">
+        <section class="screen boot on" data-screen="boot">
+          <div class="halo"></div><div class="halo b"></div>
+          <div class="boot-center">
+            <img src="assets/original/icon.png" alt="APP FTTH TÉCNICO">
+            <div class="boot-word">APP FTTH<span>TÉCNICO</span></div>
+            <div class="boot-line">Suporte de campo · SGP</div>
+          </div>
+          <div class="boot-foot">
+            <div class="boot-status"><span id="bootMsg">Carregando recursos…</span><span id="bootPct">0%</span></div>
+            <div class="boot-bar"><i id="bootBar"></i></div>
+            <button class="boot-skip" id="bootSkip">Entrar agora</button>
+          </div>
+        </section>
+        <section class="screen login" data-screen="login">
+          <div class="login-top"><div class="login-brand"><img src="assets/original/icon.png" alt="">APP FTTH TÉCNICO</div><span class="version-chip">v1.0.16</span></div>
+          <div class="login-hero"><h1>Suporte<br><span>técnico</span></h1><p>Acesso restrito à equipe de campo.</p></div>
+          <button class="provider-btn" id="providerBtn"><span class="ico"><svg><use href="#i-dns"></use></svg></span><span><span class="lbl">Provedor</span><span class="nm">FAST CONNECT TELECOM</span></span><span class="chg">ALTERAR</span></button>
+          <form id="loginForm" autocomplete="off">
+            <div class="field"><label for="userInput">Usuário</label><div class="input-wrap"><svg><use href="#i-person"></use></svg><input class="input" id="userInput" value="thiago" aria-label="Usuário"></div></div>
+            <div class="field"><label for="passInput">Senha</label><div class="input-wrap"><svg><use href="#i-lock"></use></svg><input class="input" id="passInput" type="password" value="demo1234" aria-label="Senha"><button class="trail" type="button" id="eyeBtn" aria-label="Mostrar senha"><svg><use href="#i-eye"></use></svg></button></div></div>
+            <button class="btn btn-fill" type="submit" id="loginBtn">Acessar</button>
+          </form>
+          <div class="login-foot">Ambiente seguro · <b>v1.0.16</b><br>Dados simulados para visualização da interface.</div>
+        </section>
+        <section class="screen home" data-screen="home">
+          <header class="appbar">
+            <button class="icon-btn" id="menuBtn" aria-label="Menu"><svg><use href="#i-menu"></use></svg></button>
+            <div class="title-pill">APP FTTH TÉCNICO</div>
+            <button class="icon-btn" id="themeBtn" aria-label="Aparência"><svg><use href="#i-moon" id="themeIcon"></use></svg></button>
+            <button class="icon-btn rel" id="notifBtn" aria-label="Notificações"><svg><use href="#i-bell"></use></svg><span class="badge" id="notifBadge">3</span></button>
+          </header>
+          <div class="scroll" id="homeScroll"><div class="home-body" id="homeBody"></div></div>
+        </section>
+        <section class="screen orders" data-screen="orders">
+          <header class="appbar">
+            <button class="icon-btn" data-back aria-label="Voltar"><svg><use href="#i-back"></use></svg></button>
+            <h1 class="grow" id="ordersTitle">Ordens em aberto</h1>
+            <button class="icon-btn" id="ordersSearchBtn" aria-label="Buscar"><svg><use href="#i-search"></use></svg></button>
+            <button class="icon-btn" id="ordersRefresh" aria-label="Atualizar"><svg><use href="#i-refresh"></use></svg></button>
+          </header>
+          <div class="tabs" id="ordersTabs"><button class="on" data-otab="abertas">Em aberto</button><button data-otab="final">Finalizadas</button></div>
+          <div class="period" id="ordersPeriod"></div>
+          <div class="searchbar hide" id="ordersSearchWrap"><div class="input-wrap"><svg><use href="#i-search"></use></svg><input class="input" id="ordersSearch" placeholder="Buscar por cliente, OS ou endereço"></div></div>
+          <div class="scroll"><div class="lista" id="ordersList"></div></div>
+        </section>
+        <section class="screen osdetail" data-screen="osdetail">
+          <div class="os-top">
+            <button class="icon-btn" data-back aria-label="Voltar"><svg><use href="#i-back"></use></svg></button>
+            <div class="ttl"><b>Ordem de Serviço</b><span id="osSub">2601 (Aberta)</span></div>
+            <button class="icon-btn" id="osRefresh" aria-label="Atualizar"><svg><use href="#i-refresh"></use></svg></button>
+          </div>
+          <div class="tabs icons" id="osTabs"></div>
+          <div class="scroll" id="osScroll"></div>
+        </section>
+        <section class="screen stock" data-screen="stock">
+          <header class="appbar"><button class="icon-btn" data-back aria-label="Voltar"><svg><use href="#i-back"></use></svg></button><h1 class="grow">Estoque</h1><button class="icon-btn" id="stockRefresh" aria-label="Atualizar"><svg><use href="#i-refresh"></use></svg></button></header>
+          <div class="scroll" id="stockBody"></div>
+        </section>
+        <section class="screen speed" data-screen="speed">
+          <header class="appbar"><button class="icon-btn" data-back aria-label="Voltar"><svg><use href="#i-back"></use></svg></button><div class="grow"><h1>Teste de velocidade</h1><span class="sub">Rede pública Ookla</span></div></header>
+          <div class="speed-tabs"><button class="on" data-stab="teste"><svg><use href="#i-speed"></use></svg>Teste</button><button data-stab="hist"><svg><use href="#i-history"></use></svg>Resultados</button></div>
+          <div class="scroll" id="speedBody"></div>
+        </section>
+        <section class="screen report" data-screen="report">
+          <header class="appbar"><button class="icon-btn" data-back aria-label="Voltar"><svg><use href="#i-back"></use></svg></button><h1 class="grow">Relatório do mês</h1><button class="icon-btn" id="reportPrev" aria-label="Mês anterior"><svg><use href="#i-chev-left"></use></svg></button><button class="icon-btn" id="reportNext" aria-label="Próximo mês"><svg><use href="#i-chev"></use></svg></button></header>
+          <div class="scroll" id="reportBody"></div>
+        </section>
+        <section class="screen notifs" data-screen="notif">
+          <header class="appbar"><button class="icon-btn" data-back aria-label="Voltar"><svg><use href="#i-back"></use></svg></button><h1 class="grow">Notificações</h1><button class="btn btn-text" id="notifRead">Marcar todas</button></header>
+          <div class="scroll"><div class="notif-list" id="notifList"></div></div>
+        </section>
+        <section class="screen mapscreen" data-screen="map">
+          <header class="appbar"><button class="icon-btn" data-back aria-label="Voltar"><svg><use href="#i-back"></use></svg></button><h1 class="grow" id="mapTitle">Mapa de OS</h1><button class="icon-btn" id="mapRefresh" aria-label="Atualizar"><svg><use href="#i-refresh"></use></svg></button></header>
+          <div class="map" id="mapCanvas"></div>
+        </section>
+      </div>
+      <div class="scrim" id="scrim"></div>
+      <aside class="drawer" id="drawer"></aside>
+      <div class="sheet-scrim" id="sheetScrim"></div>
+      <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetHead"></div><div class="content" id="sheetBody"></div><div class="foot" id="sheetFoot"></div></div>
+      <div class="snack" id="snack"></div>
+      <div class="gesture"></div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var app = $("#app");
+var screens = $$(".screen");
+var S = { theme:"escuro", ts:1, cur:"boot", stack:[], osTab:0, otab:"abertas", search:"", searchAberto:false, month:0, os:null, mapSel:null, stab:"teste", speedTimer:null, drawer:false };
+
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function isoDay(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function at(days, h, m){ var d = new Date(); d.setDate(d.getDate() + days); d.setHours(h, m || 0, 0, 0); return d; }
+function fmtHora(d){ return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+function fmtData(d){ return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear(); }
+function fmtCurta(d){ return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + " " + fmtHora(d); }
+var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var DIAS = ["DOMINGO","SEGUNDA-FEIRA","TERÇA-FEIRA","QUARTA-FEIRA","QUINTA-FEIRA","SEXTA-FEIRA","SÁBADO"];
+var STATUS = { 0:"Aberta", 1:"Finalizada", 2:"Em execução" };
+var PRIO = { 1:["Baixa","var(--ciano)"], 2:["Normal","var(--green)"], 3:["Alta","var(--red)"], 4:["Crítica","var(--red)"] };
+
+var ABERTAS = [
+ { id:2601, st:0, motivo:"SEM INTERNET", cliente:"ANA PAULA RIBEIRO", fone:"(31) 98877-1020", endereco:"Rua das Acácias, 214", bairro:"Canaã", cidade:"Ipatinga", uf:"MG", plano:"600 MEGA", pop:"IPATINGA", contrato:"8842", login:"ana.ribeiro", senha:"ana@2026", ip:"10.20.0.114", ag:at(0,8,30), prio:2, tec:"Thiago Souza", aux:["Marcos Vinícius"], conteudo:"SERVIÇO DE REDE\nCliente relata oscilação desde ontem à noite. Testar sinal na ONU e verificar splitter.", lat:-19.4701, lng:-42.5512, checked:false },
+ { id:2602, st:2, motivo:"VISITA TÉCNICA", cliente:"JOSÉ CARLOS MENDES", fone:"(31) 99120-4477", endereco:"Av. Selim José de Sales, 1548", bairro:"Canaã", cidade:"Ipatinga", uf:"MG", plano:"400 MEGA", pop:"IPATINGA", contrato:"7710", login:"jc.mendes", senha:"jc@2026", ip:"10.20.1.87", ag:at(0,9,15), prio:3, tec:"Thiago Souza", aux:["Marcos Vinícius","Rafael Lima"], conteudo:"SERVIÇO DE REDE\nTroca de ONU e revisão do ponto de fibra.", lat:-19.4728, lng:-42.5461, checked:true },
+ { id:2603, st:0, motivo:"MUDANÇA DE ENDEREÇO", cliente:"MARIA EDUARDA SANTOS", fone:"(31) 98444-2201", endereco:"Rua Ipê Amarelo, 87", bairro:"Bom Retiro", cidade:"Ipatinga", uf:"MG", plano:"700 MEGA", pop:"IPATINGA", contrato:"9061", login:"me.santos", senha:"me@2026", ip:"10.20.2.31", ag:at(0,15,30), prio:1, tec:"Thiago Souza", aux:[], conteudo:"MUDANÇA DE ENDEREÇO\nLevar cabo drop extra e conector rápido. Cliente no imóvel novo.", lat:-19.4589, lng:-42.5623, checked:false },
+ { id:2604, st:0, motivo:"SEM INTERNET", cliente:"PEDRO HENRIQUE ALVES", fone:"(31) 99677-8810", endereco:"Rua dos Ipês, 33", bairro:"Centro", cidade:"Timóteo", uf:"MG", plano:"300 MEGA", pop:"TIMÓTEO", contrato:"8120", login:"ph.alves", senha:"ph@2026", ip:"10.30.0.55", ag:at(0,16,0), prio:4, tec:"Thiago Souza", aux:["Rafael Lima"], conteudo:"SERVIÇO DE REDE\nSem sinal desde a madrugada. Verificar caixa de emenda e porta na OLT.", lat:-19.5812, lng:-42.6433, checked:false },
+ { id:2605, st:2, motivo:"REDE", cliente:"CONDOMÍNIO VILA VERDE", fone:"(31) 3822-1100", endereco:"Rua das Palmeiras, 500", bairro:"Vila Verde", cidade:"Ipatinga", uf:"MG", plano:"LINK DEDICADO", pop:"IPATINGA", contrato:"4402", login:"cond.vilaverde", senha:"vv@2026", ip:"10.10.0.2", ag:at(0,13,0), prio:3, tec:"Thiago Souza", aux:["Marcos Vinícius"], conteudo:"SERVIÇO DE REDE\nQueda intermitente no switch principal. Levar fonte reserva.", lat:-19.4665, lng:-42.5387, checked:true },
+ { id:2606, st:0, motivo:"INSTALAÇÃO", cliente:"LÚCIA FERNANDES", fone:"(31) 98111-9090", endereco:"Rua Araucária, 12", bairro:"Horto", cidade:"Ipatinga", uf:"MG", plano:"500 MEGA", pop:"IPATINGA", contrato:"7788", login:"lucia.f", senha:"lf@2026", ip:"10.20.3.19", ag:at(0,16,30), prio:2, tec:"Thiago Souza", aux:[], conteudo:"INSTALAÇÃO\nPonto novo. Confirmar caixa de atendimento e caminho do drop.", lat:-19.4791, lng:-42.5470, checked:false },
+ { id:2607, st:0, motivo:"VISITA TÉCNICA", cliente:"ROBERTO NUNES", fone:"(31) 99333-2211", endereco:"Rua Bandeirantes, 901", bairro:"Iguaçu", cidade:"Ipatinga", uf:"MG", plano:"600 MEGA", pop:"IPATINGA", contrato:"6625", login:"r.nunes", senha:"rn@2026", ip:"10.20.4.72", ag:at(0,17,0), prio:1, tec:"Thiago Souza", aux:["Rafael Lima"], conteudo:"VISITA TÉCNICA\nRevisar Wi-Fi e reposicionar roteador. Cliente reclamou de cobertura no quarto.", lat:-19.4840, lng:-42.5320, checked:false },
+ { id:2608, st:0, motivo:"SEM INTERNET", cliente:"FERNANDA COSTA", fone:"(31) 98999-5633", endereco:"Rua Jacarandá, 45", bairro:"Canaã", cidade:"Ipatinga", uf:"MG", plano:"400 MEGA", pop:"IPATINGA", contrato:"9012", login:"f.costa", senha:"fc@2026", ip:"10.20.0.91", ag:at(0,17,30), prio:2, tec:"Thiago Souza", aux:[], conteudo:"SERVIÇO DE REDE\nSem internet após chuva. Verificar drop rompido.", lat:-19.4694, lng:-42.5541, checked:false },
+ { id:2609, st:0, motivo:"REDE", cliente:"ESCOLA MUNICIPAL SEMENTE", fone:"(31) 3822-4455", endereco:"Rua Professora Ana, 77", bairro:"Centro", cidade:"Coronel Fabriciano", uf:"MG", plano:"LINK DEDICADO", pop:"FABRICIANO", contrato:"3311", login:"escola.semente", senha:"es@2026", ip:"10.40.0.10", ag:at(0,18,0), prio:3, tec:"Thiago Souza", aux:["Marcos Vinícius"], conteudo:"SERVIÇO DE REDE\nLink caiu após manutenção da rua. Verificar rompimento externo.", lat:-19.5188, lng:-42.6289, checked:false },
+ { id:2610, st:0, motivo:"VISITA TÉCNICA", cliente:"CLÁUDIO RAMOS", fone:"(31) 98700-1188", endereco:"Rua Sete de Setembro, 250", bairro:"Centro", cidade:"Ipatinga", uf:"MG", plano:"300 MEGA", pop:"IPATINGA", contrato:"5544", login:"c.ramos", senha:"cr@2026", ip:"10.20.5.14", ag:at(-1,9,0), prio:2, tec:"Thiago Souza", aux:[], conteudo:"VISITA TÉCNICA\nCliente ausente no primeiro agendamento. Confirmar presença por telefone.", lat:-19.4680, lng:-42.5420, checked:false },
+ { id:2611, st:0, motivo:"SEM INTERNET", cliente:"SUPERMERCADO BOM PREÇO", fone:"(31) 3822-7788", endereco:"Av. Brasil, 1200", bairro:"Centro", cidade:"Timóteo", uf:"MG", plano:"LINK DEDICADO", pop:"TIMÓTEO", contrato:"2201", login:"bom.preco", senha:"bp@2026", ip:"10.30.1.2", ag:at(-1,14,0), prio:4, tec:"Thiago Souza", aux:["Rafael Lima"], conteudo:"SERVIÇO DE REDE\nLink do PDV fora. Crítico: afeta caixas da loja.", lat:-19.5830, lng:-42.6400, checked:false },
+ { id:2612, st:2, motivo:"INSTALAÇÃO", cliente:"HELENA MARTINS", fone:"(31) 98222-3344", endereco:"Rua Alfa, 61", bairro:"Bethânia", cidade:"Ipatinga", uf:"MG", plano:"500 MEGA", pop:"IPATINGA", contrato:"8801", login:"h.martins", senha:"hm@2026", ip:"10.20.6.3", ag:at(0,12,0), prio:1, tec:"Thiago Souza", aux:[], conteudo:"INSTALAÇÃO\nCliente aguardando. Ponto novo com 40 m de drop.", lat:-19.4815, lng:-42.5602, checked:true }
+];
+
+var FINALIZADAS = [];
+(function(){
+  var nomes = ["ANA PAULA RIBEIRO","JOSÉ CARLOS MENDES","MARIA EDUARDA SANTOS","PEDRO HENRIQUE ALVES","CONDOMÍNIO VILA VERDE","LÚCIA FERNANDES","ROBERTO NUNES","FERNANDA COSTA","CLÁUDIO RAMOS","HELENA MARTINS","ESCOLA SEMENTE","SUPERMERCADO BOM PREÇO"];
+  var motivos = ["SEM INTERNET","VISITA TÉCNICA","REDE","MUDANÇA DE ENDEREÇO","INSTALAÇÃO"];
+  for (var i = 0; i < 24; i++){
+    var d = new Date(); d.setDate(d.getDate() - (i % 14)); d.setHours(9 + (i % 8), 10 + (i % 4) * 10, 0, 0);
+    FINALIZADAS.push({ id:2500 + i, st:1, motivo:["SEM INTERNET","SEM INTERNET","SEM INTERNET","SEM INTERNET","VISITA TÉCNICA","VISITA TÉCNICA","VISITA TÉCNICA","REDE","REDE","MUDANÇA DE ENDEREÇO","INSTALAÇÃO"][i % 11], cliente:nomes[i % nomes.length], endereco:"Rua " + ["das Acácias","Ipê Amarelo","dos Ipês","Araucária","Bandeirantes"][i % 5] + ", " + (100 + i * 7), bairro:["Canaã","Centro","Bom Retiro","Horto","Iguaçu"][i % 5], cidade:i % 6 === 0 ? "Timóteo" : "Ipatinga", uf:"MG", plano:"500 MEGA", contrato:String(7000 + i), ag:d, fin:d, prio:(i % 4) + 1, tec:"Thiago Souza", aux:i % 3 === 0 ? ["Marcos Vinícius"] : [], fone:"(31) 90000-00" + pad(i), pop:"IPATINGA", login:"demo" + i, senha:"demo", ip:"10.20.9." + i, conteudo:"Atendimento concluído.", lat:-19.47, lng:-42.55, checked:true });
+  }
+})();
+function todas(){ return ABERTAS.concat(FINALIZADAS); }
+function byId(id){ var a = todas(); for (var i = 0; i < a.length; i++){ if (a[i].id === id) return a[i]; } return null; }
+function statusCor(o){ if (o.st === 1) return "var(--green)"; if (o.st === 2) return "var(--primary)"; if (o.ag < new Date()) return "var(--red)"; return "var(--blue)"; }
+function atrasada(o){ return o.st === 0 && o.ag < new Date(); }
+function icon(n){ return '<svg><use href="#i-' + n + '"></use></svg>'; }
+
+var NOTIFS = [
+ { id:1, titulo:"Check-in próximo do destino", txt:"Você está a 120 m da OS 2601 — Ana Paula Ribeiro.", quando:"agora", lida:false, icone:"pin" },
+ { id:2, titulo:"OS crítica atribuída", txt:"OS 2604 · Pedro Henrique Alves · sem internet desde a madrugada.", quando:"há 12 min", lida:false, icone:"warn" },
+ { id:3, titulo:"Lembrete de assinatura", txt:"A OS 2602 já tem serviço prestado. Colete a assinatura antes de sair.", quando:"há 40 min", lida:false, icone:"pen" },
+ { id:4, titulo:"Estoque baixo", txt:"ONU ZTE F670L zerada no Kit Instalação.", quando:"ontem", lida:true, icone:"box" }
+];
+var STOCK = [
+ { local:"Cadastro Avulso", itens:[
+   { code:"ONU-EG8145", nome:"ONU Huawei EG8145", qtd:4, un:"un" },
+   { code:"ROT-WIFI6", nome:"Roteador Wi-Fi 6", qtd:2, un:"un" },
+   { code:"FON-12V", nome:"Fonte 12V / 1A", qtd:3, un:"un" },
+   { code:"CAB-DROP1", nome:"Cabo drop 1FO", qtd:320, un:"m" },
+   { code:"CAB-DROP3", nome:"Cabo drop 3FO", qtd:180, un:"m" },
+   { code:"CON-RJ45", nome:"Conector RJ45", qtd:320, un:"un" }
+ ]},
+ { local:"Kit Instalação", itens:[
+   { code:"ONU-ZTE", nome:"ONU ZTE F670L", qtd:0, un:"un" },
+   { code:"ROT-WIFI5", nome:"Roteador Wi-Fi 5", qtd:1, un:"un" },
+   { code:"CAB-UTP", nome:"Cabo UTP Cat5", qtd:95, un:"m" },
+   { code:"ALC-8MM", nome:"Abraçadeira 8 mm", qtd:60, un:"un" },
+   { code:"ALC-SUS", nome:"Alça de sustentação", qtd:40, un:"un" }
+ ]}
+];
+var HISTORICO = [
+ { quando:"27/11 18:42", down:542.8, up:287.4, ping:8, jitter:2, servidor:"Ipatinga · SGP" },
+ { quando:"26/11 09:15", down:488.1, up:265.9, ping:11, jitter:3, servidor:"Ipatinga · SGP" },
+ { quando:"22/11 16:30", down:561.2, up:291.0, ping:7, jitter:1, servidor:"Ipatinga · SGP" }
+];
+
+function setScreen(name, push){
+  if (push !== false && S.cur && S.cur !== name) S.stack.push(S.cur);
+  S.cur = name;
+  screens.forEach(function(sc){ sc.classList.toggle("on", sc.dataset.screen === name); });
+  var sc = $(".screen.on .scroll");
+  if (sc) sc.scrollTop = 0;
+}
+function back(){
+  var prev = S.stack.pop() || "home";
+  setScreen(prev, false);
+  if (prev === "home") renderHome();
+  if (prev === "orders") renderOrders();
+  if (prev === "notif") renderNotifs();
+}
+function mostrar(msg){
+  var el = $("#snack");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(mostrar._t);
+  mostrar._t = setTimeout(function(){ el.classList.remove("on"); }, 2400);
+}
+function setTheme(t){
+  S.theme = t;
+  app.dataset.theme = t;
+  $("#themeIcon").setAttribute("href", "#i-" + (t === "claro" ? "sun" : (t === "escuro" ? "moon" : "auto")));
+}
+function setTS(v){ S.ts = v; app.style.setProperty("--ts", v); }
+function openDrawer(){ S.drawer = true; $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); }
+function closeDrawer(){ S.drawer = false; $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); }
+function openSheet(head, body, foot){
+  $("#sheetHead").innerHTML = head;
+  $("#sheetBody").innerHTML = body || "";
+  $("#sheetFoot").innerHTML = foot || "";
+  $("#sheetFoot").style.display = foot ? "block" : "none";
+  $("#sheetScrim").classList.add("on");
+  $("#sheet").classList.add("on");
+}
+function closeSheet(){ $("#sheetScrim").classList.remove("on"); $("#sheet").classList.remove("on"); }
+function confirmar(titulo, texto, sim, acao){
+  openSheet('<h2>' + titulo + '</h2><p class="sub">' + texto + '</p>',
+    '<div class="grid2"><button class="btn btn-out" data-close>Cancelar</button><button class="btn btn-fill" id="confirmYes">' + sim + '</button></div>');
+  $("#confirmYes").addEventListener("click", function(){ closeSheet(); acao(); });
+}
+
+function renderHome(){
+  var hoje = new Date();
+  var abertasHoje = ABERTAS.filter(function(o){ return o.st !== 1 && o.ag.toDateString() === hoje.toDateString(); }).length;
+  var finalHoje = FINALIZADAS.filter(function(o){ return o.fin.toDateString() === hoje.toDateString(); }).length;
+  var exec = ABERTAS.filter(function(o){ return o.st === 2; }).length;
+  var atraso = ABERTAS.filter(atrasada).length;
+  var finMes = FINALIZADAS.length;
+  var motivos = {};
+  FINALIZADAS.forEach(function(o){ motivos[o.motivo] = (motivos[o.motivo] || 0) + 1; });
+  var lista = Object.keys(motivos).map(function(k){ return { nome:k, qtd:motivos[k] }; }).sort(function(a,b){ return b.qtd - a.qtd; }).slice(0,3);
+  var max = lista.length ? lista[0].qtd : 1;
+  var h = '<div class="cards">';
+  h += '  <div class="stat" data-go="orders" data-filter="abertas"><div class="top"><span class="name">Abertas<br>(Dia)</span>' + icon("assignment") + '</div><div class="val">' + abertasHoje + '</div><div class="foot">' + ABERTAS.length + ' na fila</div></div>';
+  h += '  <div class="stat" data-go="orders" data-filter="final"><div class="top"><span class="name">Finalizadas<br>(Dia)</span>' + icon("check") + '</div><div class="val">' + finalHoje + '</div><div class="foot">mês: ' + finMes + '</div></div>';
+  h += '  <div class="stat" data-go="orders" data-filter="abertas"><div class="top"><span class="name">Em<br>Execução</span>' + icon("build") + '</div><div class="val">' + exec + '</div><div class="foot">em campo</div></div>';
+  h += '</div>';
+  h += '<div class="row2">';
+  h += '  <div class="card date-card"><div class="wd">' + DIAS[hoje.getDay()] + '</div><div class="d">' + hoje.getDate() + '</div><div class="sub">' + MESES[hoje.getMonth()].charAt(0).toUpperCase() + MESES[hoje.getMonth()].slice(1) + ' de ' + hoje.getFullYear() + '</div></div>';
+  h += '  <div class="stat" data-go="orders" data-filter="abertas"><div class="top"><span class="name">Em Atraso</span>' + icon("warn") + '</div><div class="val" style="color:var(--red)">' + atraso + '</div><div class="foot">reagendar</div></div>';
+  h += '</div>';
+  h += '<div class="row2">';
+  h += '  <div class="card stock-card" data-go="stock">' + icon("box") + '<b>Estoque</b>' + icon("chev") + '</div>';
+  h += '  <div class="stat" data-go="report"><div class="top"><span class="name">Finais<br>(Mês)</span>' + icon("receipt") + '</div><div class="val">' + finMes + '</div><div class="foot">' + MESES[hoje.getMonth()] + '</div></div>';
+  h += '</div>';
+  h += '<div class="card resumo"><h3>Resumo OS do mês</h3>';
+  lista.forEach(function(m){ h += '<div class="bar-row"><div class="lbl"><span>' + m.nome + '</span><span>' + m.qtd + '</span></div><div class="bar"><i style="width:' + Math.round(m.qtd / max * 100) + '%"></i></div></div>'; });
+  h += '<button class="more" data-go="report">Ver todas as ordens ' + icon("chev") + '</button></div>';
+  $("#homeBody").innerHTML = h;
+}
+function osCard(o){
+  var prio = PRIO[o.prio];
+  var cor = statusCor(o);
+  var h = '<article class="os-card" data-os="' + o.id + '" style="border-color:color-mix(in srgb,' + prio[1] + ' 55%,transparent)">';
+  h += '<div class="head"><div class="letter">' + o.cliente.charAt(0) + '</div><div class="grow"><div class="ttl">OS ' + o.id + '</div><div class="st" style="color:' + cor + '">OS ' + o.id + ' · ' + STATUS[o.st] + '</div></div>';
+  h += '<span class="prio" style="color:' + prio[1] + ';border-color:' + prio[1] + '">' + icon("flag") + prio[0] + '</span></div>';
+  h += '<div class="line"><span>' + icon("person") + ' ' + o.cliente + (atrasada(o) ? '<span class="atraso">ATRASADA</span>' : '') + '</span></div>';
+  h += '<div class="line"><span>' + icon("build") + ' ' + o.motivo + '</span></div>';
+  h += '<div class="line dim"><span>' + icon("loc") + ' ' + o.endereco + ' · ' + o.bairro + ', ' + o.cidade + '/' + o.uf + '</span></div>';
+  h += '<div class="line dim"><span>' + icon("event") + ' ' + fmtData(o.ag) + ' às ' + fmtHora(o.ag) + '</span></div>';
+  h += '<hr class="divider"><div class="foot"><span>' + icon("build") + ' Técnico: ' + o.tec + '</span></div>';
+  h += '<div class="foot"><span>' + icon("group") + ' Apoio: ' + (o.aux.length ? o.aux.join(", ") : "—") + '</span></div>';
+  return h + '</article>';
+}
+function renderOrders(){
+  var final = S.otab === "final";
+  var base = final ? FINALIZADAS : ABERTAS;
+  var hoje = new Date();
+  $("#ordersTitle").textContent = final ? "Ordens finalizadas" : "Ordens em aberto";
+  $$("#ordersTabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.otab === S.otab); });
+  var ini = new Date(hoje.getFullYear(), hoje.getMonth(), 1), fim = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0);
+  $("#ordersPeriod").innerHTML = icon("calendar") + '<span>' + (final ? 'Finalizadas: ' : 'Em aberto: ') + fmtData(ini) + ' - ' + fmtData(fim) + '</span><button class="hoje" id="ordersHoje">HOJE</button>' + icon("calendar-edit");
+  var q = S.search.trim().toLowerCase();
+  var itens = base.filter(function(o){ return !q || (o.cliente + " " + o.id + " " + o.endereco + " " + o.motivo).toLowerCase().indexOf(q) >= 0; });
+  var manha = [], tarde = [];
+  itens.forEach(function(o){ (o.ag.getHours() < 12 ? manha : tarde).push(o); });
+  var agora = new Date().getHours();
+  function grupo(titulo, arr, aberto){
+    if (!arr.length) return "";
+    var g = '<div class="grupo' + (aberto ? ' open' : '') + '"><div class="grupo-head"><div class="grow"><b>' + titulo + '</b><span>' + arr.length + ' ordem(ns)</span></div>' + icon("chev-down") + '</div><div class="grupo-body">';
+    arr.forEach(function(o){ g += osCard(o); });
+    return g + '</div></div>';
+  }
+  var html = grupo("Manhã · 00:00 às 11:59", manha, agora < 12) + grupo("Tarde · 12:00 às 23:59", tarde, agora >= 12);
+  if (!itens.length) html = '<div style="text-align:center;color:var(--muted);padding:40px 20px;font-size:.9em">' + (q ? 'Nenhuma ordem encontrada.' : 'Nenhuma OS neste filtro.') + '</div>';
+  $("#ordersList").innerHTML = html;
+  $("#ordersSearchWrap").classList.toggle("hide", !S.searchAberto);
+}
+var TABS = [
+  { nome:"OS", ic:"assignment" }, { nome:"Cliente", ic:"person" }, { nome:"Equipe", ic:"group" },
+  { nome:"Mapa", ic:"map" }, { nome:"Anexos", ic:"photo" }, { nome:"Assinatura", ic:"signature" },
+  { nome:"Lançamentos", ic:"return" }, { nome:"Comodato", ic:"box" }
+];
+function openOS(id){
+  var o = byId(id);
+  if (!o) return;
+  S.os = o; S.osTab = 0;
+  $("#osSub").textContent = o.id + " (" + STATUS[o.st] + ")";
+  setScreen("osdetail");
+  renderOS();
+}
+function renderOS(){
+  var o = S.os;
+  $("#osTabs").innerHTML = TABS.map(function(t, i){ return '<button data-ostab="' + i + '" class="' + (i === S.osTab ? "on" : "") + '" title="' + t.nome + '">' + icon(t.ic) + '</button>'; }).join("");
+  var h = "";
+  if (S.osTab === 0) h = paneOS(o);
+  if (S.osTab === 1) h = paneCliente(o);
+  if (S.osTab === 2) h = paneEquipe(o);
+  if (S.osTab === 3) h = paneMapa(o);
+  if (S.osTab === 4) h = paneAnexos(o);
+  if (S.osTab === 5) h = paneAssinatura(o);
+  if (S.osTab === 6) h = paneLancamentos(o);
+  if (S.osTab === 7) h = paneComodato(o);
+  $("#osScroll").innerHTML = h;
+  $("#osScroll").scrollTop = 0;
+  if (S.osTab === 5) initSign();
+}
+function info(k, v, copy){
+  return '<div class="info-line"><span class="k">' + k + '</span><span class="v">' + v + '</span>' + (copy ? '<button class="copy" data-copy="' + String(v) + '" aria-label="Copiar">' + icon("desc") + '</button>' : '') + '</div>';
+}
+function paneOS(o){
+  var h = '<div class="panel">';
+  h += info("OS", String(o.id));
+  h += '<div class="info-line"><span class="k">Motivo</span><span class="v"><span class="chip" style="color:var(--primary)">' + icon("build") + o.motivo + '</span></span></div>';
+  h += info("Cliente", o.cliente);
+  h += info("Endereço", o.endereco + ", " + o.bairro + " — " + o.cidade + "/" + o.uf, true);
+  h += info("Contato", o.fone);
+  h += '<hr class="divider"><div class="section-title">Conteúdo da OS</div>';
+  h += '<div style="font-size:.9em;line-height:1.55;color:var(--muted)">' + o.conteudo.replace(/\n/g, "<br>") + '</div>';
+  h += '<div class="section-title">Modelo de serviço</div><div class="modelo-chips"><button data-modelo="Instalação">Instalação</button><button data-modelo="Rede">Rede</button><button data-modelo="Sem sinal">Sem sinal</button><button data-modelo="Visita técnica">Visita técnica</button></div>';
+  h += '<div class="section-title">Serviço prestado</div><textarea class="textarea" id="servicoTxt" placeholder="Descreva o que foi executado no atendimento...">' + (o.st === 1 ? "Atendimento concluído. Sinal normalizado e testado com o cliente." : "") + '</textarea>';
+  h += '<div class="mt12">';
+  if (o.checked) h += '<div class="checkin">' + icon("verified") + '<div><b>Check-in realizado</b><div style="font-size:.85em;opacity:.9">' + fmtCurta(o.ag) + ' · ' + o.endereco + '</div></div></div>';
+  else h += '<div class="checkin pending">' + icon("pin") + '<div><b>Check-in pendente</b><div style="font-size:.85em;opacity:.9">Confirme a chegada no endereço do cliente.</div></div></div><button class="btn btn-out btn-block mt8" id="checkinBtn">' + icon("pin") + 'Fazer check-in</button>';
+  h += '</div><button class="btn btn-fill btn-block mt16" id="salvarOS">' + icon("check") + 'Salvar OS</button></div>';
+  return h;
+}
+function paneCliente(o){
+  return '<div class="panel">' + info("POP", o.pop) + info("Plano", o.plano) +
+    '<div class="info-line"><span class="k">Status</span><span class="v"><span class="chip" style="color:var(--green)">' + icon("verified") + 'Ativo</span></span></div>' +
+    info("Login", o.login, true) + info("Senha", o.senha, true) + info("IP Conexão", o.ip, true) + info("Contrato", o.contrato) +
+    '<hr class="divider"><div class="section-title">Contato</div>' + info("Telefone", o.fone, true) +
+    '<button class="btn btn-out btn-block mt12" id="ligarBtn">' + icon("person") + 'Ligar para o cliente</button></div>';
+}
+function paneEquipe(o){
+  var h = '<div class="panel"><div class="section-title">Técnico responsável</div>';
+  h += '<div class="card pad row"><div style="width:38px;height:38px;border-radius:50%;background:var(--surfaceAlt);display:grid;place-items:center;font-weight:700">T</div><div class="grow"><b style="font-size:.95em">' + o.tec + '</b><div class="muted" style="font-size:.78em">Técnico de campo · matrícula 1182</div></div><span class="chip" style="color:var(--green)">' + icon("check") + 'Ativo</span></div>';
+  h += '<div class="section-title">Equipe de apoio</div>';
+  if (o.aux.length) o.aux.forEach(function(n){ h += '<div class="card pad row mt8"><div style="width:34px;height:34px;border-radius:50%;background:var(--surfaceAlt);display:grid;place-items:center;font-weight:700">' + n.charAt(0) + '</div><div class="grow"><b style="font-size:.92em">' + n + '</b><div class="muted" style="font-size:.76em">Auxiliar técnico</div></div></div>'; });
+  else h += '<div class="muted" style="font-size:.88em;padding:6px 2px">Nenhum auxiliar escalado.</div>';
+  return h + '<button class="btn btn-out btn-block mt16" id="equipeAdd">' + icon("plus") + 'Adicionar auxiliar</button></div>';
+}
+function paneMapa(o){
+  var h = '<div class="panel"><div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);height:240px;position:relative;background:#0c1117">';
+  h += '<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(120,140,160,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,160,.12) 1px,transparent 1px);background-size:38px 38px"></div>';
+  h += '<div style="position:absolute;left:0;right:0;top:44%;height:10px;background:rgba(120,140,160,.18)"></div><div style="position:absolute;top:0;bottom:0;left:38%;width:8px;background:rgba(120,140,160,.14)"></div>';
+  h += '<div class="pin" style="left:52%;top:46%;color:var(--primary)">' + icon("pin") + '<b>OS</b></div>';
+  h += '<div style="position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:.7em;padding:5px 8px;border-radius:6px">' + o.bairro + ' · ' + o.cidade + '/' + o.uf + '</div></div>';
+  h += info("Endereço", o.endereco + ", " + o.bairro);
+  h += '<div class="info-line"><span class="k">Técnico</span><span class="v">' + o.tec + ' · a 2,4 km</span></div>';
+  return h + '<div class="grid2 mt12"><button class="btn btn-out" id="mapsBtn2">' + icon("external") + 'Google Maps</button><button class="btn btn-fill" id="rotaBtn">' + icon("pin") + 'Traçar rota</button></div></div>';
+}
+function paneAnexos(o){
+  var h = '<div class="panel"><div class="row"><div class="grow"><b style="font-size:.95em">Fotos e documentos</b><div class="muted" style="font-size:.78em">3 anexos · ' + fmtData(o.ag) + '</div></div><button class="btn btn-text" id="addAnexo">' + icon("plus") + 'Adicionar</button></div>';
+  h += '<div class="attach-grid mt12">';
+  ["Antes","Depois","Comprovante"].forEach(function(t, i){
+    h += '<div class="attach"><div class="photo-mock"></div><span class="tag">' + t + '</span><div style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:4px;padding:2px 5px;font-size:.6em">' + (i + 1) + '/3</div></div>';
+  });
+  h += '</div><div class="muted mt12" style="font-size:.8em;line-height:1.5">As imagens são ilustrativas nesta demonstração. No aplicativo, a câmera anexa a foto com data, hora e coordenadas.</div></div>';
+  return h;
+}
+function paneAssinatura(o){
+  return '<div class="panel"><b style="font-size:.95em">Assinatura do cliente</b><div class="muted" style="font-size:.78em">Peça para o cliente assinar dentro da área.</div>' +
+    '<div class="mt12 sign-wrap" id="signWrap"><canvas id="signCanvas"></canvas><div class="sign-hint" id="signHint">Assine aqui com o dedo</div></div>' +
+    '<div class="grid2 mt12"><button class="btn btn-out" id="signClear">' + icon("trash") + 'Limpar</button><button class="btn btn-fill" id="signSave">' + icon("check") + 'Salvar</button></div>' +
+    '<div class="muted mt12" style="font-size:.78em">A assinatura é vinculada à OS ' + o.id + ' e ao comprovante de atendimento.</div></div>';
+}
+function paneLancamentos(o){
+  var itens = [{ nome:"ONU Huawei EG8145", qtd:1, un:"un" }, { nome:"Cabo drop 1FO", qtd:120, un:"m" }, { nome:"Conector rápido", qtd:2, un:"un" }];
+  var h = '<div class="panel"><div class="row"><div class="grow"><b style="font-size:.95em">Materiais aplicados</b><div class="muted" style="font-size:.78em">Baixa no estoque da OS</div></div><button class="btn btn-text" id="addMaterial">' + icon("plus") + 'Adicionar</button></div><div class="card mt12">';
+  itens.forEach(function(it){ h += '<div class="prod"><div class="grow"><div class="nm">' + it.nome + '</div><div class="code">LANÇADO</div></div><div class="qtd"><b>' + it.qtd + '</b><span>' + it.un + '</span></div></div>'; });
+  h += '</div><div class="grid2 mt12"><button class="btn btn-out" id="estornarBtn">' + icon("return") + 'Estornar</button><button class="btn btn-fill" id="baixaBtn">' + icon("check") + 'Dar baixa</button></div>';
+  h += '<div class="section-title">Observação</div><div class="muted" style="font-size:.85em;line-height:1.5">Materiais lançados manualmente nesta demonstração.</div></div>';
+  return h;
+}
+function paneComodato(o){
+  return '<div class="panel"><div class="section-title">Equipamentos em comodato</div>' +
+    '<div class="card pad"><div class="row"><div class="grow"><b style="font-size:.9em">ONU Huawei EG8145</b><div class="mono" style="font-size:.72em;color:var(--muted)">S/N 48575443A1B2C</div></div><span class="chip" style="color:var(--green)">' + icon("check") + 'Instalado</span></div></div>' +
+    '<div class="card pad mt8"><div class="row"><div class="grow"><b style="font-size:.9em">Roteador Wi-Fi 6</b><div class="mono" style="font-size:.72em;color:var(--muted)">S/N R6X-9920-A31</div></div><span class="chip" style="color:var(--green)">' + icon("check") + 'Instalado</span></div></div>' +
+    info("Termo", "Comodato assinado em " + fmtData(o.ag)) +
+    '<button class="btn btn-out btn-block mt12" id="termoBtn">' + icon("desc") + 'Visualizar termo</button></div>';
+}
+function initSign(){
+  var c = $("#signCanvas"); if (!c) return;
+  var wrap = $("#signWrap");
+  var dpr = window.devicePixelRatio || 1;
+  c.width = wrap.clientWidth * dpr; c.height = wrap.clientHeight * dpr;
+  var ctx = c.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.strokeStyle = getComputedStyle(app).getPropertyValue("--text").trim() || "#fff";
+  var down = false, last = null;
+  function pt(e){ var r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  c.addEventListener("pointerdown", function(e){ e.preventDefault(); down = true; last = pt(e); $("#signHint").style.display = "none"; });
+  c.addEventListener("pointermove", function(e){ if (!down) return; e.preventDefault(); var p = pt(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; });
+  window.addEventListener("pointerup", function(){ down = false; });
+}
+
+function renderStock(){
+  var h = '<div style="padding:14px 14px 0"><div class="input-wrap"><svg><use href="#i-search"></use></svg><input class="input" id="stockSearch" placeholder="Buscar material"></div><div class="muted" style="font-size:.75em;margin:8px 2px 0">Atualizado agora · consumo por OS</div></div>';
+  STOCK.forEach(function(loc){
+    h += '<div class="estoque-local" style="padding:0 16px">' + icon("box") + loc.local + '<span>' + loc.itens.length + ' itens</span></div><div class="card" style="margin:0 14px">';
+    loc.itens.forEach(function(it){ h += '<div class="prod" data-prod="' + (it.nome + " " + it.code).toLowerCase() + '"><div class="grow"><div class="nm">' + it.nome + '</div><div class="code">' + it.code + '</div></div><div class="qtd' + (it.qtd === 0 ? " zero" : "") + '"><b>' + it.qtd + '</b><span>' + it.un + '</span></div></div>'; });
+    h += '</div>';
+  });
+  $("#stockBody").innerHTML = h + '<div style="height:16px"></div>';
+  $("#stockSearch").addEventListener("input", function(){ var q = this.value.toLowerCase(); $$("#stockBody .prod").forEach(function(p){ p.style.display = p.dataset.prod.indexOf(q) >= 0 ? "" : "none"; }); });
+}
+function renderSpeed(){
+  var h = "";
+  if (S.stab === "hist"){
+    h += '<div style="padding:8px 18px 0">';
+    HISTORICO.forEach(function(r){
+      h += '<div class="card pad mt8"><div class="row"><div class="grow"><b style="font-size:.9em">' + r.quando + '</b><div class="muted" style="font-size:.74em">' + r.servidor + '</div></div><div class="chip" style="color:var(--green)">' + icon("check") + 'Concluído</div></div>';
+      h += '<div class="row mt8" style="gap:18px"><span style="font-size:.82em">Download <b class="mono">' + r.down.toFixed(1) + '</b> Mbps</span><span style="font-size:.82em">Upload <b class="mono">' + r.up.toFixed(1) + '</b> Mbps</span><span class="muted" style="font-size:.78em">' + r.ping + ' ms</span></div></div>';
+    });
+    $("#speedBody").innerHTML = h + '</div>';
+    return;
+  }
+  h += '<div class="gauge-wrap"><div class="gauge"><svg viewBox="0 0 200 132"><defs><linearGradient id="gGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>';
+  h += '<path d="M20 112 A80 80 0 0 1 180 112" fill="none" stroke="var(--surfaceAlt)" stroke-width="12" stroke-linecap="round" pathLength="100"/>';
+  h += '<path id="gArc" d="M20 112 A80 80 0 0 1 180 112" fill="none" stroke="url(#gGrad)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>';
+  h += '<div class="center"><div class="num" id="gNum">0</div><div class="unit">Mbps</div><div class="phase" id="gPhase">Download</div></div></div></div>';
+  h += '<div class="metrics"><div class="metric"><b id="mPing">--</b><span>Ping (ms)</span></div><div class="metric"><b id="mJit">--</b><span>Jitter (ms)</span></div><div class="metric"><b id="mSrv">AUTO</b><span>Servidor</span></div></div>';
+  h += '<div class="speed-res"><div class="res-card"><div class="res-row"><span>Download</span><b id="rDown">-- Mbps</b></div><div class="res-row"><span>Upload</span><b id="rUp">-- Mbps</b></div><div class="res-row"><span>Latência</span><b id="rPing">-- ms</b></div><div class="res-row"><span>Perda de pacotes</span><b id="rLoss">0%</b></div></div>';
+  h += '<button class="btn btn-fill btn-block mt12" id="speedStart">' + icon("play") + 'Iniciar teste</button>';
+  h += '<button class="btn btn-text btn-block mt8" id="speedServer">' + icon("dns") + 'Usar servidor automático</button>';
+  h += '<div class="muted" style="font-size:.72em;text-align:center;margin-top:8px;line-height:1.5">Simulação visual do teste. Nenhum dado de rede é enviado.</div></div>';
+  $("#speedBody").innerHTML = h;
+  $("#speedStart").addEventListener("click", startSpeed);
+  $("#speedServer").addEventListener("click", function(){ mostrar("Servidor automático: Ipatinga · SGP"); });
+}
+function startSpeed(){
+  if (S.speedTimer) return;
+  var btn = $("#speedStart");
+  if (btn){ btn.disabled = true; btn.innerHTML = icon("refresh") + "Testando…"; }
+  var num = $("#gNum"), arc = $("#gArc"), phase = $("#gPhase");
+  var down = 0, up = 0, t = 0;
+  var alvoDown = 520 + Math.random() * 60, alvoUp = 280 + Math.random() * 25;
+  var ping = 6 + Math.floor(Math.random() * 6), jit = 1 + Math.floor(Math.random() * 3);
+  $("#mPing").textContent = ping; $("#mJit").textContent = jit; $("#mSrv").textContent = "SGP";
+  function passo(){
+    t += 90;
+    if (t <= 2600){
+      phase.textContent = "Download";
+      down = alvoDown * (1 - Math.pow(1 - Math.min(t / 2600, 1), 2));
+      num.textContent = down.toFixed(0);
+      arc.setAttribute("stroke-dasharray", (Math.min(down / 600, 1) * 100) + " 100");
+      $("#rDown").textContent = down.toFixed(1) + " Mbps";
+    } else if (t <= 4600){
+      phase.textContent = "Upload";
+      up = alvoUp * Math.min((t - 2600) / 2000, 1);
+      num.textContent = up.toFixed(0);
+      arc.setAttribute("stroke-dasharray", (Math.min(up / 400, 1) * 100) + " 100");
+      $("#rUp").textContent = up.toFixed(1) + " Mbps";
+    } else {
+      clearInterval(S.speedTimer); S.speedTimer = null;
+      num.textContent = alvoUp.toFixed(0); phase.textContent = "Concluído";
+      $("#rDown").textContent = alvoDown.toFixed(1) + " Mbps";
+      $("#rUp").textContent = alvoUp.toFixed(1) + " Mbps";
+      $("#rPing").textContent = ping + " ms";
+      HISTORICO.unshift({ quando:fmtCurta(new Date()), down:alvoDown, up:alvoUp, ping:ping, jitter:jit, servidor:"Ipatinga · SGP" });
+      if (btn){ btn.disabled = false; btn.innerHTML = icon("refresh") + "Testar novamente"; }
+      mostrar("Teste concluído · " + alvoDown.toFixed(0) + " Mbps de download");
+      return;
+    }
+    $("#rUp").textContent = up > 0 ? up.toFixed(1) + " Mbps" : "-- Mbps";
+  }
+  S.speedTimer = setInterval(passo, 90);
+  passo();
+}
+function renderReport(){
+  var ref = new Date(); ref.setDate(1); ref.setMonth(ref.getMonth() + S.month);
+  var nome = MESES[ref.getMonth()];
+  var motivos = {};
+  FINALIZADAS.forEach(function(o){ motivos[o.motivo] = (motivos[o.motivo] || 0) + 1; });
+  var arr = Object.keys(motivos).map(function(k){ return { nome:k, itens:FINALIZADAS.filter(function(o){ return o.motivo === k; }) }; }).sort(function(a,b){ return b.itens.length - a.itens.length; });
+  var h = '<div class="card report-head"><div class="mes">' + nome.charAt(0).toUpperCase() + nome.slice(1) + ' de ' + ref.getFullYear() + '</div><div class="big">' + FINALIZADAS.length + '<span>ordens finalizadas</span></div><div class="sub">' + arr.length + ' motivos executados</div></div>';
+  arr.forEach(function(m){
+    h += '<div class="motivo"><div class="motivo-head">' + icon("build") + '<div class="grow"><b>' + m.nome + '</b><span>' + m.itens.length + ' atendimento(s)</span></div><span class="count">' + m.itens.length + '</span></div><div class="motivo-list">';
+    m.itens.slice(0, 6).forEach(function(o){ h += '<div class="mo-item">' + icon("assignment") + '<div class="grow"><b>' + o.cliente + '</b><span>OS ' + o.id + ' · ' + fmtData(o.fin) + '</span></div>' + icon("chev") + '</div>'; });
+    h += '</div></div>';
+  });
+  $("#reportBody").innerHTML = h + '<div style="height:18px"></div>';
+}
+function renderNotifs(){
+  var h = "";
+  NOTIFS.forEach(function(n){ h += '<div class="notif ' + (n.lida ? "" : "unread") + '" data-notif="' + n.id + '"><div class="ico">' + icon(n.icone) + '</div><div class="grow"><b>' + n.titulo + '</b><span>' + n.txt + '</span><div class="t">' + n.quando + '</div></div></div>'; });
+  $("#notifList").innerHTML = h;
+  var un = NOTIFS.filter(function(n){ return !n.lida; }).length;
+  var b = $("#notifBadge");
+  b.textContent = un;
+  b.style.display = un ? "grid" : "none";
+}
+function renderMap(){
+  var h = '<div class="grid"></div><div class="road" style="left:0;right:0;top:38%;height:12px"></div><div class="road" style="left:0;right:0;top:68%;height:8px"></div><div class="road" style="top:0;bottom:0;left:28%;width:9px"></div><div class="road" style="top:0;bottom:0;left:66%;width:11px"></div>';
+  h += '<div style="position:absolute;left:8%;top:16%;font-size:.6em;color:#6b7b8c;letter-spacing:.1em">IPATINGA · MG</div>';
+  ABERTAS.forEach(function(o, i){
+    var x = 14 + ((i * 37) % 70), y = 18 + ((i * 23) % 62);
+    var cor = o.st === 2 ? "var(--primary)" : (atrasada(o) ? "var(--red)" : "var(--blue)");
+    h += '<div class="pin" data-pin="' + o.id + '" style="left:' + x + '%;top:' + y + '%;color:' + cor + '">' + icon("pin") + '<b>' + o.id + '</b></div>';
+  });
+  var sel = S.mapSel;
+  if (sel){
+    h += '<div class="map-card"><div class="row"><div class="grow"><b style="font-size:.9em">OS ' + sel.id + ' · ' + sel.cliente + '</b><div class="muted" style="font-size:.76em;margin-top:2px">' + sel.motivo + ' · ' + sel.bairro + '</div><div class="muted" style="font-size:.75em;margin-top:2px">' + sel.endereco + '</div></div><span class="chip" style="color:' + statusCor(sel) + '">' + STATUS[sel.st] + '</span></div><button class="btn btn-fill btn-block mt12" data-os="' + sel.id + '">Abrir OS</button></div>';
+  } else {
+    h += '<div class="map-card"><div class="row">' + icon("pin") + '<div class="grow"><b style="font-size:.88em">' + ABERTAS.length + ' ordens no mapa</b><div class="muted" style="font-size:.75em">Toque em um pino para ver os detalhes.</div></div></div></div>';
+  }
+  $("#mapCanvas").innerHTML = h;
+}
+function buildDrawer(){
+  var h = '<div class="who"><div class="avatar">T</div><div class="grow"><b>Thiago Souza</b><span>thiago@fastconnect.com.br</span><span class="url">fastconnect.centraltecnico.app</span></div></div><nav>';
+  h += '<button class="item" data-go="orders" data-filter="abertas">' + icon("assignment") + 'Ordens em aberto</button>';
+  h += '<button class="item" data-go="orders" data-filter="final">' + icon("check") + 'Ordens finalizadas</button>';
+  h += '<button class="item" data-go="map">' + icon("map") + 'Mapa de OS</button>';
+  h += '<button class="item" data-go="stock">' + icon("box") + 'Estoque</button>';
+  h += '<button class="item" data-go="speed">' + icon("speed") + 'Teste de velocidade</button>';
+  h += '<button class="item" data-go="report">' + icon("receipt") + 'Relatório do mês</button>';
+  h += '<button class="item" data-act="radius">' + icon("list") + 'Radius Log</button>';
+  h += '<button class="item" data-go="notif">' + icon("bell") + 'Notificações</button>';
+  h += '<div class="sep"></div><button class="item" data-act="provedor">' + icon("dns") + 'Gerenciar provedor</button>';
+  h += '<button class="item" data-act="tema">' + icon("moon") + 'Aparência e texto</button>';
+  h += '<button class="item" data-act="sobre">' + icon("info") + 'Sobre o aplicativo</button>';
+  h += '<button class="item red" data-act="sair">' + icon("logout") + 'Sair</button></nav>';
+  h += '<div style="padding:14px 18px;font-size:.7em;color:var(--muted);border-top:1px solid var(--border)">v1.0.16 · build 114<br>demonstração da interface</div>';
+  $("#drawer").innerHTML = h;
+}
+function sheetTema(){
+  var opts = [["escuro","Escuro","Padrão do aplicativo","moon"],["claro","Claro","Melhor leitura no sol","sun"],["oled","Preto OLED","Contraste máximo","auto"]];
+  var h = '<h2>Aparência</h2><p class="sub">Tema e tamanho do texto</p>';
+  opts.forEach(function(o){ h += '<div class="opt ' + (S.theme === o[0] ? "sel" : "") + '" data-theme-set="' + o[0] + '"><div class="ic">' + icon(o[3]) + '</div><div class="grow"><b>' + o[1] + '</b><span>' + o[2] + '</span></div><span class="check">' + icon("check") + '</span></div>'; });
+  h += '<div class="section-title" style="margin:16px 2px 2px">Tamanho do texto</div><div class="scale-row"><input type="range" id="tsRange" min="0.9" max="1.35" step="0.05" value="' + S.ts + '"><b id="tsVal">' + Math.round(S.ts * 100) + '%</b></div>';
+  h += '<div class="muted" style="font-size:.78em;margin-top:2px">O texto do aplicativo se ajusta ao conforto de leitura.</div>';
+  openSheet(h);
+  $("#tsRange").addEventListener("input", function(){ setTS(parseFloat(this.value)); $("#tsVal").textContent = Math.round(this.value * 100) + "%"; });
+}
+function sheetProvedor(){
+  openSheet('<h2>Provedor</h2><p class="sub">Selecione o provedor de acesso</p>',
+    '<div class="opt sel"><div class="ic">' + icon("dns") + '</div><div class="grow"><b>FAST CONNECT TELECOM</b><span>fastconnect.centraltecnico.app</span></div><span class="check">' + icon("check") + '</span></div>' +
+    '<div class="opt" data-prov="SGP TELECOM"><div class="ic">' + icon("dns") + '</div><div class="grow"><b>SGP TELECOM</b><span>sgp.centraltecnico.app</span></div></div>',
+    '<button class="btn btn-out btn-block" data-prov="add">' + icon("plus") + 'Adicionar provedor</button>');
+}
+function sheetRadius(){
+  var sessoes = [["ana.ribeiro","10.20.0.114","02:14:33",true],["jc.mendes","10.20.1.87","00:48:02",true],["cond.vilaverde","10.10.0.2","14:22:11",true],["f.costa","10.20.0.91","00:12:45",true],["r.nunes","10.20.4.72","--",false]];
+  var h = '<h2>Radius Log</h2><p class="sub">Sessões de autenticação · tempo real</p>';
+  sessoes.forEach(function(s){ h += '<div class="prod"><div class="grow"><div class="nm">' + s[0] + '</div><div class="code">' + s[1] + ' · ' + s[2] + '</div></div><div class="qtd"><b style="font-size:.8em;color:' + (s[3] ? "var(--green)" : "var(--muted)") + '">' + (s[3] ? "Online" : "Offline") + '</b></div></div>'; });
+  openSheet(h);
+}
+function sheetSobre(){
+  openSheet('<h2>Sobre o aplicativo</h2><p class="sub">APP FTTH TÉCNICO · v1.0.16 (build 114)</p>',
+    '<div class="card pad" style="margin-bottom:12px"><div class="row"><img src="assets/original/icon.png" style="width:46px;height:46px;border-radius:12px" alt=""><div class="grow"><b style="font-size:.95em">APP FTTH TÉCNICO</b><div class="muted" style="font-size:.76em">Suporte de campo · SGP</div></div></div>' +
+    '<p class="muted" style="font-size:.82em;line-height:1.55;margin:12px 0 0">Aplicativo de apoio à equipe técnica: ordens de serviço, cliente, equipe, mapa, anexos, assinatura, lançamentos de estoque e comodato.</p></div>' +
+    '<div class="info-line"><span class="k">Versão</span><span class="v">1.0.16+114</span></div>' +
+    '<div class="info-line"><span class="k">Pacote</span><span class="v">br.com.sgp.suporte</span></div>' +
+    '<div class="info-line"><span class="k">Ambiente</span><span class="v">Produção</span></div>' +
+    '<div class="muted" style="font-size:.76em;margin-top:14px;line-height:1.6">Esta é uma reprodução web da interface original do aplicativo, com usuário e banco de dados simulados. Nenhum dado real é carregado ou enviado.</div>');
+}
+function sheetMaterial(){
+  var itens = [{ nome:"ONU Huawei EG8145", qtd:1 }, { nome:"Cabo drop 1FO (m)", qtd:0 }, { nome:"Conector rápido", qtd:0 }];
+  function linhas(){
+    return itens.map(function(it, i){
+      return '<div class="opt" style="gap:10px"><div class="ic">' + icon("box") + '</div><div class="grow"><b>' + it.nome + '</b><span>Disponível no Cadastro Avulso</span></div><div class="stepper"><button data-step="-1" data-item="' + i + '">' + icon("minus") + '</button><b id="q' + i + '">' + it.qtd + '</b><button data-step="1" data-item="' + i + '">' + icon("plus") + '</button></div></div>';
+    }).join("");
+  }
+  openSheet('<h2>Adicionar material</h2><p class="sub">Baixa no estoque da OS ' + S.os.id + '</p>', '<div id="matList">' + linhas() + '</div>', '<button class="btn btn-fill btn-block" id="matConfirm">' + icon("check") + 'Confirmar baixa</button>');
+  $("#matList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-step]");
+    if (!b) return;
+    var i = parseInt(b.dataset.item), d = parseInt(b.dataset.step);
+    itens[i].qtd = Math.max(0, itens[i].qtd + d);
+    $("#q" + i).textContent = itens[i].qtd;
+  });
+  $("#matConfirm").addEventListener("click", function(){ closeSheet(); mostrar("Material lançado na OS " + S.os.id); });
+}
+function sheetTermo(){
+  var o = S.os;
+  openSheet('<h2>Termo de comodato</h2><p class="sub">OS ' + o.id + ' · ' + o.cliente + '</p>',
+    '<div style="font-size:.82em;line-height:1.65;color:var(--muted)">O cliente recebe em regime de comodato os equipamentos ONU Huawei EG8145 (S/N 48575443A1B2C) e Roteador Wi-Fi 6 (S/N R6X-9920-A31), comprometendo-se a zelar pela integridade dos aparelhos e a devolvê-los em caso de cancelamento do contrato.<br><br>Equipamentos cedidos sem custo de locação, sendo de propriedade da FAST CONNECT TELECOM.</div>');
+}
+
+function sair(){
+  confirmar("Sair do aplicativo?", "Você precisará informar usuário e senha novamente.", "Sair", function(){ closeDrawer(); S.stack = []; setScreen("login", false); });
+}
+function ir(nome, filtro){
+  closeDrawer();
+  if (nome === "home"){ setScreen("home"); renderHome(); return; }
+  if (nome === "orders"){ if (filtro) S.otab = filtro; S.search = ""; S.searchAberto = false; if ($("#ordersSearch")) $("#ordersSearch").value = ""; setScreen("orders"); renderOrders(); return; }
+  if (nome === "notif"){ setScreen("notif"); renderNotifs(); return; }
+  if (nome === "report"){ renderReport(); setScreen("report"); return; }
+  if (nome === "stock"){ renderStock(); setScreen("stock"); return; }
+  if (nome === "speed"){ S.stab = "teste"; $$("[data-stab]").forEach(function(x){ x.classList.toggle("on", x.dataset.stab === "teste"); }); renderSpeed(); setScreen("speed"); return; }
+  if (nome === "map"){ S.mapSel = null; renderMap(); setScreen("map"); return; }
+}
+function acao(nome){
+  closeDrawer();
+  if (nome === "radius") sheetRadius();
+  if (nome === "tema") sheetTema();
+  if (nome === "sobre") sheetSobre();
+  if (nome === "sair") sair();
+  if (nome === "provedor") sheetProvedor();
+}
+function closest(el, sel){
+  while (el && el !== document){ if (el.nodeType === 1 && el.matches && el.matches(sel)) return el; el = el.parentNode; }
+  return null;
+}
+document.addEventListener("click", function(e){
+  var c;
+  if ((c = closest(e.target, "[data-close]")) || e.target.id === "sheetScrim"){ closeSheet(); return; }
+  if (e.target.id === "scrim"){ closeDrawer(); return; }
+  if ((c = closest(e.target, "[data-go]"))){ ir(c.dataset.go, c.dataset.filter); return; }
+  if ((c = closest(e.target, "[data-act]"))){ acao(c.dataset.act); return; }
+  if ((c = closest(e.target, "[data-back]"))){ back(); return; }
+  if ((c = closest(e.target, "[data-ostab]"))){ S.osTab = parseInt(c.dataset.ostab); renderOS(); return; }
+  if ((c = closest(e.target, "[data-otab]"))){ S.otab = c.dataset.otab; S.search = ""; renderOrders(); return; }
+  if ((c = closest(e.target, "[data-os]"))){ closeSheet(); openOS(parseInt(c.dataset.os)); return; }
+  if ((c = closest(e.target, "[data-pin]"))){ S.mapSel = byId(parseInt(c.dataset.pin)); renderMap(); return; }
+  if ((c = closest(e.target, "[data-notif]"))){ var nid = parseInt(c.dataset.notif); NOTIFS.forEach(function(n){ if (n.id === nid) n.lida = true; }); renderNotifs(); if (nid === 2) openOS(2604); else mostrar("Notificação marcada como lida."); return; }
+  if ((c = closest(e.target, "[data-theme-set]"))){ setTheme(c.dataset.themeSet); sheetTema(); return; }
+  if ((c = closest(e.target, "[data-prov]"))){ var pv = c.dataset.prov; closeSheet(); mostrar(pv === "add" ? "Cadastro de provedor disponível no app original." : "Provedor: " + pv); return; }
+  if ((c = closest(e.target, "[data-modelo]"))){ var m = c.dataset.modelo; confirmar("Aplicar modelo " + m + "?", "O conteúdo padrão será preenchido no serviço prestado.", "Aplicar", function(){ var t = $("#servicoTxt"); if (t) t.value = "Modelo " + m + " aplicado.\nAtendimento executado conforme procedimento padrão."; mostrar("Modelo " + m + " aplicado."); }); return; }
+  if ((c = closest(e.target, ".grupo-head"))){ c.parentNode.classList.toggle("open"); return; }
+  if ((c = closest(e.target, ".motivo-head"))){ c.parentNode.classList.toggle("open"); return; }
+  if ((c = closest(e.target, "[data-copy]"))){ var txt = c.dataset.copy; if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function(){}); mostrar("Copiado: " + txt); return; }
+  if (e.target.id === "menuBtn"){ openDrawer(); return; }
+  if (e.target.id === "themeBtn"){ sheetTema(); return; }
+  if (e.target.id === "notifBtn"){ ir("notif"); return; }
+  if (e.target.id === "providerBtn"){ sheetProvedor(); return; }
+  if (e.target.id === "eyeBtn"){ var p = $("#passInput"), on = p.type === "password"; p.type = on ? "text" : "password"; $("#eyeBtn").innerHTML = '<svg><use href="#i-' + (on ? "eye-off" : "eye") + '"></use></svg>'; return; }
+  if (e.target.id === "ordersSearchBtn"){ S.searchAberto = !S.searchAberto; $("#ordersSearchWrap").classList.toggle("hide", !S.searchAberto); if (S.searchAberto) $("#ordersSearch").focus(); return; }
+  if (e.target.id === "ordersRefresh"){ renderOrders(); mostrar("Lista atualizada."); return; }
+  if (e.target.id === "stockRefresh"){ renderStock(); mostrar("Estoque atualizado."); return; }
+  if (e.target.id === "mapRefresh"){ renderMap(); mostrar("Mapa atualizado."); return; }
+  if (e.target.id === "osRefresh"){ mostrar("OS " + S.os.id + " atualizada."); return; }
+  if (e.target.id === "reportPrev"){ S.month--; renderReport(); return; }
+  if (e.target.id === "reportNext"){ S.month++; renderReport(); return; }
+  if (e.target.id === "notifRead"){ NOTIFS.forEach(function(n){ n.lida = true; }); renderNotifs(); mostrar("Todas as notificações foram lidas."); return; }
+  if (e.target.id === "ordersHoje"){ mostrar("Período: hoje · " + fmtData(new Date())); return; }
+  if (e.target.id === "checkinBtn"){ confirmar("Confirmar check-in?", "Você está no endereço do cliente?\n\n" + S.os.endereco + ", " + S.os.bairro, "Confirmar", function(){ S.os.checked = true; renderOS(); mostrar("Check-in confirmado às " + fmtHora(new Date()) + "."); }); return; }
+  if (e.target.id === "salvarOS"){ mostrar("OS " + S.os.id + " salva (demonstração)."); return; }
+  if (e.target.id === "addAnexo"){ mostrar("Câmera indisponível nesta demonstração."); return; }
+  if (e.target.id === "addMaterial"){ sheetMaterial(); return; }
+  if (e.target.id === "estornarBtn"){ confirmar("Estornar material?", "Os itens voltam para o estoque de origem.", "Estornar", function(){ mostrar("Materiais estornados ao estoque."); }); return; }
+  if (e.target.id === "baixaBtn"){ mostrar("Baixa confirmada na OS " + S.os.id + "."); return; }
+  if (e.target.id === "signClear"){ var cv = $("#signCanvas"); if (cv){ var ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height); $("#signHint").style.display = "grid"; } return; }
+  if (e.target.id === "signSave"){ mostrar("Assinatura registrada na OS " + S.os.id + "."); return; }
+  if (e.target.id === "mapsBtn2" || e.target.id === "rotaBtn"){ mostrar("Abrindo rota para " + S.os.endereco + "…"); return; }
+  if (e.target.id === "ligarBtn"){ mostrar("Ligando para " + S.os.fone + "…"); return; }
+  if (e.target.id === "equipeAdd"){ mostrar("Seleção de auxiliar disponível no app original."); return; }
+  if (e.target.id === "termoBtn"){ sheetTermo(); return; }
+  if (e.target.id === "bootSkip"){ bootDone(); return; }
+});
+document.addEventListener("input", function(e){ if (e.target.id === "ordersSearch"){ S.search = e.target.value; renderOrders(); } });
+$("#loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var u = $("#userInput").value.trim(), p = $("#passInput").value;
+  if (!u || !p){ mostrar("Informe usuário e senha."); return; }
+  var btn = $("#loginBtn"); btn.disabled = true; btn.textContent = "Acessando…";
+  setTimeout(function(){ btn.disabled = false; btn.textContent = "Acessar"; setScreen("home", false); S.stack = []; renderHome(); mostrar("Acesso liberado."); }, 650);
+});
+$$("[data-stab]").forEach(function(b){ b.addEventListener("click", function(){ S.stab = b.dataset.stab; $$("[data-stab]").forEach(function(x){ x.classList.toggle("on", x === b); }); if (S.speedTimer){ clearInterval(S.speedTimer); S.speedTimer = null; } renderSpeed(); }); });
+$("#restartBtn").addEventListener("click", function(){ location.reload(); });
+function tick(){ $(".statusbar > span").textContent = fmtHora(new Date()); }
+function bootDone(){
+  if (bootDone._done) return;
+  bootDone._done = true;
+  clearInterval(bootDone._t);
+  $("#bootBar").style.width = "100%"; $("#bootPct").textContent = "100%"; $("#bootMsg").textContent = "Pronto";
+  setTimeout(function(){ setScreen("login", false); }, 320);
+}
+function boot(){
+  var n = 0, labels = ["Carregando recursos…","Verificando sessão…","Sincronizando ordens…","Preparando painel…"];
+  bootDone._t = setInterval(function(){
+    n = Math.min(100, n + 3 + Math.random() * 8);
+    $("#bootBar").style.width = n + "%";
+    $("#bootPct").textContent = Math.round(n) + "%";
+    $("#bootMsg").textContent = labels[Math.min(3, Math.floor(n / 28))];
+    if (n >= 100) bootDone();
+  }, 120);
+  setTimeout(bootDone, 2600);
+}
+window.__demo = { go: ir, openOS: openOS, theme: setTheme, ts: setTS, screen: setScreen, stopBoot: function(){ bootDone._done = true; clearInterval(bootDone._t); } };
+tick(); setInterval(tick, 30000);
+buildDrawer(); setTheme("escuro"); renderNotifs(); boot();
+(function(){
+  var h = location.hash.replace("#", "");
+  if (!h) return;
+  bootDone._done = true; clearInterval(bootDone._t);
+  $("#bootBar").style.width = "100%"; $("#bootPct").textContent = "100%";
+  setTimeout(function(){ if (h.indexOf("os-") === 0) openOS(parseInt(h.slice(3), 10)); else ir(h); }, 40);
+})();
+})();
+</script>
+</body></html>

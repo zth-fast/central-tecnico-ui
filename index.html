@@ -244,7 +244,8 @@ body.embed .intro,body.embed .device-glow,body.embed .phone-caption{display:none
 .home-head h1{font-size:27px;line-height:1;letter-spacing:-.045em;font-weight:760;margin:6px 0 4px}
 .head-actions{display:flex;gap:6px;align-items:center}
 .bell{position:relative}
-.bell .badge{position:absolute;top:-3px;right:-3px;min-width:13px;height:13px;padding:0 3px;border-radius:8px;background:var(--ember);color:#fff;font:700 6px/13px "Cascadia Mono",Consolas,monospace;text-align:center;border:2px solid var(--bg)}
+.bell .badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:var(--ember);color:#fff;font:700 8px/1 "Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--bg);box-shadow:0 2px 5px rgba(0,0,0,.24);box-sizing:border-box}
+.bell .badge[hidden]{display:none}
 .op-card{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,var(--surface2),#0B1420 60%,#101B28);border:1px solid rgba(255,91,53,.20);padding:12px;box-shadow:0 15px 34px rgba(0,0,0,.2);isolation:isolate}
 .app[data-theme="light"] .op-card{background:linear-gradient(135deg,#fff,#F8F2E8 65%,#F3E9DC);border-color:rgba(227,79,42,.22);box-shadow:0 15px 34px rgba(75,58,38,.10)}
 .op-card:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,91,53,.23) .7px,transparent .7px);background-size:14px 14px;mask-image:linear-gradient(120deg,transparent 35%,#000);opacity:.5;z-index:-1}
@@ -944,6 +945,7 @@ body.focus-mode .focus-exit{display:flex}
     <div class="intro-actions">
       <button class="ghost-btn" id="restartBtn"><svg><use href="#i-refresh"></use></svg>Reiniciar demo</button>
       <button class="ghost-btn" id="focusBtn"><svg><use href="#i-monitor"></use></svg>Tela cheia</button>
+      <a class="ghost-btn" href="app-original.html" target="_blank" rel="noopener"><svg><use href="#i-arrow-up-right"></use></svg>Ver versão original</a>
     </div>
     <div class="meta">APP CENTRAL TÉCNICO · v1.0.16<br>demonstração local · sem conexão real</div>
   </aside>
@@ -986,7 +988,7 @@ body.focus-mode .focus-exit{display:flex}
           </section>
 
           <section class="screen home" data-screen="home">
-            <div class="home-head"><div><div class="mono">Quarta, 27 nov</div><h1>Olá, Thiago</h1></div><div class="head-actions"><button class="icon-btn bell" id="bellBtn" aria-label="Notificações"><svg><use href="#i-bell"></use></svg><span class="badge">2</span></button><button class="avatar ember" id="homeAvatar" aria-label="Abrir perfil">T</button></div></div>
+            <div class="home-head"><div><div class="mono">Quarta, 27 nov</div><h1>Olá, Thiago</h1></div><div class="head-actions"><button class="icon-btn bell" id="bellBtn" aria-label="Notificações"><svg><use href="#i-bell"></use></svg><span class="badge" aria-hidden="true">2</span></button><button class="avatar ember" id="homeAvatar" aria-label="Abrir perfil">T</button></div></div>
             <button class="home-search" id="homeSearch" aria-label="Buscar função no aplicativo"><svg><use href="#i-search"></use></svg><span>Buscar</span><em>ordens · mapa · estoque</em></button>
 <div class="op-card"><span class="lbl">OS do dia</span><div class="op-main"><div class="op-total"><strong>12</strong><span class="of">ordens</span></div><div class="op-split"><div class="op-metric"><b>07</b><span>abertas</span></div><div class="op-metric"><b>03</b><span>em execução</span></div></div></div><button class="op-route" id="homeRouteBtn">Ver rota<svg><use href="#i-arrow-up-right"></use></svg></button></div>
             <div class="quick-grid"><button class="quick" data-goto="orders"><svg><use href="#i-list"></use></svg><span>Ordens</span></button><button class="quick" data-goto="map"><svg><use href="#i-map"></use></svg><span>Mapa</span></button><button class="quick" id="stockBtn"><svg><use href="#i-box"></use></svg><span>Estoque</span><i class="q-dot"></i></button><button class="quick" data-goto="speed"><svg><use href="#i-gauge"></use></svg><span>Teste</span></button></div>
@@ -1198,7 +1200,7 @@ OS["4825"].materials = [
 
 const state = {
   current: "boot", detailFrom: "orders", currentOS: "4821", filter: "todos", search: "",
-  theme: "escuro", textScale: 100, loggingIn: false,
+  theme: "escuro", textScale: 100, loggingIn: false, notifCount: 2,
   bootTimer: null, bootInterval: null, toastTimer: null,
   signatureInit: false, sigInk: false,
   speed: { running: false, done: false, raf: null }
@@ -1761,6 +1763,25 @@ function checkinSheet() {
     <div class="distance">${svgUse("i-pin")} Você está a 38 m do endereço.</div>
     <button class="btn btn-ember" id="confirmCheckin">${svgUse("i-check")}Confirmar check-in</button>`);
 }
+function notifBadgeText(value) {
+  const n = Math.max(0, Math.floor(Number(value) || 0));
+  return n > 99 ? "99+" : String(n);
+}
+
+function setNotificationCount(value) {
+  const n = Math.max(0, Math.min(999, Math.floor(Number(value) || 0)));
+  state.notifCount = n;
+  const badge = $("#bellBtn .badge");
+  if (badge) {
+    badge.textContent = notifBadgeText(n);
+    badge.hidden = n === 0;
+  }
+  const bell = $("#bellBtn");
+  if (bell) {
+    bell.setAttribute("aria-label", n > 99 ? "Notificações, mais de 99" : "Notificações (" + n + ")");
+  }
+}
+
 function notificationsSheet() {
   openSheet(`<h2>Notificações</h2><p class="sheet-sub">Avisos da central e da sua operação.</p>
     <div class="notif-item"><span class="notif-ico">${svgUse("i-receipt")}</span><div><b>Nova ordem atribuída</b><span>OS #4821 · Maria Souza · hoje às 09:30.</span></div></div>
@@ -2532,6 +2553,7 @@ window.addEventListener("resize", () => { state.signatureInit = false; });
 
 function init() {
   applyTheme(load("ftth-theme", "escuro"), false);
+  setNotificationCount(state.notifCount);
   resetSpeed();
   syncOrdersStatuses();
   setTextScale(load("ftth-text", "100"), false);
